@@ -1,0 +1,189 @@
+{
+  "checked": "2026-11-27",
+  "scope": "Anvendte afsnit, ikke en erklæring om at alle rapporter er læst fra ende til anden.",
+  "sources": [
+    {
+      "url": "https://vbn.aau.dk/ws/portalfiles/portal/854927544/BUILD_rapport_2026_25_Innovationsbehov.pdf",
+      "sha256": "538e9124f442eca3506331becd82a20dbd24f72ea5c421a00e2ccab2c5cb1daa",
+      "bytes": 1131087,
+      "downloaded": "2026-11-27",
+      "id": "innovationsbehov-2026-25",
+      "title": "BUILD · Innovationsbehov for biobaseret byggeri",
+      "edition": "2026:25 · september 2026",
+      "pdf_pages_used_and_read": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        27,
+        28,
+        29,
+        41,
+        42,
+        43,
+        53,
+        54,
+        55
+      ],
+      "page_numbering": "Trykt sidetal = PDF-side minus 2 i de anvendte afsnit.",
+      "used_for": "Funktioner, tværfaglige knudepunkter, fugt, lyd og vedligehold.",
+      "limits": "Innovationsforslag er ikke et allerede godkendt konstruktionskatalog.",
+      "redistribution": "Original-PDF er ikke med i bogpakken; se udgiverens egne vilkår."
+    },
+    {
+      "url": "https://vbn.aau.dk/ws/files/725325610/H_ndtering_af_fugt_i_byggeriet_-_biogene_materialer.pdf",
+      "sha256": "5e301c04ad6a0f16d2654761b45b8dc121d675bd9b90d1b9c30d7a8f69951a10",
+      "bytes": 7483307,
+      "downloaded": "2026-11-27",
+      "id": "fugt-2024-10",
+      "title": "BUILD · Håndtering af fugt i byggeriet – biogene materialer",
+      "edition": "2024:10 · juli 2024",
+      "pdf_pages_used_and_read": [
+        8,
+        38,
+        39,
+        40,
+        41,
+        42,
+        51,
+        52,
+        60,
+        61,
+        63,
+        64,
+        65,
+        66
+      ],
+      "page_numbering": "Trykt sidetal = PDF-side minus 1 i de anvendte afsnit.",
+      "used_for": "Råvarer, lufttæthed, vejrbeskyttelse, kontrol før lukning og adgang.",
+      "limits": "Ingen fælles fugtgrænse eller automatisk godkendelse af en dampspærrefri væg.",
+      "redistribution": "Original-PDF er ikke med i bogpakken; se udgiverens egne vilkår."
+    },
+    {
+      "url": "https://vbn.aau.dk/ws/portalfiles/portal/770997011/74_-_Andersen_and_Rasmussen_2025_Biobased_building_materials.pdf",
+      "sha256": "daacb97902dbb33cc2323a1a1d52bc6024248da69c04de631b9bec391812fb5d",
+      "bytes": 10270641,
+      "downloaded": "2026-11-27",
+      "id": "fugtforsog-2025",
+      "title": "Andersen & Rasmussen · Biobased building materials: Moisture characteristics and fungal susceptibility",
+      "edition": "Building and Environment 275 (2025) 112720",
+      "pdf_pages_used_and_read": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "page_numbering": "Artiklens trykte sider 1–9 = PDF 2–10, da portalens forside står først.",
+      "used_for": "Laboratoriets belastninger, produktforskelle og grænser ved overførsel til indbygning.",
+      "limits": "Små nye produktprøver i bestemte belastninger; ingen bygningsdels tørretid eller generel råvarerangordning.",
+      "redistribution": "Original-PDF er ikke med i bogpakken; se udgiverens egne vilkår.",
+      "doi": "10.1016/j.buildenv.2025.112720",
+      "license": "CC BY 4.0 som angivet i artiklen; ingen originalfigur genbrugt",
+      "count_note": "Teksten siger 14; tabel 1 har koder 01–15, inklusive lerpuds. Bogen bruger ikke antallet som resultat."
+    },
+    {
+      "url": "https://rbbk.imgix.net/media/1815/bogen-om-det-moderne-tanghus-paa-laesoe.pdf?fm=pdf",
+      "sha256": "1d880184f0d171b640aefaa1ee578b4bfa7a6193afa642152fbb056533fef114",
+      "bytes": 6597679,
+      "downloaded": "2026-11-27",
+      "id": "tanghus-2013",
+      "title": "Realdania Byg · Det Moderne Tanghus på Læsø",
+      "edition": "2013",
+      "pdf_pages_used_and_read": [
+        29,
+        30
+      ],
+      "page_numbering": "Trykt s. 27–28 = PDF 29–30.",
+      "used_for": "Tre roller for ålegræs; uldnet og hørstof.",
+      "limits": "Historisk case, ikke aktuelle produktgodkendelser eller genanvendte gamle klimatal.",
+      "redistribution": "Original-PDF er ikke med i bogpakken; se udgiverens egne vilkår."
+    },
+    {
+      "url": "https://www.gutex.de/Downloads/PDF/Technisches%20Datenblatt/gutex-thermoflex_technisches-datenblatt_de-de.pdf",
+      "sha256": "05545b6c0fc5680a41084bc5cadcdb9a9eacc86aa217a297ded7531b37b3c4e3",
+      "bytes": 3453951,
+      "downloaded": "2026-11-27",
+      "id": "gutex-thermoflex",
+      "title": "Gutex Thermoflex · Technisches Datenblatt",
+      "edition": "Stand 2026-08",
+      "pdf_pages_used_and_read": [
+        1,
+        4,
+        6
+      ],
+      "page_numbering": "PDF 1 og 4 er talgrundlag; PDF 6 bærer udgavedato.",
+      "used_for": "Deklareret λD og RD ved 180 mm.",
+      "limits": "λD er ikke automatisk dansk projekteringsværdi; ingen U-værdi for væggen eller produktanbefaling.",
+      "redistribution": "Original-PDF er ikke med i bogpakken; se udgiverens egne vilkår."
+    },
+    {
+      "url": "https://cdn.realdania.dk/media/0ckg4urp/brandbank_pub_opslag.pdf",
+      "sha256": "78fdc31056bdaac8b2816144fd7c110cb4f9ad787ea00bb3c79c0b9928352466",
+      "bytes": 18200117,
+      "downloaded": "2026-11-27",
+      "id": "brandbank-2026",
+      "title": "Brandbank · Brandforhold og biobaserede materialer",
+      "edition": "version 01 · 2026",
+      "pdf_pages_used_and_read": [
+        7,
+        8,
+        15,
+        36,
+        37
+      ],
+      "page_numbering": "To trykte sider pr. PDF-opslag: 12–15, 28–29 og 70–73.",
+      "used_for": "Tre forskellige brandegenskaber, anvendelsesområde og gennemføringer.",
+      "limits": "Ingen brandklassifikation eller myndighedsgodkendelse af bogens læsemodel.",
+      "redistribution": "Original-PDF er ikke med i bogpakken; se udgiverens egne vilkår."
+    },
+    {
+      "url": "https://www.epddanmark.dk/media/nxvppn4v/epddanmark_guide4.pdf",
+      "sha256": "5ecd8dcd8cb24c6a79bddaa025c8e4776756a1a2925b7765cee93f3188d311d8",
+      "bytes": 8344139,
+      "downloaded": "2026-11-27",
+      "id": "epd-guide",
+      "title": "EPD Danmark · Hvordan læses og bruges en EPD?",
+      "edition": "guide 4 · 2021",
+      "pdf_pages_used_and_read": [
+        10,
+        11,
+        14,
+        15,
+        16,
+        17,
+        31
+      ],
+      "page_numbering": "PDF-sider følger de trykte tal i de anvendte afsnit.",
+      "used_for": "Referenceenhed, livscyklusmoduler og biogent kulstof.",
+      "limits": "Ældre overgangsfrister er historik. Ingen EPD-import, fuld LCA eller klimaneutralitetserklæring.",
+      "redistribution": "Original-PDF er ikke med i bogpakken; se udgiverens egne vilkår."
+    },
+    {
+      "url": "https://cdn.realdania.dk/media/upldugtj/potentiale-ved-produktion-af-biobaserede-byggematerialer-i-danmark.pdf",
+      "sha256": "ae3484472de75e73e96d19a76181bf763e5e0e935aa30d36394a144cc2bc62df",
+      "bytes": 8236587,
+      "downloaded": "2026-11-27",
+      "id": "biogent-potentiale-2024",
+      "title": "Artelia · Potentiale ved produktion af biobaserede byggematerialer i Danmark",
+      "edition": "27.09.2024",
+      "pdf_pages_used_and_read": [
+        8,
+        9,
+        10,
+        39,
+        40,
+        41
+      ],
+      "page_numbering": "PDF-sidehenvisninger.",
+      "used_for": "Scenarier, allokering og råvareoprindelse.",
+      "limits": "Rapporten udelukker selv brug som produkt-EPD og kommercielt sammenligningsgrundlag.",
+      "redistribution": "Original-PDF er ikke med i bogpakken; se udgiverens egne vilkår."
+    }
+  ]
+}

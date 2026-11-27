@@ -3,6 +3,7 @@ body.byg-videre {--ink:#53383c;--wash:#f1eae4}
 body.vinduet {--ink:#2d4840;--wash:#e9eee6}
 body.vandets-vej {--ink:#304759;--wash:#e8eef1}
 body.doerens-liv {--ink:#5b422c;--wash:#f0e9db}
+body.biobaserede-materialer {--ink:#273c34;--wash:#eef0e5}
 .fagbog .cover h1 {font-size:42pt}
 .fagbog .coverart {height:92mm;display:flex;align-items:center;margin:4mm 0}
 .fagbog .coverart img,.fagbog .backart img {width:100%;height:100%;object-fit:contain}

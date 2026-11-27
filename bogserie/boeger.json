@@ -53,6 +53,13 @@
     "css": "bogserie/fagbog.css",
     "qr": "transformation-og-genbrug/boeger/vandets-vej/bog-qr.svg"
   },
+  "biobaserede-materialer": {
+    "folder": "transformation-og-genbrug/boeger/biobaserede-materialer",
+    "source": "bog.html",
+    "reader": "bog.pdf",
+    "layout": "bogserie/fagbog.js",
+    "css": "bogserie/fagbog.css"
+  },
   "doerens-liv": {
     "folder": "transformation-og-genbrug/boeger/doerens-liv",
     "source": "bog.html",

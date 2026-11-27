@@ -4,10 +4,14 @@
   const header = document.querySelector('header');
   const book = text(header.querySelector('h1'));
   const intro = document.querySelector('aside.intro');
+  const colophon = document.querySelector('aside.om-bogen');
   const articles = [...document.querySelectorAll('article[id]')];
   const id = location.pathname.split('/').at(-2);
   const digital = 'https://github.com/FremtidensTegnestue/open-source/tree/main/transformation-og-genbrug/boeger/' + id;
   const fieldwork = {
+    'biobaserede-materialer':[
+      ['Følg ét lag gennem væggen','Vælg et materiale fra dit eget projekt. Find den færdige vares opgave og referenceenhed. Tegn de to steder, hvor varen møder et andet lag. Hvad skal undersøges, før væggen kan lukkes?','Vare, opgave og kilde','De to samlinger','Det næste spørgsmål']
+    ],
     'laes-et-hus':[
       ['Læs facaden fra gaden','Vælg ét vindue. Skitsér muren ved siden af og under vinduet. Hvilke mål ville vise, om de to steder er bygget ens?','Sted i facaden','Det kan ses fra gaden','Det vil jeg måle inde'],
       ['Tegn det skjulte leje','Tegn et lodret snit ved gulvet ud mod muren. Sæt et lille kryds ved det sted, hvor du ville forvente at finde enden af en bjælke.','Tegn det synlige','Tegn din antagelse','Et fund der kan afgøre det']
@@ -77,7 +81,7 @@
     page('fieldnote','',book,label('Arbejdsblad')+title(t)+'<p>'+p+'</p>'+
       fields.map(f=>'<div class="notefield"><b>'+f+'</b></div>').join(''));
   }
-  page('colophon','',book,label(series)+title('Om bogen')+'<p>Tegningerne, de redigerbare SolidCraft-modeller og kildesporet følger med bogudgaven. På tegnestuens åbne boghylde kan du hente materialet til din egen læsning og undervisning.</p><div class="qr">'+window.bookQR+'</div><p><a href="'+digital+'">Åbn bogens tegninger og kilder</a></p><p class="imprint">Fremtidens Tegnestue · Bogformat 170 × 240 mm<br>Sats i Playfair Display og Lora</p>');
+  page('colophon','',book,label(series)+title('Om bogen')+(colophon ? colophon.innerHTML : '<p>Tegningerne, de redigerbare SolidCraft-modeller og kildesporet følger med bogudgaven. På tegnestuens åbne boghylde kan du hente materialet til din egen læsning og undervisning.</p><div class="qr">'+window.bookQR+'</div><p><a href="'+digital+'">Åbn bogens tegninger og kilder</a></p><p class="imprint">Fremtidens Tegnestue · Bogformat 170 × 240 mm<br>Sats i Playfair Display og Lora</p>'));
   back(text(header.querySelector('p')),markup(header.querySelector('img')||images.at(-1)));
   document.body.replaceChildren(...sheets);
   document.body.className='fagbog '+id;

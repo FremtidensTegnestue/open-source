@@ -1,0 +1,38 @@
+{
+  "unit": "m",
+  "status": "Geometrisk regneprøve, ikke statisk dimensioneret",
+  "width": 1,
+  "height": 1,
+  "timber_cross_section": [
+    0.045,
+    0.18
+  ],
+  "members": [
+    {
+      "count": 2,
+      "length": 1
+    },
+    {
+      "count": 2,
+      "length": 0.91
+    }
+  ],
+  "timber_length": 3.82,
+  "timber_volume": 0.030942,
+  "insulation_volume": 0.149058,
+  "face_area_before_overlaps": 1,
+  "excluded": [
+    "Fastgørelser",
+    "Øvrige lag",
+    "Overlap",
+    "Indkøb og spild"
+  ],
+  "thermal_reading_example": {
+    "product": "Gutex Thermoflex",
+    "edition": "2026-08",
+    "lambda_D_W_mK": 0.036,
+    "thickness_m": 0.18,
+    "R_D_m2K_W": 5,
+    "scope": "Kun homogent lag, ikke væggens U-værdi"
+  }
+}

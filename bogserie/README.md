@@ -14,8 +14,9 @@ Vælg **Læs** for at åbne eller hente en færdig PDF til skærm og almindelig 
 | Vinduet der blev siddende · 36 sider | [Læs](../transformation-og-genbrug/boeger/vinduet/bog.pdf?raw=true) | [Tryk](../transformation-og-genbrug/boeger/vinduet/tryk.pdf?raw=true) |
 | Vandets vej gennem huset · 32 sider | [Læs](../transformation-og-genbrug/boeger/vandets-vej/bog.pdf?raw=true) | [Tryk](../transformation-og-genbrug/boeger/vandets-vej/tryk.pdf?raw=true) |
 | En dør får et nyt liv · 32 sider | [Læs](../transformation-og-genbrug/boeger/doerens-liv/bog.pdf?raw=true) | [Tryk](../transformation-og-genbrug/boeger/doerens-liv/tryk.pdf?raw=true) |
+| Huset af mark, skov og hav · 36 sider | [Læs](../transformation-og-genbrug/boeger/biobaserede-materialer/bog.pdf?raw=true) | [Tryk](../transformation-og-genbrug/boeger/biobaserede-materialer/tryk.pdf?raw=true) |
 
-Se [hvilket hus og hvilke spørgsmål de fem nye bøger følger](../transformation-og-genbrug/boeger/README.md).
+Se [hvilket hus og hvilke spørgsmål de fortællende bøger følger](../transformation-og-genbrug/boeger/README.md).
 
 <details>
 <summary>Til forfattere og udviklere: seriens sats og bygning</summary>
@@ -28,7 +29,7 @@ Playfair Display bruges til titler, Lora til læsetekst og Inter til tavlenumre,
 
 Et fagligt opslag har forklaring på venstresiden og en tavle på højresiden. I fagordbogen forbinder tal på tegningen hver bygningsdel med sit navn. I træbøgerne viser en billedfølge, hvordan delene mødes. Brug de redigerede originaltegninger og behold henvisningen til originalkilden ved forklaringen.
 
-De fem fortællende bind bruger en fælles [opslagsskabelon](fagbog.js) med kapitel til venstre og tavle til højre. Tegningerne ledsages af en billedtekst, og kilderne står på samme opslag som den faglige forklaring. På papir kan læseren bruge arbejdsbladene sidst i bogen eller scanne kolofonens QR-kode for at hente modellerne.
+De fortællende bind bruger en fælles [opslagsskabelon](fagbog.js) med kapitel til venstre og tavle til højre. Tegningerne ledsages af en billedtekst, og kilderne står på samme opslag som den faglige forklaring. Arbejdsbladene kan bruges på papir. Det enkelte binds læsevej viser, hvilke tegninger og eventuelle modeller der følger med.
 
 ## Udgiv et bind
 

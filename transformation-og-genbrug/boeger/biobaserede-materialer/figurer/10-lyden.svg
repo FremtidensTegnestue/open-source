@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-labelledby="title"><title id="title">Lyd i et rum og mellem rum</title><defs><style>text{font-family:Arial,sans-serif;fill:#273c34;font-size:21px}
+.small{font-size:17px}.big{font-size:30px;font-weight:bold}.micro{font-size:15px}
+.cut{stroke:#273c34;stroke-width:2.3;fill:none;stroke-linejoin:round}
+.edge{stroke:#273c34;stroke-width:1.15;fill:none;stroke-linejoin:round}
+.guide{stroke:#7a847b;stroke-width:.7;fill:none}.dash{stroke-dasharray:5 5}
+.seal{stroke:#a94c3c;stroke-width:2;fill:none}
+.water{stroke:#39738b;stroke-width:2;fill:none;marker-end:url(#blue)}
+.move{stroke:#a94c3c;stroke-width:2;fill:none;marker-end:url(#red)}</style>
+<marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10" fill="#39738b"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10" fill="#a94c3c"/></marker>
+<pattern id="fibre" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M3 3l5 9m4-8l-2 10" stroke="#b3ad8e" stroke-width=".55"/></pattern>
+<pattern id="wood" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 4h16M0 12h16" stroke="#b39567" stroke-width=".55"/></pattern></defs><text x="30" y="38" class="small" text-anchor="start">ÉT RUM</text><rect x="65" y="80" width="470" height="180" rx="0" fill="none" class="cut" style="fill:none"/><rect x="516" y="81" width="18" height="178" rx="0" fill="#e7dfbd" class="edge" style="fill:#e7dfbd"/><path d="M125 185L360 80L516 180" class="water"/><path d="M516 180L398 222" class="water dash" opacity=".45"/><text x="30" y="300" class="" text-anchor="start">Absorption og efterklang</text><path d="M30 340L570 340" class="guide"/><text x="30" y="380" class="small" text-anchor="start">TO RUM</text><rect x="65" y="425" width="470" height="175" rx="0" fill="none" class="cut" style="fill:none"/><rect x="290" y="426" width="20" height="173" rx="0" fill="#d8b985" class="edge" style="fill:#d8b985"/><path d="M120 515L460 515" class="water"/><path d="M115 470V415H450V470" class="move dash"/><text x="30" y="650" class="" text-anchor="start">Direkte vej og flankevej</text><text x="30" y="687" class="small" text-anchor="start">Lydisolering omfatter også samlingerne.</text></svg>
