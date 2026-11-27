@@ -1,274 +1,344 @@
-"""Egne vektortavler. Funktionelle læsemodeller; ingen udførelsesdetaljer."""
+"""Egne arkitektoniske læsetavler, R02. Funktionelle principper, ikke udførelsesdetaljer."""
 from pathlib import Path
 from html import escape
 import json
 
-OUT = Path(__file__).parent / 'figurer'
-INK, WOOD, FIBRE, BLUE, RED = '#273c34', '#d8b985', '#e7dfbd', '#39738b', '#a94c3c'
-STYLE = '''text{font-family:Arial,sans-serif;fill:#273c34;font-size:21px}
-.small{font-size:17px}.big{font-size:30px;font-weight:bold}.micro{font-size:15px}
-.cut{stroke:#273c34;stroke-width:2.3;fill:none;stroke-linejoin:round}
-.edge{stroke:#273c34;stroke-width:1.15;fill:none;stroke-linejoin:round}
-.guide{stroke:#7a847b;stroke-width:.7;fill:none}.dash{stroke-dasharray:5 5}
-.seal{stroke:#a94c3c;stroke-width:2;fill:none}
-.water{stroke:#39738b;stroke-width:2;fill:none;marker-end:url(#blue)}
-.move{stroke:#a94c3c;stroke-width:2;fill:none;marker-end:url(#red)}'''
-DEFS = f'''<defs><style>{STYLE}</style>
-<marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10" fill="{BLUE}"/></marker>
-<marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10" fill="{RED}"/></marker>
-<pattern id="fibre" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M3 3l5 9m4-8l-2 10" stroke="#b3ad8e" stroke-width=".55"/></pattern>
-<pattern id="wood" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 4h16M0 12h16" stroke="#b39567" stroke-width=".55"/></pattern></defs>'''
+OUT=Path(__file__).parent/'figurer'
+INK,WOOD,FIBRE,BLUE,RED='#293c34','#e5d9bb','#eeead9','#36758b','#ab5743'
+STYLE='''text{font-family:Arial,sans-serif;fill:#293c34;font-size:21px}
+.small{font-size:17px}.micro{font-size:15px}.big{font-size:29px;font-weight:bold}
+.cut{stroke:#293c34;stroke-width:2.2;fill:none;stroke-linejoin:round}
+.edge{stroke:#293c34;stroke-width:1.05;fill:none;stroke-linejoin:round}
+.rear{stroke:#87938a;stroke-width:.65;fill:none;stroke-linejoin:round}
+.guide{stroke:#8b948d;stroke-width:.65;fill:none}.dash{stroke-dasharray:4 5}
+.hatch{stroke:#b1ae9d;stroke-width:.5;fill:none}
+.seal{stroke:#ab5743;stroke-width:2;fill:none}
+.flow{stroke:#36758b;stroke-width:2;fill:none;marker-end:url(#blue)}
+.move{stroke:#ab5743;stroke-width:2;fill:none;marker-end:url(#red)}'''
+DEFS=f'''<defs><style>{STYLE}</style>
+<marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10" fill="{BLUE}"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10" fill="{RED}"/></marker>
+<pattern id="fibre" width="23" height="26" patternUnits="userSpaceOnUse"><rect width="23" height="26" fill="{FIBRE}"/><path d="M3 4q6 6 5 15m5-15q-2 7 5 15m-5-4l-4 8" class="hatch"/></pattern>
+<pattern id="timber" width="50" height="70" patternUnits="userSpaceOnUse"><rect width="50" height="70" fill="{WOOD}"/><path d="M8 0q-8 22 0 46l1 24M22 0q8 31 1 70M39 0q-6 41 3 70" class="hatch"/></pattern>
+<pattern id="endgrain" width="28" height="24" patternUnits="userSpaceOnUse"><rect width="28" height="24" fill="{WOOD}"/><path d="M-9 24a20 20 0 0 1 40 0m-34 0a14 14 0 0 1 28 0m-21 0a7 7 0 0 1 14 0" class="hatch"/></pattern>
+<pattern id="mineral" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#e4e6df"/><path d="M-3 12L12-3M9 15L15 9" class="hatch"/></pattern>
+<pattern id="cloth" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f6f2e6"/><path d="M0 3h9M3 0v9" class="hatch"/></pattern>
+<pattern id="ribbons" width="26" height="35" patternUnits="userSpaceOnUse"><rect width="26" height="35" fill="#e3dfc5"/><path d="M5-2q-8 15 0 40m5-40q9 20 1 40m10-40q-10 18 0 40" class="hatch"/></pattern></defs>'''
 
-def text(x,y,s,cls='',anchor='start'):
-    return f'<text x="{x}" y="{y}" class="{cls}" text-anchor="{anchor}">{escape(s)}</text>'
-
+def text(x,y,value,cls='',anchor='start'):
+    return f'<text x="{x}" y="{y}" class="{cls}" text-anchor="{anchor}">{escape(value)}</text>'
 def line(x1,y1,x2,y2,cls='edge'):
     return f'<path d="M{x1} {y1}L{x2} {y2}" class="{cls}"/>'
-
+def path(d,cls='edge',fill='none'):
+    return f'<path d="{d}" class="{cls}" style="fill:{fill}"/>'
 def rect(x,y,w,h,fill='none',cls='edge',rx=0):
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" class="{cls}" style="fill:{fill}"/>'
-
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" class="{cls}" style="fill:{fill}"/>'
 def poly(points,fill,cls='edge'):
-    return f'<polygon points="'+ ' '.join(f'{x:.2f},{y:.2f}'for x,y in points)+f'" class="{cls}" style="fill:{fill}"/>'
+    return '<polygon points="'+' '.join(f'{x:.2f},{y:.2f}'for x,y in points)+f'" class="{cls}" style="fill:{fill}"/>'
+def circle(x,y,radius,fill='none',cls='edge'):
+    return f'<circle cx="{x}" cy="{y}" r="{radius}" class="{cls}" style="fill:{fill}"/>'
+def group(body,x=0,y=0,scale=1):
+    return f'<g transform="translate({x} {y}) scale({scale})">{body}</g>'
+def number(x,y,value):
+    return circle(x,y,13,'#faf9f3')+text(x,y+5,str(value),'small','middle')
+def call(x,y,tx,ty,label,anchor='start'):
+    width=len(label)*8.5
+    left=tx-width if anchor=='end' else tx-width/2 if anchor=='middle' else tx
+    right=left+width;end=left-8 if x<(left+right)/2 else right+8
+    return path(f'M{x} {y}L{end} {ty+8}','guide')+circle(x,y,1.8,INK,'rear')+text(tx,ty,label,'small',anchor)
+def dim(x1,y1,x2,y2,value,tx,ty,anchor='middle'):
+    s=line(x1,y1,x2,y2,'guide')
+    for x,y in [(x1,y1),(x2,y2)]:s+=line(x-4,y+5,x+4,y-5)
+    return s+text(tx,ty,value,'small',anchor)
+def p(x,depth,height):return x+.55*depth,-.33*depth-height
 
-def number(x,y,n):
-    return f'<circle cx="{x}" cy="{y}" r="15" fill="#fff" stroke="{INK}" stroke-width="1"/>'+text(x,y+6,str(n),'small','middle')
+def box(x,depth,z,w,d,h,fill=WOOD,cls='edge'):
+    """Visible front, right and top; all views share this affine projection."""
+    a,b,c,e=p(x,depth,z),p(x+w,depth,z),p(x+w,depth,z+h),p(x,depth,z+h)
+    return (poly([p(x,depth+d,z+h),p(x+w,depth+d,z+h),c,e],'#f4efe3',cls)
+        +poly([b,p(x+w,depth+d,z),p(x+w,depth+d,z+h),c],'#c8ccbe',cls)
+        +poly([a,b,c,e],fill,cls))
+def person(x,y,size=1):
+    s=circle(0,-62,7,'#f5f3e9','rear')+path('M-10-48Q0-53 10-48L8-20H-8Z','rear','#eeeee5')
+    s+=path('M-6-20L-8 0M6-20L8 0M-10-46L-15-27M10-46L15-27','rear')
+    return group(s,x,y,size)
+def screwhead(x,y,radius=5):
+    return circle(x,y,radius,'#faf7ed')+line(x-radius*.55,y-radius*.55,x+radius*.55,y+radius*.55)
+
+def wall_part():
+    """Seven functions, cut back for reading; dimensions are illustrative."""
+    s=''
+    for x in range(0,270,45):s+=box(x,145,0,42,10,300,'url(#timber)')
+    for x in [10,245]:s+=box(x,116,0,15,24,300,WOOD)
+    for z in [50,230]:s+=box(0,139,z,267,6,16,WOOD)
+    s+=box(0,108,0,267,6,300,'#c8d0c2')
+    for x,h in [(15,270),(140,125)]:s+=box(x,40,15,110,65,h,'url(#fibre)')
+    for x in [0,125,250]:s+=box(x,40,0,15,65,300,'url(#timber)')
+    for z in [0,285]:s+=box(15,40,z,235,65,15,'url(#endgrain)')
+    s+=box(0,37,0,112,2,300,'#b89586')
+    for x in [0,94]:s+=box(x,12,0,14,22,300,'url(#timber)')
+    s+=box(0,0,0,50,10,300,'#eeeae0')
+    return s
+
+def wall():
+    s=text(30,35,'SAMLET VÆG · GRAFISK ÅBNET','small')+group(wall_part(),80,430)
+    for n,(x,d,z),(nx,ny) in [(1,(20,0,180),(45,250)),(2,(100,22,200),(45,195)),(3,(70,37,245),(45,135)),(4,(200,40,80),(535,340)),(5,(200,108,200),(535,220)),(6,(267,125,195),(535,150)),(7,(260,145,270),(535,85))]:
+        ax,ay=p(x,d,z);s+=line(nx,ny,80+ax,430+ay,'guide')+circle(80+ax,430+ay,1.8,INK,'rear')+number(nx,ny,n)
+    s+=text(30,476,'LAGFORLØB I VANDRET SNIT · IKKE MÅLFAST','small')
+    widths=[18,34,4,180,10,54,18]
+    fills=['#eeeae0','#fbfaf4','#b89586','url(#fibre)','#c8d0c2','#fbfaf4','url(#timber)'];x=75
+    for n,(w,fill) in enumerate(zip(widths,fills),1):
+        width=w*1.35;s+=rect(x,525,width,50,fill,'cut')
+        if n in [2,6]:s+=rect(x,556,width,19,WOOD)
+        if n==4:s+=rect(x,558,width,17,'url(#endgrain)')
+        cx=x+width/2;nx=[87,125,175,275,385,445,505][n-1]
+        s+=number(nx,503,n)+line(nx,516,cx,525,'guide');x+=width
+    s+=text(62,555,'INDE','micro','end')+text(550,555,'UDE','micro')
+    labels=['Beklædning','Installationsrum','Tæthedsplan','Skelet + isolering','Vindspærre','Facadehulrum','Regnskærm']
+    for i,label in enumerate(labels):
+        tx=30 if i<4 else 320;ty=613+28*(i if i<4 else i-4)
+        s+=text(tx,ty,f'{i+1}  {label}','small')
+    return s
+
+def samples():
+    s=text(30,35,'RÅVARE','small')+text(345,35,'EN MULIG BEARBEJDET FORM','small')
+    for i,name in enumerate(['Træ','Halm','Hamp','Ålegræs']):
+        y=100+145*i;s+=text(30,y-12,name)
+        if i==0:
+            s+=group(box(0,0,0,140,38,45,'url(#timber)'),35,y+55)
+            s+=group(box(0,0,0,175,38,38,'url(#fibre)'),345,y+54)
+        elif i==1:
+            for j in range(11):
+                x=35+12*j;s+=path(f'M{x} {y+60}L{x+20} {y+2}')+line(x+11,y+29,x+19,y+32,'rear')
+            s+=group(box(0,0,0,175,45,60,'url(#fibre)'),345,y+65)
+            s+=line(395,y-5,395,y+61,'rear')+line(475,y-5,475,y+61,'rear')
+        elif i==2:
+            for j in range(9):
+                x=40+j*15;s+=path(f'M{x} {y+62}Q{x-12} {y+35} {x+10} {y-1}','rear')
+                s+=path(f'M{x+4} {y+60}Q{x+10} {y+35} {x+15} {y+4}')
+            s+=group(box(0,0,0,175,32,40,'url(#fibre)'),345,y+55)
+            s+=path(f'M345 {y+15}q50-15 76 0','rear')
+        else:
+            for j in range(7):
+                x=35+j*19;s+=path(f'M{x} {y+56}Q{x+35} {y+20} {x+5} {y-2}Q{x+52} {y+18} {x+4} {y+61}')
+            s+=rect(345,y+1,170,64,'url(#ribbons)','edge',27)
+            for x in [371,414,457,492]:s+=path(f'M{x} {y+4}q-10 24 0 58','rear')
+        s+=line(244,y+29,305,y+29,'flow')
+    s+=text(30,694,'Ler kan følge med i væggen. Selve leret er mineralsk.','small')
+    return s
+
+def sea_roles():
+    s=text(30,36,'SAMME RÅVARE · TRE PLACERINGER','small')
+    s+=number(35,85,1)+text(61,91,'Skjult i konstruktionen')
+    body=box(0,60,0,230,7,100,'#d3d7c9')+box(14,5,10,200,52,80,'url(#ribbons)')
+    body+=box(0,0,0,14,60,100,'url(#timber)')+box(216,0,0,14,60,100,'url(#timber)')+box(0,-10,0,68,8,100,'#eeeee4')
+    s+=group(body,118,235)+number(35,294,2)+text(61,300,'En polstret loftflade')
+    s+=group(box(0,0,0,230,90,16,WOOD),115,358)
+    s+=path('M115 358Q225 443 345 358L394.5 328.3Q280 407 164.5 328.3Z','edge','url(#ribbons)')
+    s+=path('M115 358Q225 443 345 358','cut')+call(228,398,445,409,'Hørstof','middle')
+    s+=number(35,505,3)+text(61,511,'Bundter mod vejret')
+    s+=group(box(0,40,0,255,10,120,WOOD),115,655)
+    for x in [125,207,289]:
+        s+=rect(x,538,73,125,'url(#ribbons)','edge',30)
+        for dy in [566,604,642]:s+=path(f'M{x+3} {dy}q33 10 67 0','rear')
+    s+=text(420,598,'Net af uld','small')+line(358,602,407,592,'guide')
+    s+=text(30,703,'Rolleprincipper. Læsø-husets detaljer er ikke rekonstrueret.','micro')
+    return s
+
+def thickness():
+    s=text(30,35,'ET HOMOGENT ISOLERINGSLAG','small')+rect(165,100,255,150,'url(#fibre)','cut')
+    s+=line(80,174,500,174,'flow')+text(75,133,'Varme','small')
+    s+=line(165,262,165,290,'guide')+line(420,262,420,290,'guide')+dim(165,278,420,278,'180 mm',292,312)
+    s+=text(300,364,'R = 0,180 / 0,036','big','middle')+text(300,405,'= 5,00 m²K/W','big','middle')
+    s+=text(300,443,'Deklareret λD = 0,036 W/(m·K)','small','middle')
+    s+=text(30,508,'ET FELT MED STOLPE HAR FLERE VARMEVEJE','small')+rect(165,548,255,112,'url(#fibre)','cut')
+    s+=rect(165,607,255,35,'url(#endgrain)')+line(80,572,500,572,'flow')+line(80,625,500,625,'move')
+    s+=text(30,577,'Fibre','small')+text(30,630,'Træ','small')
+    s+=text(30,701,'Samme retning i begge snit. Pilene er ikke beregnede strømme.','micro')
+    return s
+
+def air():
+    s=text(30,35,'VANDDAMP GENNEM MATERIALER','small')
+    for i,top in enumerate([75,280]):
+        s+=rect(180,top,18,125,'#eeece3','cut')+rect(198,top,210,125,'url(#fibre)','cut')+rect(408,top,12,125,'#c8d0c2','cut')
+        if i==0:
+            s+=line(198,top,198,top+125,'seal')
+            for y in [top+35,top+70,top+104]:s+=line(130,y,470,y,'flow dash')
+        else:
+            s+=text(30,257,'LUFT GENNEM EN UTÆT TILSLUTNING','small')
+            s+=line(198,top,198,top+56,'seal')+line(198,top+84,198,top+125,'seal')
+            s+=rect(120,top+62,155,14,'#e2e5dd')+path(f'M90 {top+80}H280Q350 {top+80} 390 {top+30}','flow')
+    s+=text(30,470,'TILSLUTNING SET FORFRA','small')+rect(145,502,305,142,'#eeece3')+rect(234,515,125,115,'#e1d0c4','rear')
+    s+=circle(296,572,28,'#e1e5dc')+path('M145 572H264A32 32 0 0 1 328 572H450','seal')+circle(296,572,32,'none','seal')
+    s+=call(296,572,470,663,'Kabel','end')+text(30,701,'Rød streg: tæthedsplan og sammenhæng omkring kablet.','small')
+    return s
+
+def rain():
+    s=text(30,35,'AFSLUTNING VED FACADENS FOD','small')+text(80,78,'Inde','small')+text(476,78,'Ude','small')
+    s+=rect(115,115,185,350,'url(#fibre)','cut')+rect(115,115,22,350,'url(#timber)')
+    s+=rect(115,465,185,25,'url(#endgrain)','cut')+rect(115,492,200,85,'url(#mineral)','cut')+line(115,490,300,490,'seal')
+    s+=rect(300,115,10,340,'#c8d0c2','cut')+rect(375,115,24,300,'url(#timber)','cut')+rect(343,115,17,279,WOOD,'rear dash')
+    s+=path('M298 420V445L429 465V481','cut')+path('M312 415V442L433 462V494','flow')
+    s+=path('M425 160V390Q425 425 439 450V507','flow')+path('M441 526q-13 18 0 23q14-5 0-23','edge','#bed1d4')
+    s+=line(326,388,326,240,'flow dash')+number(292,165,5)+number(331,190,6)+number(390,165,7)
+    s+=call(326,311,565,285,'Luft i','end')+text(565,310,'hulrummet','small','end')+call(429,476,560,465,'Fri drypkant','end')
+    s+=call(205,491,555,588,'Adskillelse mod fugt','end')+line(70,615,185,615,'rear')+line(418,615,560,646,'rear')
+    s+=text(30,691,'5–7 er de samme lagnumre som på vægtavlen.','small')
+    return s
+
+def laboratory():
+    s=text(30,35,'TRE BELASTNINGER I LABORATORIET','small')
+    for i,title in enumerate(['Oversvømmelse','Vedvarende vand','Meget høj RF']):
+        x=30+i*193;tray=box(0,0,0,130,45,12,'#eeeee7')+box(20,8,12,90,28,50,'url(#fibre)')
+        tray+=poly([p(0,0,12),p(130,0,12),p(130,45,12),p(0,45,12)],'#b5d1d64d','rear');s+=group(tray,x,170)
+        if i==0:
+            s+=group(box(0,0,12,130,45,54,'#b5d1d650','rear'),x,170)+line(x-10,100,x+15,100,'flow')
+        elif i==1:s+=line(x+80,62,x+80,101,'flow')
+        else:
+            for dx in [45,90,135]:s+=path(f'M{x+dx} 88q-12-14 0-27','flow')
+        s+=text(x+83,207,title,'small','middle')
+    s+=text(30,281,'FRIT TØRRENDE PRØVE','small')+group(box(0,0,0,160,55,75,'url(#fibre)'),65,438)
+    for x,y,dx,dy in [(88,350,-10,-38),(179,330,5,-30),(225,394,42,-2)]:s+=line(x,y,x+dx,y+dy,'flow')
+    s+=text(30,481,'23 °C · ca. 45 % RF','small')+text(329,281,'INDBYGGET LAG','small')
+    block=box(0,75,0,130,7,170,'#c8d0c2')+box(12,10,0,106,62,138,'url(#fibre)')
+    block+=box(0,10,0,12,65,170,WOOD)+box(118,10,0,12,65,170,WOOD)+box(0,0,0,130,8,72,'#e9e9df')
+    s+=group(block,348,490)+line(407,319,407,298,'flow')+text(329,530,'Færre åbne tørreflader','small')
+    s+=text(30,626,'Samme materiale kan have helt andre')+text(30,657,'udtørringsvilkår, når det bygges ind.')
+    s+=text(30,703,'Ingen tørretid for væggen er beregnet.','small')
+    return s
+
+def closing():
+    s=text(30,35,'FØLG LEVERANCEN · PARTI A','small')
+    for i,label in enumerate(['Ved levering','Under oplagring','Før lukning']):
+        y=99+i*210;s+=number(35,y,i+1)+text(60,y-10 if i==2 else y+6,label)
+        if i<2:
+            body=box(0,0,0,230,70,14,WOOD)
+            for x in [12,185]:body+=box(x,3,-18,26,62,18,WOOD)
+            body+=box(12,4,14,200,60,56,'url(#fibre)')+rect(85,-64,48,28,'#faf8f0')+text(109,-44,'A','small','middle')
+            s+=group(body,115,y+117)
+            if i==1:
+                s+=path(f'M98 {y+48}L257 {y+6}L418 {y+36}')+line(109,y+45,109,y+124,'rear')+line(406,y+35,406,y+108,'rear')
+                s+=text(440,y+83,'Skærmet','small')
+        else:
+            body=box(0,52,0,210,6,120,'#c8d0c2')+box(15,0,0,180,50,104,'url(#fibre)')
+            body+=box(0,0,0,15,50,120,WOOD)+box(195,0,0,15,50,120,WOOD)+box(-40,-25,0,44,5,120,'#eeece1')
+            s+=group(body,155,y+132)+circle(261,y+68,14,'none','seal')+call(261,y+68,555,y+162,'Sted · metode · dato','end')
+            s+=text(285,y+119,'A','small')
+    s+=text(30,715,'Mærket følger materialet ind i væggen.','small')
+    return s
+
+def flame(x,y,size=1):return group(path('M0 0Q-22-25 0-58Q23-23 0 0Z','seal','#d8b6a244'),x,y,size)
+
+def fire():
+    s=number(34,63,1)+text(60,70,'Materialets reaktion')+group(box(0,0,0,180,45,66,'url(#fibre)'),285,180)
+    s+=flame(143,170)+flame(177,170,.8)+line(204,145,264,145,'move')
+    s+=number(34,278,2)+text(60,285,'Beklædningens beskyttelse')
+    body=box(0,26,0,180,45,85,'url(#fibre)')+box(0,0,0,180,23,85,'#e3e6df');s+=group(body,285,400)
+    s+=flame(143,388)+flame(177,388,.8)+line(204,363,264,363,'move')
+    s+=number(34,487,3)+text(60,494,'Hele bygningsdelens funktion')
+    body=box(0,0,0,285,115,17,'#e6e7de')+box(178,0,17,21,115,112,'#c8d0c2')
+    body+=box(156,0,17,22,115,112,'url(#fibre)')+box(143,0,17,13,115,112,'#e3e6df')
+    s+=group(body,143,678)+flame(208,636,.67)+person(405,636,1.3)
+    s+=rect(281,594,24,26,'#fbfaf4')+line(280,607,320,607,'move')
+    s+=text(30,714,'Gennemføringer og samlinger hører med i dokumentationen.','micro')
+    return s
+
+def plan_room(x,y,w,h):return rect(x,y,w,h,'#f9f8f1','cut')+rect(x+10,y+10,w-20,h-20,'#f9f8f1')
+
+def sound():
+    s=text(30,35,'I RUMMET · ABSORPTION OG EFTERKLANG','small')+plan_room(70,82,460,210)+rect(506,103,14,160,'url(#fibre)')
+    s+=circle(148,229,7,'#eef0e6','rear')+path('M130 243q18-12 36 0','rear')
+    s+=path('M160 214L335 92L506 190','flow')+path('M506 190L403 256','flow dash')
+    s+=rect(91,105,48,18,'#e7e6db','rear')+rect(91,124,48,18,'#e7e6db','rear')+call(513,163,540,322,'Fladen mod rummet','end')
+    s+=text(30,397,'MELLEM RUM · DIREKTE VEJ OG FLANKEVEJ','small')+plan_room(70,442,460,184)
+    s+=rect(292,452,20,164,'url(#fibre)','cut')+rect(290,452,4,164,'#e4e6de')+rect(312,452,4,164,'#e4e6de')
+    s+=circle(143,554,6,'#eef0e6','rear')+circle(453,554,6,'#eef0e6','rear')+line(163,550,428,550,'flow')
+    s+=path('M163 497V447H434V497','move dash')+call(340,447,540,420,'Gennem samlingen','end')
+    s+=text(30,688,'Lydens vej skal kunne følges gennem det, der bygges.','small')
+    return s
+
+def tree(x,y,height=120):
+    s=''
+    for dx,dy in [(-32,.55),(27,.71),(-22,.81),(21,.93),(-43,.39),(41,.47)]:
+        yy=-height*dy;s+=path(f'M0 {yy+23}L{dx} {yy}L{dx*1.2} {yy-20}','rear')+path(f'M{dx} {yy}L{dx*.6} {yy-24}','rear')
+    s+=path(f'M-4 0L-3 {-height*.72}L0 {-height}L3 {-height*.72}L5 0Z','edge','#d9d7bf')
+    return group(s,x,y)
+
+def carbon():
+    s=text(30,35,'ET FYSISK LAGER I EN BYGNINGSDEL','small')+tree(95,242,145)+text(30,270,'Vækst og optag','small')
+    s+=text(52,77,'CO₂','small')+path('M60 93Q16 141 54 171','flow')
+    piece=box(0,35,0,95,5,115,'#c8d0c2')+box(0,0,0,12,35,115,WOOD)+box(83,0,0,12,35,115,WOOD)+box(12,0,0,71,35,99,'url(#fibre)')
+    s+=group(piece,265,240)+line(155,183,245,183,'flow')+text(313,270,'I bygningen','small','middle')
+    s+=path('M386 183H438V100H530','flow')+path('M438 183V243H530','flow')
+    s+=text(451,79,'Genbrug','small')+text(450,280,'Senere behandling','small','middle')+group(box(0,0,0,40,12,40,'url(#timber)'),532,117)
+    s+=text(30,367,'REGNSKABETS MODULER','small')
+    for x,w,letter,words in [(30,159,'A',['Fremstilling','og byggeri']),(189,159,'B',['Brug','og udskiftning']),(348,147,'C',['Efter','endt brug'])]:
+        s+=line(x,400,x+w,400)+line(x,512,x+w,512,'rear')+text(x+10,441,letter,'big')
+        for i,word in enumerate(words):s+=text(x+10,476+23*i,word,'small')
+    s+=line(514,390,514,527,'guide dash')+text(551,441,'D','big','middle')+text(550,477,'Udenfor','micro','middle')+text(550,500,'systemet','micro','middle')
+    s+=text(30,588,'Et negativt A1–A3 er begyndelsen af en læsning.')+text(30,635,'Fysisk lager og regnskab er forskellige beskrivelser.','small')
+    s+=text(30,699,'Ingen mængder eller klimatal er beregnet her.','small')
+    return s
+
+def landscape():
+    s=text(30,35,'HVOR KOMMER RÅVAREN FRA?','small')+poly([(25,259),(202,225),(315,274),(540,227),(573,320),(36,348)],'#f0efe1','rear')
+    for i in range(8):
+        y=252+11*i;s+=path(f'M33 {y}L211 {y-32}L297 {y+4}','hatch')
+    for i in range(10):
+        x=45+i*16;s+=path(f'M{x} {272-i*3}l5-38m-4 25l-6-6m8-6l6-6','rear')
+    for x,y,h in [(370,260,128),(447,244,148),(512,262,114)]:s+=tree(x,y,h)
+    s+=text(41,384,'Mark','small')+text(451,351,'Skov','small')+line(178,316,224,425,'flow')+line(405,300,372,424,'flow')
+    s+=group(box(0,0,0,86,35,44,'url(#fibre)'),194,488)+group(box(0,0,0,94,28,27,'url(#timber)'),351,472)
+    s+=path('M160 318L78 470V510','flow dash')+text(30,546,'Andre anvendelser','small')+path('M259 502V555H359V510','guide')
+    s+=text(310,595,'Bearbejdning og øvrige bestanddele','small','middle')+line(310,610,310,641,'flow')
+    s+=text(310,680,'En konkret vare med en sporbar oprindelse','small','middle')
+    return s
+
+def screw():
+    s=text(30,35,'1 · SKRUERNE KAN NÅS FRA FORSIDEN','small')
+    front=''.join(rect(0,270-z-20,320,20,WOOD) for z in [65,205])
+    for i in range(5):front+=rect(10+i*63,0,49,270,'#ead8b4' if i==2 else 'url(#timber)')
+    for z in [75,215]:front+=screwhead(160.5,270-z,8)
+    s+=group(front,190,65,.6)+call(286.3,98,540,247,'Synligt hoved','end')+text(30,275,'2 · ÉT BRÆT FRIGØRES FRA UNDERLAGET','small')
+    body=box(0,18,65,320,14,20,WOOD)+box(0,18,205,320,14,20,WOOD)
+    for i in [0,1,3,4]:body+=box(10+i*63,0,0,49,18,270,'url(#timber)')
+    # Move along the depth axis only, keeping x, z and the two fixing points.
+    for z in [0,270]:
+        a,b=p(136,0,z),p(136,-70,z);body+=line(*a,*b,'guide dash')
+    body+=box(136,-70,0,49,18,270,'#ead8b4')
+    for z in [75,215]:
+        a,b=p(160.5,-5,z),p(160.5,-58,z);body+=line(*a,*b,'move')
+    s+=group(body,139,515,.76)+text(437,465,'Lægterne','small')+text(437,488,'bliver','small')
+    s+=text(30,572,'3 · UD OG IND, VINKELRET PÅ FACADEPLANET','small')+rect(102,600,320,20,WOOD,'cut')
+    for i in [0,1,3,4]:s+=rect(112+i*63,620,49,18,'url(#endgrain)','cut')
+    s+=rect(238,620,49,18,'none','guide dash')+rect(238,683,49,18,'#ead8b4','cut')
+    s+=line(250,647,250,671,'move')+line(275,674,275,647,'flow')+text(326,674,'Genmontage','small')
+    return s
+
+def quantity():
+    s=text(30,35,'1 × 1 METER · DEN SAMME REGNEPRØVE','small')
+    # 0.3 SVG units/mm preserves every physical dimension in the model view.
+    body=box(13.5,0,13.5,273,54,273,'url(#fibre)')
+    body+=box(0,0,0,13.5,54,300,'url(#timber)','cut')+box(286.5,0,0,13.5,54,300,'url(#timber)','cut')
+    body+=box(13.5,0,0,273,54,13.5,'url(#endgrain)','cut')+box(13.5,0,286.5,273,54,13.5,'url(#endgrain)','cut')
+    body+=poly([p(0,-36,0),p(300,-36,0),p(300,-36,300),p(0,-36,300)],'none','rear dash')
+    s+=group(body,145,445)+dim(145,479,445,479,'1.000 mm',295,512)
+    s+=line(145,452,145,487,'guide')+line(445,452,445,487,'guide')+dim(108,145,108,445,'1.000 mm',98,303,'end')
+    s+=line(115,145,140,145,'guide')+line(115,445,140,445,'guide')
+    a,b=p(300,0,0),p(300,54,0);s+=line(a[0]+145,a[1]+454,b[0]+145,b[1]+454,'guide')+text(492,456,'180 mm','small')
+    s+=call(432,206,540,117,'45 × 180 mm','end')+text(30,574,'m','big')+text(100,571,'Træ: 2 × 1,00 + 2 × 0,91 = 3,82 m','small')
+    s+=text(30,631,'m²','big')+text(100,627,'Et helt fladelag: 1,00 m² før overlap','small')
+    s+=text(30,687,'m³','big')+text(100,683,'Isolering: 0,91 × 0,91 × 0,18 ≈ 0,149 m³','small')
+    return s
+
+DRAWINGS=[('01-proever.svg','Fire råvarer og rumlige prøver',samples),('02-laesoe.svg','Tre placeringer af ålegræs',sea_roles),('03-vaeggen.svg','Samlet væg og registreret lagforløb',wall),('04-tykkelsen.svg','Samme varmeretning i to isoleringssnit',thickness),('05-luften.svg','To transportveje og tætning om et kabel',air),('06-regnen.svg','Vandets vej ud ved facadefoden',rain),('07-forsoeget.svg','Forsøgsprøve og indbygget materiale',laboratory),('08-lukningen.svg','Samme leverance gennem byggeforløbet',closing),('09-branden.svg','Prøve, beklædning og samlet bygningsdel',fire),('10-lyden.svg','Lydens vej i to arkitektoniske planer',sound),('11-kulstoffet.svg','Kulstoflager og separate beregningsmoduler',carbon),('12-landskabet.svg','Landskab, råvarestrømme og en konkret vare',landscape),('13-skruen.svg','Frigørelse og genmontage vinkelret på facaden',screw),('14-maengden.svg','Målsat rumlig regneprøve',quantity)]
 
 def save(name,title,body,viewbox='0 0 600 720'):
     (OUT/name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{viewbox}" role="img" aria-labelledby="title"><title id="title">{escape(title)}</title>{DEFS}{body}</svg>')
 
-def iso(u,v,z): return (45+u+.55*v,410+.32*u-.24*v-z)
-
-def box(u,v,z,w,d,h,fill=WOOD):
-    a,b,c,e=iso(u,v,z),iso(u+w,v,z),iso(u+w,v,z+h),iso(u,v,z+h)
-    return poly([iso(u,v+d,z+h),iso(u+w,v+d,z+h),c,e],'#eee5d4')+poly([b,iso(u+w,v+d,z),iso(u+w,v+d,z+h),c],'#c8c9b5')+poly([a,b,c,e],fill)
-
-def fibre_patch(x,y,w,h): return rect(x,y,w,h,FIBRE)+rect(x,y,w,h,'url(#fibre)')
-
-def wall(notes=True):
-    # A graphical fan keeps every function exposed; no construction dimensions.
-    s=box(0,0,0,106,8,260,'#e9e7dc')
-    s+=box(65,0,0,14,26,260,WOOD)+box(157,0,0,14,26,260,WOOD)
-    s+=box(130,0,0,106,2,260,'#b98e81')
-    s+=box(195,0,0,106,57,260,FIBRE)
-    s+=poly([iso(209,0,14),iso(287,0,14),iso(287,0,246),iso(209,0,246)],'url(#fibre)')
-    s+=box(195,0,0,14,57,260,WOOD)+box(287,0,0,14,57,260,WOOD)
-    s+=box(209,0,0,78,57,14,WOOD)+box(209,0,246,78,57,14,WOOD)
-    s+=box(260,0,0,106,7,260,'#b1bdb0')
-    s+=box(325,0,0,14,27,260,WOOD)+box(417,0,0,14,27,260,WOOD)
-    for z in [60,200]:s+=box(325,29,z,106,14,14,WOOD)
-    for u in [390,426,462]:s+=box(u,0,0,34,12,260,'#c5ad83')
-    if not notes:return s
-    for n,u in enumerate(range(0,391,65),1):
-        x,y=iso(u+20,0,280);s+=number(x,y,n)
-        a,b=iso(u+20,0,263),iso(u+20,0,259);s+=line(*a,*b,'guide')
-    labels=['Beklædning','Installationsrum','Tæthedsplan','Skelet + isolering','Vindspærre','Facadehulrum','Regnskærm']
-    for i,l in enumerate(labels):
-        x=35 if i<4 else 322;y=600+(i if i<4 else i-4)*32
-        s+=number(x,y-6,i+1)+text(x+24,y,l,'small')
-    return s
-
-def samples():
-    s=text(30,38,'RÅVARE','small')+text(335,38,'BEARBEJDET FORM','small')
-    names=['Træ','Halm','Hamp','Ålegræs']
-    for i,name in enumerate(names):
-        y=90+i*137;s+=text(30,y,name)
-        if i==0:
-            s+=rect(35,y+18,160,58,WOOD)+rect(35,y+18,160,58,'url(#wood)')
-            s+=rect(340,y+18,190,58,FIBRE)+rect(340,y+18,190,58,'url(#fibre)')
-        elif i==1:
-            for j in range(9):s+=line(40+j*13,y+27,49+j*13,y+76)+line(40+j*13,y+47,47+j*13,y+46,'guide')
-            s+=rect(340,y+18,190,58,FIBRE)+rect(340,y+18,190,58,'url(#fibre)')
-        elif i==2:
-            for j in range(8):s+=f'<path d="M{40+j*18} {y+76}Q{20+j*18} {y+44} {53+j*18} {y+21}" class="edge"/>'
-            s+=rect(340,y+18,190,58,'#ded9c0')
-            for j in range(8):s+=line(350+j*22,y+24,350+j*22,y+71,'guide')
-        else:
-            for j in range(7):s+=f'<path d="M{45+j*18} {y+73}Q{20+j*18} {y+38} {55+j*18} {y+20}" class="edge"/>'
-            s+=rect(340,y+18,190,58,FIBRE,'edge',20)+rect(340,y+18,190,58,'url(#fibre)','edge',20)
-        s+=line(240,y+44,305,y+44,'water')
-    s+=line(30,650,570,650,'guide')+text(30,684,'Ler: mineralsk ledsager, ikke plantefiber.','small')
-    return s
-
-def sea_roles():
-    s=''
-    for i,t in enumerate(['Skjult i væggen','Fladen mod rummet','Bundtet mod vejret']):
-        y=55+i*216;s+=number(33,y, i+1)+text(60,y+6,t)
-        s+=rect(120,y+38,24,112,WOOD)+fibre_patch(144,y+38,250,112)
-        if i==0:s+=rect(394,y+38,18,112,'#e4e6db')
-        elif i==1:
-            s+=f'<path d="M394 {y+38}Q447 {y+94} 394 {y+150}" class="cut"/>'
-            s+=text(450,y+99,'Hørstof','small')
-        else:
-            s+=rect(440,y+38,82,112,FIBRE,'edge',36)+rect(440,y+38,82,112,'url(#fibre)','edge',36)
-            s+=line(453,y+49,453,y+139,'guide')+line(477,y+40,477,y+148,'guide')+line(501,y+49,501,y+139,'guide')
-            s+=line(394,y+93,433,y+93,'guide')
-    return s
-
-def thickness():
-    s=text(30,45,'ÉT PRODUKT · ÉT HOMOGENT LAG','small')
-    s+=fibre_patch(120,105,330,130)+line(480,105,480,235,'guide')
-    s+=line(465,105,492,105,'guide')+line(465,235,492,235,'guide')
-    s+=text(533,164,'180','big','middle')+text(533,194,'mm','small','middle')
-    s+=text(300,357,'R = 0,180 / 0,036','big','middle')+text(300,401,'= 5,00 m²K/W','big','middle')
-    s+=text(300,441,'Deklareret λD = 0,036 W/(m·K)','small','middle')
-    s+=line(30,480,570,480,'guide')+text(30,518,'VÆGGEN HAR OGSÅ ANDRE VEJE','small')
-    s+=fibre_patch(80,555,440,92)
-    for x in [80,285,500]:s+=rect(x,555,20,92,WOOD)
-    s+=line(170,540,170,662,'water')+line(295,540,295,662,'move')
-    s+=text(80,699,'Lagets R er ikke væggens U.','small')
-    return s
-
-def air():
-    s=text(30,40,'SAMME VÆG · TO TRANSPORTVEJE','small')
-    for j,name in enumerate(['Diffusion gennem lagene','Luft gennem en utæthed']):
-        y=90+j*220;s+=text(30,y,name)
-        s+=rect(190,y+25,20,140,'#e8e4d7')+fibre_patch(210,y+25,200,140)+rect(410,y+25,13,140,'#afbaad')
-        if j==0:
-            s+=line(190,y+25,190,y+165,'seal')
-            for z in [63,96,129]:s+=line(135,y+z,460,y+z,'water dash')
-        else:
-            s+=line(190,y+25,190,y+84,'seal')+line(190,y+113,190,y+165,'seal')
-            s+=rect(155,y+87,90,14,'#e2e4dc')
-            s+=f'<path d="M100 {y+108}H265Q350 {y+108} 390 {y+60}" class="water"/>'
-    s+=text(30,570,'SAMMENHÆNGEN VED SAMLINGEN','small')
-    s+=rect(130,600,345,45,'#dedccf')
-    s+=f'<circle cx="300" cy="622" r="11" fill="#e2e4dc" stroke="{INK}" stroke-width="1.15"/>'
-    s+=f'<path d="M150 622H282A18 18 0 0 1 318 622H455" class="seal"/>'
-    s+=text(300,688,'Forbindelse, underlag og plads til hånden','small','middle')
-    return s
-
-def rain():
-    s=text(30,40,'INDE','small')+text(470,40,'UDE','small')
-    s+=rect(130,100,170,370,FIBRE)+rect(130,100,22,370,WOOD)+rect(298,100,12,370,'#aab7a7')
-    s+=rect(355,100,25,300,WOOD)+rect(400,100,25,315,'#c5ad83')
-    s+=line(310,420,365,432,'cut')+line(365,432,440,447,'cut')+line(440,447,440,467,'cut')
-    s+=rect(130,471,190,80,'#d5d8d2')+line(130,470,300,470,'seal')
-    s+=line(425,550,575,595,'edge')+line(90,585,130,585,'edge')
-    s+=f'<path d="M455 150V335Q455 398 468 418" class="water"/>'
-    s+=f'<path d="M343 260V401Q343 425 435 444L476 462" class="water"/>'
-    s+=number(320,160,5)+number(345,350,6)+number(423,205,7)
-    s+=line(425,437,528,395,'guide')+text(570,370,'Drypkant','small','end')
-    s+=line(300,471,470,510,'guide')+text(570,533,'Adskillelse mod fugt','small','end')
-    s+=text(30,638,'Vand følges helt ud af samlingen.')+text(30,678,'Tal 5-7 henviser til væggen på tavle 03.','small')
-    return s
-
-def laboratory():
-    s=text(30,40,'TRE FORSØGSBELASTNINGER','small')
-    for i,t in enumerate(['Oversvømmelse','Vedvarende vand','Meget høj RF']):
-        x=35+i*190;s+=rect(x,85,160,130,'#f8f7ef')+fibre_patch(x+28,125,100,65)
-        if i==0:s+=rect(x+2,100,156,112,'#39738b22')+line(x,100,x+160,100,'water')
-        elif i==1:s+=rect(x+2,185,156,28,'#39738b33')+line(x+80,113,x+80,174,'water')
-        else:
-            for j in range(3):s+=f'<path d="M{x+32+j*45} 117q-14-12 0-23" class="water"/>'
-        s+=text(x+80,249,t,'small','middle')
-    s+=line(30,290,570,290,'guide')+text(30,315,'Frit tørrende prøve')
-    s+=fibre_patch(65,370,160,85)
-    for x in [90,160,220]:s+=line(x,360,x+10,335,'water')
-    s+=text(30,500,'23 °C · ca. 45 % RF','small')
-    s+=text(330,315,'Indbygget prøve')+rect(365,355,16,150,'#d7d7cd')+fibre_patch(381,355,110,150)+rect(491,355,16,150,'#d7d7cd')
-    s+=line(435,350,435,330,'water')+text(300,550,'Færre åbne tørreflader','small')
-    s+=text(30,633,'En laboratorietid er ikke en tørrefrist')+text(30,666,'for den lukkede konstruktion.')
-    return s
-
-def closing():
-    s=''
-    for i,(title,sub) in enumerate([('Levering','Hvad kom frem?'),('Beskyttelse','Hvad skete der undervejs?'),('Før lukning','Hvad ligger nu i væggen?')]):
-        y=65+i*225;s+=number(35,y,i+1)+text(65,y+5,title)
-        s+=rect(90,y+45,230,72,FIBRE)+rect(90,y+45,230,72,'url(#fibre)')
-        if i==0:s+=rect(80,y+117,260,17,WOOD)+rect(100,y+134,40,15,WOOD)+rect(280,y+134,40,15,WOOD)
-        elif i==1:s+=poly([(70,y+34),(205,y+2),(340,y+34)],'#c4cebf')+line(80,y+34,80,y+139)+line(330,y+34,330,y+139)
-        else:s+=rect(90,y+42,20,115,WOOD)+rect(300,y+42,20,115,WOOD)+line(250,y+20,220,y+70,'move')+rect(245,y-2,55,35,'#eee')
-        s+=text(355,y+70,'PARTI A','small')+text(355,y+100,'Sted · dato','small')+text(90,y+180,sub,'small')
-    return s
-
-def fire():
-    s=''
-    for i,(t,sub) in enumerate([('Materialet','Reaktion på brand'),('Beklædningen','Beskyttelse af det bagvedliggende'),('Bygningsdelen','Bæring og / eller adskillelse')]):
-        y=50+i*220;s+=number(32,y,i+1)+text(63,y+6,t)+text(63,y+37,sub,'small')
-        s+=fibre_patch(270,y+63,220,95)
-        if i>0:s+=rect(245,y+63,25,95,'#dcddd3')
-        if i==2:
-            s+=rect(270,y+63,18,95,WOOD)+rect(472,y+63,18,95,WOOD)
-            s+=rect(234,y+99,50,34,'#fff')+line(242,y+114,285,y+114,'move')
-        for j in range(3):s+=f'<path d="M{135+j*27} {y+149}q-22-25 2-62q20 30 0 62" fill="#b56b4233" stroke="#a94c3c" stroke-width="1.1"/>'
-        s+=line(203,y+116,235,y+116,'move')
-    return s
-
-def sound():
-    s=text(30,38,'ÉT RUM','small')+rect(65,80,470,180,'none','cut')+rect(516,81,18,178,FIBRE)
-    s+=f'<path d="M125 185L360 80L516 180" class="water"/>'
-    s+=f'<path d="M516 180L398 222" class="water dash" opacity=".45"/>'
-    s+=text(30,300,'Absorption og efterklang')+line(30,340,570,340,'guide')
-    s+=text(30,380,'TO RUM','small')+rect(65,425,470,175,'none','cut')+rect(290,426,20,173,WOOD)
-    s+=line(120,515,460,515,'water')
-    s+=f'<path d="M115 470V415H450V470" class="move dash"/>'
-    s+=text(30,650,'Direkte vej og flankevej')+text(30,687,'Lydisolering omfatter også samlingerne.','small')
-    return s
-
-def carbon():
-    s=text(30,40,'KULSTOF I ET MATERIALE','small')
-    s+=poly([(70,175),(125,80),(180,175)],'#b4c2a9')+rect(117,175,16,62,WOOD)
-    s+=rect(300,115,100,115,WOOD)+rect(300,115,100,115,'url(#wood)')
-    s+=line(185,164,280,164,'water')+text(345,270,'I bygningen','small','middle')
-    s+=f'<path d="M412 165H535V90" class="water"/>'+text(545,60,'Senere forløb','small','end')
-    s+=text(30,325,'REGNSKABETS FASER','small')
-    for x,w,t,sub in [(30,160,'A','Før og under byggeri'),(190,160,'B','Brug og udskiftning'),(350,150,'C','Efter brug')]:
-        s+=rect(x,365,w,100,'#e6e9df')+text(x+20,400,t,'big')+text(x+12,446,sub,'micro')
-    s+=line(518,340,518,525,'guide dash')+rect(530,365,50,100,'none','edge dash')+text(555,416,'D','big','middle')
-    s+=text(30,550,'Et negativt A1-A3 er ikke hele forløbet.')
-    s+=text(30,594,'Samme funktion · samme periode','small')+text(30,627,'Produkt, mængde og kilde skal passe sammen.','small')+text(30,678,'Ingen klimatal er beregnet på denne tavle.','small')
-    return s
-
-def landscape():
-    s=text(30,40,'RÅVAREN BLIVER TIL PÅ ET STED','small')
-    for i in range(7):s+=line(45+i*24,220,53+i*24,120)+line(50+i*24,175,38+i*24,160,'guide')
-    s+=text(35,270,'Marken')
-    for i in range(3):
-        x=365+i*60;s+=poly([(x,220),(x+23,120),(x+46,220)],'#becbb5')+rect(x+20,220,7,30,WOOD)
-    s+=text(360,290,'Skoven')
-    s+=line(165,320,245,410,'water')+line(435,320,355,410,'water')
-    s+=rect(220,415,160,100,FIBRE)+text(300,457,'Forarbejdning','small','middle')+text(300,488,'+ øvrigt indhold','small','middle')
-    s+=line(220,470,95,560,'water')+line(300,520,300,580,'water')+line(380,470,505,560,'water')
-    s+=text(30,605,'Andre anvendelser','small')+text(300,615,'Byggevaren','small','middle')+text(570,605,'Øvrige strømme','small','end')
-    s+=text(30,683,'Oprindelsen følger med leverancen.','small')
-    return s
-
-def screw():
-    s=text(30,40,'FORSIDEN · ADGANG TIL SKRUERNE','small')
-    for y in [135,300]:s+=rect(80,y,430,26,WOOD)
-    for i in range(6):
-        x=90+i*70;s+=rect(x,95,55,285,'#eadab9' if i==2 else '#c5ad83')
-    for y in [148,313]:
-        s+=f'<circle cx="257" cy="{y}" r="7" fill="#f4eee1" stroke="{INK}" stroke-width="1.2"/>'+line(253,y-4,261,y+4)
-    s+=text(90,405,'Skruerne løsnes fra forsiden','small')
-    s+=line(30,420,570,420,'guide')+text(30,461,'OVENFRA · UD AF FACADEPLANET','small')
-    s+=rect(80,510,430,26,WOOD)
-    for i in range(6):
-        x=90+i*70;s+=rect(x,550,55,16,'none' if i==2 else '#c5ad83','guide dash' if i==2 else 'edge')
-    s+=rect(230,642,55,16,'#eadab9')+line(257,577,257,627,'move')
-    s+=text(327,610,'Vinkelret ud','small')+text(327,639,'Naboerne bliver','small')
-    s+=text(30,701,'Montage og genmontage er to prøver.','small')
-    return s
-
-def quantity():
-    s=text(30,40,'EN GEOMETRISK REGNEPRØVE','small')
-    x,y,w,t=100,100,400,18
-    s+=rect(x,y,w,w,WOOD,'cut')+fibre_patch(x+t,y+t,w-2*t,w-2*t)
-    for joint_x in [x+t,x+w-t]:
-        s+=line(joint_x,y,joint_x,y+t)+line(joint_x,y+w-t,joint_x,y+w)
-    s+=line(x,y+420,x+w,y+420,'guide')+line(x,y+410,x,y+433,'guide')+line(x+w,y+410,x+w,y+433,'guide')+text(300,558,'1.000 mm','small','middle')
-    s+=line(70,y,70,y+w,'guide')+text(60,315,'1 m','small','end')
-    s+=text(30,603,'Træ 45 × 180 mm: 3,82 m','small')
-    s+=text(30,638,'Isolering: ≈ 0,149 m³','small')
-    s+=text(30,673,'Et helt fladelag: 1,00 m² før overlap','small')
-    return s
-
-DRAWINGS = [('01-proever.svg','Fire råvarer og bearbejdede former',samples),('02-laesoe.svg','Samme råvare i tre roller',sea_roles),('03-vaeggen.svg','Væggens syv funktionelle lag',wall),('04-tykkelsen.svg','Isoleringslagets deklarerede modstand',thickness),('05-luften.svg','Diffusion og luftlækage',air),('06-regnen.svg','Vandets vej ved facadens fod',rain),('07-forsoeget.svg','Forsøg og indbygning',laboratory),('08-lukningen.svg','Leverancen gennem byggeforløbet',closing),('09-branden.svg','Tre forskellige brandspørgsmål',fire),('10-lyden.svg','Lyd i et rum og mellem rum',sound),('11-kulstoffet.svg','Kulstof og livscyklusfaser',carbon),('12-landskabet.svg','Råvarens oprindelse og andre strømme',landscape),('13-skruen.svg','Et bræt løsnes fra sit underlag',screw),('14-maengden.svg','Mængder fra en geometrisk prøve',quantity)]
-
-if __name__ == '__main__':
+if __name__=='__main__':
     OUT.mkdir(exist_ok=True)
-    save('00-omslag.svg','Væggen foldet ud i syv funktioner',wall(False),'25 115 560 455')
-    for name,title,draw in DRAWINGS:save(name,title,draw())
+    save('00-omslag.svg','Væggen åbnet, så materialerne kan læses',group(wall_part(),40,340,1.4),'25 -170 540 540')
+    for filename,title,drawing in DRAWINGS:save(filename,title,drawing())
     geometry={'unit':'m','status':'Geometrisk regneprøve, ikke statisk dimensioneret','width':1,'height':1,'timber_cross_section':[.045,.18],'members':[{'count':2,'length':1},{'count':2,'length':.91}],'timber_length':3.82,'timber_volume':.030942,'insulation_volume':.149058,'face_area_before_overlaps':1,'excluded':['Fastgørelser','Øvrige lag','Overlap','Indkøb og spild'],'thermal_reading_example':{'product':'Gutex Thermoflex','edition':'2026-08','lambda_D_W_mK':.036,'thickness_m':.180,'R_D_m2K_W':5,'scope':'Kun homogent lag, ikke væggens U-værdi'}}
     (OUT.parent/'geometri.json').write_text(json.dumps(geometry,ensure_ascii=False,indent=2)+'\n')

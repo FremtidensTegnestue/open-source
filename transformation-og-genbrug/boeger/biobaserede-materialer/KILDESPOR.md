@@ -31,7 +31,7 @@ Artiklens tekst omtaler 14 materialer, mens tabel 1 har koderne 01–15, herunde
 
 De 14 tavler er tegnet særskilt til teksten. De bruger lige konturer, beskårne materialemønstre, mørkere snit og korte henvisninger. Blå pile viser transport eller et forløb. Røde pile viser bevægelse eller en særskilt vej; den røde streg uden pile i lufttæthedsdiagrammet er tæthedsplanet. Pilenes bredde er ikke en målt størrelse.
 
-Den rumlige væg er en grafisk foldning af syv funktioner, ikke en målfast samling. Lægter i to retninger viser underlag og et bagvedliggende facadehulrum. Diagrammet med det aftagelige bræt viser kun beklædning og fastgørelsesunderlag; ventilation og kontralægter er udeladt dér. Det vandrette plansnit viser udtagning vinkelret på facaden. Brand, fugt, bevægelser og fastgørelser skal stadig afstemmes i et konkret projekt. Adskillelse er et tilvalg.
+Den rumlige væg er samlet og grafisk åbnet, så syv funktioner bliver synlige. De samme numre findes i et vandret lagprincip; proportionerne er ikke en målfast projektering. Lægter i to retninger viser underlag og et bagvedliggende facadehulrum. Diagrammet med det aftagelige bræt viser kun beklædning og fastgørelsesunderlag; ventilation og kontralægter er udeladt dér. Front, rumlig visning og vandret plansnit viser samme udtagning vinkelret på facaden samt genmontage. Brand, fugt, bevægelser og fastgørelser skal stadig afstemmes i et konkret projekt. Adskillelse er et tilvalg.
 
 ### Efterregning
 
@@ -49,3 +49,7 @@ Regneprøven har to ubrudte sidestykker på 1 m og to tværstykker imellem dem p
 Begge udgaver sættes med seriens fælles skabelon: 170 × 240 mm beskåret, tekst og tavle over for hinanden, klikbare henvisninger og 36 sider inklusive omslag. Der følger også HTML til almindelig browserlæsning. SVG-tavlernes tekst er bevaret som tekst.
 
 Digital kontrol omfatter hele satsen, afskæring, skrifter, links, de to regneprøver og særskilte gråtoneudsnit. Den erstatter ikke et fysisk prøvetryk eller en menneskelig læseprøve. Detaljerne er læremateriale og har ingen samlet projektspecifik eftervisning.
+
+## Grafisk revision R02
+
+Alle 14 tavler og omslaget er gennemtegnet efter en særskilt undersøgelse af primære arkitektoniske referencer. Se [grafiske referencer, læsesteder og anvendte greb](GRAFIK.md). De grafiske referencer ændrer ikke de otte fagkilders status eller tilføjer produkt- og klimadata. Regneprøverne er uændrede.

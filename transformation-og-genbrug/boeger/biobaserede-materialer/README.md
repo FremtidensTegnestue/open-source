@@ -2,9 +2,9 @@
 
 Biobaserede materialer fra råvare til bygningsdel. Følg fibre fra bordets materialeprøver ind i væggen, ud mod vejret og frem til den næste reparation. Det Moderne Tanghus på Læsø giver et historisk nedslag; en egen læsemodel forbinder bogens spørgsmål om varme, fugt, brand, lyd, ressourcer og mængder.
 
-[Læs bogen som PDF](bog.pdf?raw=true) · [Læs i browseren](bog.html) · [Trykfil med udfald](tryk.pdf?raw=true) · [Kilder og tegningsgrundlag](KILDESPOR.md)
+[Læs bogen som PDF](bog.pdf?raw=true) · [Læs i browseren](bog.html) · [Trykfil med udfald](tryk.pdf?raw=true) · [Kilder og tegningsgrundlag](KILDESPOR.md) · [Grafiske referencer og greb](GRAFIK.md)
 
-36 sider, 14 illustrerede opslag. Samme bogformat og sats som seriens øvrige fortællende bind. Første læseudgave, 27. november 2026. Illustrationerne er principtegninger; bogen indeholder ingen frigivne udførelsesdetaljer.
+36 sider, 14 illustrerede opslag. Samme bogformat og sats som seriens øvrige fortællende bind. Grafisk revideret læseudgave R02, 27. november 2026. Illustrationerne er principtegninger; bogen indeholder ingen frigivne udførelsesdetaljer.
 
 ## I bogen
 
