@@ -12,7 +12,7 @@ Originaludgaverne er hentet og de anvendte afsnit læst 27. november 2026. Kilde
 | 4 · Tykkelsen | Gutex Thermoflex, datablad 2026-08, PDF 1 og 4 | λD = 0,036 W/(m·K) og deklareret R ved 180 mm = 5,00 m²K/W. λB = 0,038 i databladets tyske beregningssammenhæng er en anden værdi. Intet dansk dimensioneringsvalg udledes. |
 | 5 · Luften | BUILD 2026:25, trykt s. 25–27; BUILD 2024:10, trykt s. 41 | Diffusion og lufttransport er forskellige; tæthedsplanet og forbindelser skal hænge sammen. Der gives intet generelt sd-krav eller dampbremseprodukt. |
 | 6 · Regnen | BUILD 2024:10, trykt s. 50–51 og 59–60 | Beskyttelse, afvanding og konstruktive overgange. Sokkel, fald og ventilationsåbninger er ikke dimensioneret her. |
-| 7 · Forsøget | Andersen og Rasmussen 2025, metode, resultater og diskussion, PDF 4–10 | Tre belastninger og produktforskelle. Fri tørring ved ca. 23 °C / 45 % RF kan ikke overføres som tørretid til en lukket væg. |
+| 7 · Forsøget | Andersen og Rasmussen 2025, metode, resultater og diskussion, PDF 4–10 | Tre belastninger og produktforskelle. Tørring i bokse uden låg ved ca. 23 °C / 45 % RF kan ikke overføres som tørretid til en lukket væg. |
 | 8 · Lukningen | BUILD 2024:10, trykt s. 37–41 og 62–64 | Modtagelse, fugtbeskyttelse og kontrol før lukning. Ingen universel fugtgrænse. |
 | 9 · Branden | Brandbank 2026, version 01, trykt s. 12–15, 28–29 og 70–73 / PDF-opslag 7–8, 15, 36–37 | Reaktion, beskyttelse og brandmodstand samt klassifikationens anvendelsesområde og gennemføringer. Væggen har ingen tildelt brandklasse. |
 | 10 · Lyden | BUILD 2026:25, trykt s. 39–41 / PDF 41–43 | Lette konstruktioner, forbindelser og flankeveje. Ingen lydtal eller beregnet bygningsydelse. |
@@ -23,7 +23,7 @@ Originaludgaverne er hentet og de anvendte afsnit læst 27. november 2026. Kilde
 
 ## Hvad forsøget faktisk viser
 
-Andersen og Rasmussen tester nye, små produktprøver i tre gentagelser. Oversvømmelsen varer 24 timer, hvorefter prøverne tørrer frit. Vedvarende vand og meget høj relativ fugtighed er særskilte worst case-forsøg. Produkterne er ikke prøvet som bogens væg. Råvarens familienavn kan derfor ikke bruges som en generel rangordning af skimmelmodstand.
+Andersen og Rasmussen tester nye, små produktprøver i tre gentagelser. Oversvømmelsen varer 24 timer; derefter afdrænes vandet, og prøverne tørrer i deres bokse uden låg. I forsøg 2 tilsættes vand svarende til 20 % af prøvens oprindelige vægt i boksens bund, og boksen lukkes. I forsøg 3 står prøven i en perforeret indre boks over vand og udsættes for meget fugtig luft; væske og prøve er adskilt. De to sidste er særskilte worst case-forsøg. Produkterne er ikke prøvet som bogens væg. Råvarens familienavn kan derfor ikke bruges som en generel rangordning af skimmelmodstand.
 
 Artiklens tekst omtaler 14 materialer, mens tabel 1 har koderne 01–15, herunder mineralsk lerpuds. Vi gengiver produktafgrænsningen uden at gøre dette antal til et selvstændigt resultat eller gætte på den ekstra posts forsøgsrolle. Bogens tre små forsøgsdiagrammer viser belastningsprincipperne, ikke et målfast apparatur eller kopierede forsøgsdata.
 
@@ -31,7 +31,7 @@ Artiklens tekst omtaler 14 materialer, mens tabel 1 har koderne 01–15, herunde
 
 De 14 tavler er tegnet særskilt til teksten. De bruger lige konturer, beskårne materialemønstre, mørkere snit og korte henvisninger. Blå pile viser transport eller et forløb. Røde pile viser bevægelse eller en særskilt vej; den røde streg uden pile i lufttæthedsdiagrammet er tæthedsplanet. Pilenes bredde er ikke en målt størrelse.
 
-Den rumlige væg er samlet og grafisk åbnet, så syv funktioner bliver synlige. De samme numre findes i et vandret lagprincip; proportionerne er ikke en målfast projektering. Lægter i to retninger viser underlag og et bagvedliggende facadehulrum. Diagrammet med det aftagelige bræt viser kun beklædning og fastgørelsesunderlag; ventilation og kontralægter er udeladt dér. Front, rumlig visning og vandret plansnit viser samme udtagning vinkelret på facaden samt genmontage. Brand, fugt, bevægelser og fastgørelser skal stadig afstemmes i et konkret projekt. Adskillelse er et tilvalg.
+Den rumlige væg er samlet og grafisk åbnet, så syv funktioner bliver synlige. Snit A–A dannes af de samme 22 geometriske dele som rumfiguren. Proportionerne er læsemodellens, ikke en projekteret væg. Midterstolpen står mellem top- og bundstykke. Lægter uden for snitplanet ses stiplet. Lægter i to retninger viser underlag og et bagvedliggende facadehulrum. Diagrammet med det aftagelige bræt viser kun beklædning og fastgørelsesunderlag; ventilation og kontralægter er udeladt dér. Front, rumlig visning og vandret plansnit viser samme udtagning vinkelret på facaden samt genmontage. Brand, fugt, bevægelser og fastgørelser skal stadig afstemmes i et konkret projekt. Adskillelse er et tilvalg.
 
 ### Efterregning
 
@@ -50,6 +50,6 @@ Begge udgaver sættes med seriens fælles skabelon: 170 × 240 mm beskåret, tek
 
 Digital kontrol omfatter hele satsen, afskæring, skrifter, links, de to regneprøver og særskilte gråtoneudsnit. Den erstatter ikke et fysisk prøvetryk eller en menneskelig læseprøve. Detaljerne er læremateriale og har ingen samlet projektspecifik eftervisning.
 
-## Grafisk revision R02
+## Systematisk grafisk kontrol R03
 
-Alle 14 tavler og omslaget er gennemtegnet efter en særskilt undersøgelse af primære arkitektoniske referencer. Se [grafiske referencer, læsesteder og anvendte greb](GRAFIK.md). De grafiske referencer ændrer ikke de otte fagkilders status eller tilføjer produkt- og klimadata. Regneprøverne er uændrede.
+Alle 14 tavler og omslaget er gennemgået enkeltvis. Konkrete rettelser omfatter fælles geometri for snit og rumfigur, entydige mål, materialeidentitet, overlæg og kildetro forsøgsprincipper. De primære arkitektoniske referencer bruges som grafisk grundlag. Se [grafiske referencer, læsesteder og anvendte greb](GRAFIK.md). De grafiske referencer ændrer ikke de otte fagkilders status eller tilføjer produkt- og klimadata. Regneprøverne er uændrede.

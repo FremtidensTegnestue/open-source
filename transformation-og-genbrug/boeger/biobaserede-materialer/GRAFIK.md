@@ -1,8 +1,8 @@
 # Tegningen skal forklare
 
-Grafisk revision R02 · 27. november 2026.
+Systematisk grafisk kontrol R03 · 27. november 2026.
 
-Arkitekter læser også med øjnene. Et korrekt tal og en forklarende billedtekst er ikke nok, hvis tegningen ikke viser, hvor materialet sidder, hvad der møder det, og hvilken vej vand, luft eller en løsnet del bevæger sig. Derfor er omslaget og alle 14 tavler gennemtegnet. Bogens fagkilder og de to regneprøver er uændrede.
+Arkitekter læser også med øjnene. Et korrekt tal og en forklarende billedtekst er ikke nok, hvis tegningen ikke viser, hvor materialet sidder, hvad der møder det, og hvilken vej vand, luft eller en løsnet del bevæger sig. Omslaget og alle 14 tavler er derfor gennemgået én ad gangen med kontrol af betydning, geometri, materialer, henvisninger og færdig sats. Bogens fagkilder og de to regneprøver er uændrede.
 
 ## Referencer, som faktisk er undersøgt
 
@@ -19,12 +19,12 @@ Ingen billeder, tegninger eller PDF-filer fra referencerne er kopieret ind i bog
 
 ## Grebene i denne bog
 
-- **Rumlig sammenhæng:** Væggen er samlet og grafisk åbnet. Syv lagnumre forbinder den med et vandret lagprincip. Loftets polstring er tegnet som et loft; den aftagelige facade vises forfra, rumligt og i plan.
+- **Rumlig sammenhæng:** Væggen er samlet og grafisk åbnet. Syv lagnumre forbinder den med snit A–A, som dannes af de samme 22 geometriske dele. Snitplanet er markeret i rumfiguren; lægter uden for planet vises stiplet. Loftets polstring er tegnet som et loft; den aftagelige facade vises forfra, rumligt og i plan.
 - **Materialer:** Træ, endetræ, fibre, tekstil og mineralsk underlag har forskellige, beskårne mønstre. Konturerne følger geometrien; mønsterstregerne er ikke skæve konstruktionskanter.
 - **Hierarki:** Snit er mørkest og kraftigst. Synlige kanter følger efter. Henvisninger, baggrund og materialetegning er lettere. Farven understøtter forskellen; den bærer ikke forklaringen alene.
 - **Bevægelse:** Pile viser en faktisk vej gennem det tegnede. Blå viser transport eller forløb. Rød viser udtagning eller en særskilt vej. Rød streg uden pile viser tæthedsplanet. Pilenes bredde er ikke en måling.
 - **Samme genstand:** Parti A følger materialet fra levering til væg. Det samme fremhævede bræt bliver taget ud og ført tilbage. I regneprøven kan de fire træstykker, dybden og isoleringsrummet findes i tegningen.
-- **Præcis afgrænsning:** Et princip er mærket som princip. Rumlighed gør ikke en tegning til en eftervist udførelsesdetalje. Lagproportionerne i den gennemgående væg er illustrative; kun den særskilte geometriske regneprøve har de angivne modelmål.
+- **Præcis afgrænsning:** Et princip er mærket som princip. Forsøgstavlen følger originalmetoden: vand i bunden af en lukket boks, prøve over vand og tørring i boks uden låg er adskilt. En åben boks må ikke tegnes som en fritliggende prøve. Rumlighed gør ikke en tegning til en eftervist udførelsesdetalje. Lagproportionerne i den gennemgående væg er illustrative; kun den særskilte geometriske regneprøve har de angivne modelmål.
 
 ## Kontrollen skal også være visuel
 

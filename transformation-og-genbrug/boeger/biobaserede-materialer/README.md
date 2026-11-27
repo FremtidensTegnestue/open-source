@@ -4,7 +4,7 @@ Biobaserede materialer fra råvare til bygningsdel. Følg fibre fra bordets mate
 
 [Læs bogen som PDF](bog.pdf?raw=true) · [Læs i browseren](bog.html) · [Trykfil med udfald](tryk.pdf?raw=true) · [Kilder og tegningsgrundlag](KILDESPOR.md) · [Grafiske referencer og greb](GRAFIK.md)
 
-36 sider, 14 illustrerede opslag. Samme bogformat og sats som seriens øvrige fortællende bind. Grafisk revideret læseudgave R02, 27. november 2026. Illustrationerne er principtegninger; bogen indeholder ingen frigivne udførelsesdetaljer.
+36 sider, 14 illustrerede opslag. Samme bogformat og sats som seriens øvrige fortællende bind. Revideret læseudgave R03, 27. november 2026. Illustrationerne er principtegninger; bogen indeholder ingen frigivne udførelsesdetaljer.
 
 ## I bogen
 
@@ -14,7 +14,7 @@ Biobaserede materialer fra råvare til bygningsdel. Følg fibre fra bordets mate
 4. [Hvad gør de 180 millimeter?](bog.html#tykkelsen)
 5. [Den åbning, øjet overser](bog.html#luften)
 6. [Regnen møder først en kant](bog.html#regnen)
-7. [Prøven ligger frit i luften](bog.html#forsoeget)
+7. [Låget tages af](bog.html#forsoeget)
 8. [Dagen før væggen lukkes](bog.html#lukningen)
 9. [Tre spørgsmål til branden](bog.html#branden)
 10. [Lyden finder en anden vej](bog.html#lyden)
