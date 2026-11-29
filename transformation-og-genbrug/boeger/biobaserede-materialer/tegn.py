@@ -1,4 +1,4 @@
-"""Egne arkitektoniske læsetavler, R03. Funktionelle principper, ikke udførelsesdetaljer."""
+"""Egne arkitektoniske læsetavler, R04. Funktionelle principper, ikke udførelsesdetaljer."""
 from pathlib import Path
 from html import escape
 import json
@@ -231,7 +231,7 @@ def laboratory():
 def closing():
     s=text(30,35,'FØLG LEVERANCEN · PARTI A','small')
     for i,label in enumerate(['Ved levering','Under oplagring','Før lukning']):
-        y=99+i*210;s+=number(35,y,i+1)+text(60,y-10 if i==2 else y+6,label)
+        y=99+i*210;s+=number(35,y,i+1)+text(60,y+6,label)
         if i<2:
             body=box(0,0,0,230,70,14,WOOD)
             for x in [12,185]:body+=box(x,3,-18,26,62,18,WOOD)
@@ -243,8 +243,8 @@ def closing():
         else:
             body=box(0,52,0,210,6,120,'#c8d0c2')+box(15,0,0,180,50,104,'url(#fibre)')
             body+=box(0,0,0,15,50,120,WOOD)+box(195,0,0,15,50,120,WOOD)+box(-40,-25,0,44,5,120,'#eeece1')
-            s+=group(body,155,y+132)+circle(261,y+68,14,'none','seal')+call(261,y+68,555,y+152,'Sted · metode · dato','end')
-            s+=text(285,y+119,'A','small')
+            s+=group(body,155,y+148)+circle(261,y+84,14,'none','seal')+call(261,y+84,555,y+152,'Sted · metode · dato','end')
+            s+=text(285,y+135,'A','small')
     s+=text(30,701,'Mærket følger materialet ind i væggen.','small')
     return s
 

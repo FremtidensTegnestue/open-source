@@ -60,7 +60,7 @@
     }
     const paragraphs=[...a.children].filter(el=>el!==h && el!==fig && !el.matches('.sources'));
     page('chapter',a.id,book,label('Kapitel '+String(i+1).padStart(2,'0'))+markup(h)+paragraphs.map(markup).join('')+
-      '<div class="sources">'+sources.map(markup).join(' · ')+'</div>');
+      '<div class="sources">'+a.querySelector('.sources').innerHTML+'</div>');
     const plate = page('faceplate','tavle-'+a.id, text(h),label('Tavle '+String(i+1).padStart(2,'0'))+markup(fig));
     const image = plate.querySelector('img[data-bredde-mm]');
     if (image) {

@@ -4,7 +4,9 @@ Biobaserede materialer fra råvare til bygningsdel. Følg fibre fra bordets mate
 
 [Læs bogen som PDF](bog.pdf?raw=true) · [Læs i browseren](bog.html) · [Trykfil med udfald](tryk.pdf?raw=true) · [Kilder og tegningsgrundlag](KILDESPOR.md) · [Grafiske referencer og greb](GRAFIK.md)
 
-36 sider, 14 illustrerede opslag. Samme bogformat og sats som seriens øvrige fortællende bind. Revideret læseudgave R03, 27. november 2026. Illustrationerne er principtegninger; bogen indeholder ingen frigivne udførelsesdetaljer.
+36 sider, 14 illustrerede opslag. Samme bogformat og sats som seriens øvrige fortællende bind. Revideret læseudgave R04, 29. november 2026. Illustrationerne er principtegninger; bogen indeholder ingen frigivne udførelsesdetaljer.
+
+I R04 er leverancetavlens tredje trin afstemt med de øvrige trin. Kildesatsen bevarer nu også kreditering uden et link, så FT's egen geometri og efterregning fremgår ved regneprøven i PDF'en. Regnegrundlag og fagkilder er uændrede. Digital gennemgang af diagrammer, grafik og layout er ikke en fysisk papirprøve eller en forståelsesprøve med nye læsere.
 
 ## I bogen
 

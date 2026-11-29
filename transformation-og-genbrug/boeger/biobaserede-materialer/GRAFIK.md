@@ -31,3 +31,9 @@ Ingen billeder, tegninger eller PDF-filer fra referencerne er kopieret ind i bog
 Hver tavle læses først alene og derefter på sin side i bogen. Kontrollen ser efter kontakter, skæringer, pilenes ender, krydsende henvisninger og samspillet mellem motiv og tekst. Udvalgte sider kontrolleres desuden i gråtoner ved trykopløsning. Skærmvisningen kontrolleres separat på smal og bred skærm.
 
 Den digitale kontrol erstatter ikke et fysisk prøvetryk på det valgte papir eller en læseprøve med andre mennesker. Det er de næste kontroller før et trykt oplag. Redigerbare originaler findes i [figurer/](figurer/) og [tegn.py](tegn.py); de faglige afgrænsninger og regnetrin findes i [KILDESPOR.md](KILDESPOR.md).
+
+### Grafik og layout, R04 · 29. november 2026
+
+Alle 14 tavler og begge omslag er genlæst visuelt i den færdige sats. Trin 3 på leverancetavlen har fået samme placering mellem nummer og overskrift som trin 1–2; selve vægfiguren er flyttet med, så overskriften ikke rammer motivet. Kildesatsen bevarer nu også tekst uden links. Dermed står FT's egen geometri og efterregning ved regneprøven i PDF'en, ligesom i webteksten. Regnegrundlag og fagkilder er uændrede.
+
+Den fælles kilderettelse er afprøvet på seriens seks fortællende bind med uændrede sidetal og uden fundet overløb. Kun dette bind har fået genbygget PDF-filer i denne runde. Små etiketter i en nedskaleret telefonfigur er ikke dokumenteret læsbare uden forstørrelse; originaltegning og zoom skal bruges til detaljerne. En læseprøve på en rigtig telefon og et fysisk prøvetryk er fortsat åbne.
