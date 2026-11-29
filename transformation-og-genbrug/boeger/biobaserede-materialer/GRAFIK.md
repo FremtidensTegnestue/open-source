@@ -22,7 +22,7 @@ Ingen billeder, tegninger eller PDF-filer fra referencerne er kopieret ind i bog
 - **Rumlig sammenhæng:** Væggen er samlet og grafisk åbnet. Syv lagnumre forbinder den med snit A–A, som dannes af de samme 22 geometriske dele. Snitplanet er markeret i rumfiguren; lægter uden for planet vises stiplet. Loftets polstring er tegnet som et loft; den aftagelige facade vises forfra, rumligt og i plan.
 - **Materialer:** Træ, endetræ, fibre, tekstil og mineralsk underlag har forskellige, beskårne mønstre. Konturerne følger geometrien; mønsterstregerne er ikke skæve konstruktionskanter.
 - **Hierarki:** Snit er mørkest og kraftigst. Synlige kanter følger efter. Henvisninger, baggrund og materialetegning er lettere. Farven understøtter forskellen; den bærer ikke forklaringen alene.
-- **Bevægelse:** Pile viser en faktisk vej gennem det tegnede. Blå viser transport eller forløb. Rød viser udtagning eller en særskilt vej. Rød streg uden pile viser tæthedsplanet. Pilenes bredde er ikke en måling.
+- **Bevægelse:** Pile viser en faktisk vej gennem det tegnede. Blå viser transport eller forløb. Rød viser udtagning eller en særskilt vej. I lufttæthedssnittet viser rød streg tæthedsplanet; frontens røde bånd viser tætningen om kablet. Pilenes bredde er ikke en måling.
 - **Samme genstand:** Parti A følger materialet fra levering til væg. Det samme fremhævede bræt bliver taget ud og ført tilbage. I regneprøven kan de fire træstykker, dybden og isoleringsrummet findes i tegningen.
 - **Præcis afgrænsning:** Et princip er mærket som princip. Forsøgstavlen følger originalmetoden: vand i bunden af en lukket boks, prøve over vand og tørring i boks uden låg er adskilt. En åben boks må ikke tegnes som en fritliggende prøve. Rumlighed gør ikke en tegning til en eftervist udførelsesdetalje. Lagproportionerne i den gennemgående væg er illustrative; kun den særskilte geometriske regneprøve har de angivne modelmål.
 
@@ -37,3 +37,16 @@ Den digitale kontrol erstatter ikke et fysisk prøvetryk på det valgte papir el
 Alle 14 tavler og begge omslag er genlæst visuelt i den færdige sats. Trin 3 på leverancetavlen har fået samme placering mellem nummer og overskrift som trin 1–2; selve vægfiguren er flyttet med, så overskriften ikke rammer motivet. Kildesatsen bevarer nu også tekst uden links. Dermed står FT's egen geometri og efterregning ved regneprøven i PDF'en, ligesom i webteksten. Regnegrundlag og fagkilder er uændrede.
 
 Den fælles kilderettelse er afprøvet på seriens seks fortællende bind med uændrede sidetal og uden fundet overløb. Kun dette bind har fået genbygget PDF-filer i denne runde. Små etiketter i en nedskaleret telefonfigur er ikke dokumenteret læsbare uden forstørrelse; originaltegning og zoom skal bruges til detaljerne. En læseprøve på en rigtig telefon og et fysisk prøvetryk er fortsat åbne.
+
+### Forklaring før form, R05 · 30. november 2026
+
+De 14 tavler er gennemgået én ad gangen med denne rækkefølge: ønsket forståelse, kilde eller geometri, figurens faktiske udsagn, mulig fejlslutning, rettelse og ny gengivelse. 13 tavler er rettet. Landskabstavlen er bevaret, fordi dens afgrænsede undersøgelsesspørgsmål ikke krævede en ny fysisk proces eller rangering.
+
+Kontrollen har især skærpet fire greb:
+
+- Henvisninger skal ramme den rigtige del både i modellen og i projektionen. Installationsrum må ikke pege på trælægten.
+- Transport skal have en fysisk mulig vej og et forklarende endepunkt. Luft må ikke tegnes gennem ubrudt plade; absorption og frigivelse af CO₂ skal vises, når de er figurens pointe.
+- Tegnerækkefølge og skalering må ikke opfinde en fysisk forskel. Fyld skal læses som fyldt volumen; samme genbrugte del bevarer sin tegnede størrelse.
+- Et forløb skal medtage de afgørende handlinger. Løse skruer er ikke nødvendigvis fri af underlaget; tilbageføring er ikke genfastgørelse.
+
+Brødtekst, alt-tekst og billedtekst følger nu de faktisk viste principper. To supplerende primære begrebskilder dækker lydtavlens absorption og flanketransmission; de er registreret med deres adgangsbegrænsninger. De fysiske regnetal og de otte oprindelige kildeudgaver er bevaret. Visuel egenkontrol af den færdige sats er fortsat adskilt fra papirprøve og nye læseres forståelse.

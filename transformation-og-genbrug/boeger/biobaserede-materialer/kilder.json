@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-27",
+  "checked": "2026-11-30",
   "scope": "Anvendte afsnit, ikke en erklæring om at alle rapporter er læst fra ende til anden.",
   "sources": [
     {
@@ -85,7 +85,7 @@
       "redistribution": "Original-PDF er ikke med i bogpakken; se udgiverens egne vilkår.",
       "doi": "10.1016/j.buildenv.2025.112720",
       "license": "CC BY 4.0 som angivet i artiklen; ingen originalfigur genbrugt",
-      "count_note": "Teksten siger 14; tabel 1 har koder 01–15, inklusive lerpuds. Bogen bruger ikke antallet som resultat."
+      "count_note": "Tekst og tabel 1 omfatter 14 materialer inklusive lerpuds. Koderne går fra 01 til 15, men kode 11 mangler. Den tidligere antagelse om en ekstra tabelpost er rettet ved faktisk rækkeoptælling."
     },
     {
       "url": "https://rbbk.imgix.net/media/1815/bogen-om-det-moderne-tanghus-paa-laesoe.pdf?fm=pdf",
@@ -96,10 +96,11 @@
       "title": "Realdania Byg · Det Moderne Tanghus på Læsø",
       "edition": "2013",
       "pdf_pages_used_and_read": [
+        28,
         29,
         30
       ],
-      "page_numbering": "Trykt s. 27–28 = PDF 29–30.",
+      "page_numbering": "Trykt s. 26–28 = PDF 28–30.",
       "used_for": "Tre roller for ålegræs; uldnet og hørstof.",
       "limits": "Historisk case, ikke aktuelle produktgodkendelser eller genanvendte gamle klimatal.",
       "redistribution": "Original-PDF er ikke med i bogpakken; se udgiverens egne vilkår."
@@ -157,7 +158,8 @@
         15,
         16,
         17,
-        31
+        31,
+        33
       ],
       "page_numbering": "PDF-sider følger de trykte tal i de anvendte afsnit.",
       "used_for": "Referenceenhed, livscyklusmoduler og biogent kulstof.",
@@ -184,6 +186,39 @@
       "used_for": "Scenarier, allokering og råvareoprindelse.",
       "limits": "Rapporten udelukker selv brug som produkt-EPD og kommercielt sammenligningsgrundlag.",
       "redistribution": "Original-PDF er ikke med i bogpakken; se udgiverens egne vilkår."
+    },
+    {
+      "id": "gyproc-rumakustik-handbog9",
+      "title": "Gyproc · Håndbog 9 · kapitel4.4 Rumakustik",
+      "url": "https://www.saint-gobain.dk/sites/mac3.saint-gobainv2.dk/files/2021-05/Gyproc%20H%C3%A5ndbog-Kapitel%204.4%20Rumakustik.pdf",
+      "edition": "Håndbog9; udgavedato ikke oplyst i det læste udtræk",
+      "pdf_pages_used_and_read": [
+        4,
+        6
+      ],
+      "page_numbering": "PDF4=trykt454; PDF6=trykt456.",
+      "used_for": "Begreber om absorption, refleksion og efterklang; ingen produktværdier eller regelfrister.",
+      "limits": "Producentvejledning. Ældre BR2010-afsnit er ikke anvendt som aktuelle danske krav. Ingen absorptionsevne overført til bogens væg.",
+      "sha256": null,
+      "downloaded": null,
+      "access_method": "Udgiverens PDF læst via weblæser. Direkte filhentning gav HTTP403, så originalens bytehash er ikke verificeret.",
+      "redistribution": "Original-PDF og figurer er ikke genudgivet."
+    },
+    {
+      "id": "nrc-soundpaths",
+      "title": "National Research Council Canada · soundPATHS · direkte og flanketransmission",
+      "url": "https://nrc.canada.ca/en/research-development/products-services/software-applications/soundpaths-web-application-predict-sound-transmission-between-rooms",
+      "edition": "Webside mærket Date modified2019-03-20",
+      "sections_used_and_read": [
+        "Overview of the application",
+        "Description of the application"
+      ],
+      "used_for": "Definition af direkte transmission gennem adskillelsen og flankeveje samt betydning af samlinger.",
+      "limits": "Der er ikke kørt en soundPATHS-beregning eller anvendt canadiske krav som danske. Sidens historiske programbeskrivelse beviser ikke den aktuelle softwares funktion.",
+      "sha256": null,
+      "downloaded": null,
+      "access_method": "Officiel webtekst læst via weblæser; ingen byteidentisk HTML-arkivering.",
+      "redistribution": "Originalside og figurer er ikke genudgivet."
     }
   ]
 }
