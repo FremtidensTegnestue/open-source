@@ -1,4 +1,4 @@
-"""Egne arkitektoniske læsetavler, R07. Funktionelle principper, ikke udførelsesdetaljer."""
+"""Egne arkitektoniske læsetavler, R08. Funktionelle principper, ikke udførelsesdetaljer."""
 from pathlib import Path
 from html import escape
 import json
@@ -535,7 +535,12 @@ def save(name,title,body,viewbox='0 0 600 720'):
 if __name__=='__main__':
     OUT.mkdir(exist_ok=True)
     cover=wall_part().replace('url(#timber)',WOOD).replace('url(#endgrain)',WOOD).replace('url(#fibre)',FIBRE)
-    save('00-omslag.svg','En præcist åbnet væg, med rolige materialeflader',group(cover,40,340,1.4),'25 -170 540 540')
+    # A graphical continuation of the removed room-side lining, in its own plane.
+    # Only the three free edges are ghosted; the surviving lining remains solid.
+    ghost=[p(50,0,300),p(267,0,300),p(267,0,0),p(50,0,0)]
+    d='M'+'L'.join(f'{x:.2f} {y:.2f}' for x,y in ghost)
+    cover+=f'<path d="{d}" fill="none" stroke="#83927e" stroke-width=".45" stroke-dasharray="3.8 3.2" stroke-linecap="round"/>'
+    save('00-omslag.svg','Åbnet væg med fin stiplet fortsættelse af frontbeklædningen',group(cover,40,340,1.4),'25 -170 540 540')
     for filename,title,drawing in DRAWINGS:save(filename,title,drawing())
     geometry={'unit':'m','status':'Geometrisk regneprøve, ikke statisk dimensioneret','width':1,'height':1,'timber_cross_section':[.045,.18],'members':[{'count':2,'length':1},{'count':2,'length':.91}],'timber_length':3.82,'timber_volume':.030942,'insulation_volume':.149058,'face_area_before_overlaps':1,'excluded':['Fastgørelser','Øvrige lag','Overlap','Indkøb og spild'],'thermal_reading_example':{'product':'Gutex Thermoflex','edition':'2026-08','lambda_D_W_mK':.036,'thickness_m':.180,'R_D_m2K_W':5,'scope':'Kun homogent lag, ikke væggens U-værdi'}}
     (OUT.parent/'geometri.json').write_text(json.dumps(geometry,ensure_ascii=False,indent=2)+'\n')

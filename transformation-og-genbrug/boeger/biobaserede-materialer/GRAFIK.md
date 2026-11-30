@@ -81,3 +81,8 @@ Et roligt snit var ikke i sig selv korrekt. Ny feedback på loftet viste, at R06
 Loftet tegnes nu som et fladt paneludsnit. Rammens og tværlistens rumsider flugter; ålegræsset ligger bag listen i rammen. To særskilte, sammenhængende tekstillag ligger i kontakt under fyldet: inderst stout, yderst synligt hørstof. Begge vender om kanterne, hvor hæftning er angivet principielt. Kontur og henvisningspunkt skal kunne aflæses i både farve og gråtone. Tekstilernes tegnede tykkelse er øget for læsning og er ikke et materialemål. Der vises ingen massiv bagplade eller hængende madrasform; tagets øvrige lag og et bestemt klikbeslag udledes ikke af kilden.
 
 Fremover opsøges det konkrete fremstillings-/montageafsnit, når en tegning påstår lagfølge, fastholdelse eller montering. Et generelt oversigtsafsnit er utilstrækkeligt til dette. Slutfiguren kontrolleres igen mod den faktiske kilde efter den grafiske bearbejdning.
+
+
+### Fin stiplet frontbeklædning R08 · 30. november 2026
+
+Den fjernede frontbeklædning på omslaget får en tynd stiplet fortsættelse i samme frontplan som den bevarede del. Linjen er 0,45 SVG-enhed mod den almindelige kant på 1,05; stipling 3,8/3,2. Den afgrænses til de tre frie kanter og har ingen fyldflade. Grebet viser, hvilket lag der er fjernet grafisk, uden at skjule væggens indre. Farve og vægt skal kontrolleres på det faktisk mørke omslag og i gråtone; lyst skærmbillede alene er utilstrækkeligt. Kildestatus er afstemt, så tegningernes illustrative status ikke forveksles med byggeteknisk eftervisning.

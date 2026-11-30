@@ -1,5 +1,9 @@
 # Kildespor for Huset af mark, skov og hav
 
+## Dokumentationsstatus · R08
+
+Essayet har et fagligt relevant og sporbart kildegrundlag med henvisninger ved alle 14 opslag. Kildetype og anvendelsesgrænse skal læses sammen: forskning, historisk case, producentdata og scenarier dokumenterer forskellige ting. Egne principvalg og regnegeometri fremgår særskilt. Der er ikke gennemført en fuld uafhængig udsagn-for-udsagn-kontrol af hele bogen eller en samlet kontrol mod aktuelle standardkrav. Loftrettelsen i R07 viser, at en relevant kilde ikke sikrer korrekt dækning, når det afgørende afsnit overses. To supplerende lydkilder er læst på nettet uden verificeret originalhash; det er en sporbarhedsgrænse, ikke i sig selv en kvalitetsdom. Principtegningerne er ikke projektspecifikt efterviste konstruktioner.
+
 De otte oprindelige PDF-udgaver blev hentet og de anvendte afsnit læst 27. november 2026. Relevante afsnit er genlæst ved diagramkontrollen til R05; to supplerende begrebskilder er læst via webadgang, uden verificeret originalhash. Kildehenvisninger står ved opslagene og i bogens bibliografi. [Kilderegistret](kilder.json) angiver URL, udgave, SHA-256, læsesteder og anvendelsesgrænse. Trykte sidetal og PDF-sider holdes adskilt. Originalfilerne er ikke genudgivet i repositoryet.
 
 ## Fra kilde til opslag
@@ -83,3 +87,8 @@ Den samme original fra2013 er nu genlæst på PDF30-31 og45-47 (trykt28-29 og43-
 Tavle02 viser derfor et fladt, lodret principudsnit i monteret orientering, med rummet under panelet: træramme, ålegræs og en lokalt gennemskåret tværliste, så stout og yderst synligt hørstof. Begge tekstiler føres om kanten til principiel hæftning i træet. Lagene er tegnet i kontakt; tekstiltykkelserne er grafisk forstørret. Snittet opfinder ingen massiv bagplade, limning, tagopbygning, fastgørerdimensioner eller klikbeslag. Det giver ikke en brandklassifikation.
 
 Kilderegistrets læsesteder og anvendelsesgrænse er opdateret; originalens bytehash er uændret. Øvrige ni fagposter, øvrige tavler og fysisk mængdegrundlag er bevaret. Nyt fagligt fund har ændret figur og brødtekst ved kilden; en generel note om principtegning kunne ikke erstatte den nødvendige rettelse.
+
+
+## Frontbeklædningens grafiske fortsættelse R08 · 30. november 2026
+
+Brugerens markering på R03-omslaget er omsat til en meget fin stiplet kontur i læsemodellens frontplan. Den viser den grafisk fjernede frontbeklædnings tænkte fortsættelse. Tre frie kanter forbindes til den bevarede del; ingen nye fysiske dele, mængder eller mål tilføjes. Stiplingen er en læsehjælp og dokumenterer ikke en faktisk skjult konstruktion. De øvrige 14 SVG'er og alle fagkildeposter er uændrede i denne revision.
