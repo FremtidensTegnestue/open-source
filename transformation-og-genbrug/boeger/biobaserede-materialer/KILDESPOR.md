@@ -1,6 +1,6 @@
 # Kildespor for Huset af mark, skov og hav
 
-## Dokumentationsstatus · R08
+## Dokumentationsstatus · R09
 
 Essayet har et fagligt relevant og sporbart kildegrundlag med henvisninger ved alle 14 opslag. Kildetype og anvendelsesgrænse skal læses sammen: forskning, historisk case, producentdata og scenarier dokumenterer forskellige ting. Egne principvalg og regnegeometri fremgår særskilt. Der er ikke gennemført en fuld uafhængig udsagn-for-udsagn-kontrol af hele bogen eller en samlet kontrol mod aktuelle standardkrav. Loftrettelsen i R07 viser, at en relevant kilde ikke sikrer korrekt dækning, når det afgørende afsnit overses. To supplerende lydkilder er læst på nettet uden verificeret originalhash; det er en sporbarhedsgrænse, ikke i sig selv en kvalitetsdom. Principtegningerne er ikke projektspecifikt efterviste konstruktioner.
 
@@ -89,6 +89,17 @@ Tavle02 viser derfor et fladt, lodret principudsnit i monteret orientering, med 
 Kilderegistrets læsesteder og anvendelsesgrænse er opdateret; originalens bytehash er uændret. Øvrige ni fagposter, øvrige tavler og fysisk mængdegrundlag er bevaret. Nyt fagligt fund har ændret figur og brødtekst ved kilden; en generel note om principtegning kunne ikke erstatte den nødvendige rettelse.
 
 
-## Frontbeklædningens grafiske fortsættelse R08 · 30. november 2026
+## Historik: forkastet grafisk fortsættelse R08 · 30. november 2026
 
 Brugerens markering på R03-omslaget er omsat til en meget fin stiplet kontur i læsemodellens frontplan. Den viser den grafisk fjernede frontbeklædnings tænkte fortsættelse. Tre frie kanter forbindes til den bevarede del; ingen nye fysiske dele, mængder eller mål tilføjes. Stiplingen er en læsehjælp og dokumenterer ikke en faktisk skjult konstruktion. De øvrige 14 SVG'er og alle fagkildeposter er uændrede i denne revision.
+
+
+## Omslagets klink og lagfølge R09 · 30. november 2026
+
+R08's stiplede fortsættelse er forkastet af Thais og fjernet. Omslaget læses nu udefra, med almindelige rektangulære ru brædder, uden fer, not eller fals. Dybden prioriteres med stregvægt. Bræddernes hældning skaber overlæg; der er ikke blot tilføjet vandrette fugestreger. Afstandslisterne er lodrette, og bagved ligger et frit hulrum foran vindspærren. Startunderlaget ligger udvendigt foran listerne. Resten af væggen er åbnet trinvist for at bevare alle syv funktioners synlighed.
+
+[Center for Bygningsbevaring: *Træbeklædninger i Danmark*, Søren Vadstrup, januar 2010](https://www.bygningsbevaring.dk/uploads/files/anvisninger/9-ANVISN_Traefacader.pdf#page=4) er læst på PDF/trykt side 4 og 6. Side 4 skelner den almindelige klink fra falsede profiler; side 6 omtaler ventileret bagside. Originalfilens hash og afgrænsningen står i [det grafiske register](grafiske-referencer.json). Historisk byggeskik er ikke en aktuel dokumentation af hele væggens ydeevne. Originalen og dens tegninger genudgives ikke.
+
+19 × 150 mm og lodret stigning 125 mm er vores egne illustrative parametre. De fastlægger geometrien i denne figur; de er ikke dimensioneringskrav eller et specifikt leverandørprodukt. Syv funktioner betyder her: 1) regnskærm, 2) afstandslister/facadehulrum, 3) vindspærre, 4) træskelet med isolering, 5) tæthedsplan, 6) installationsrum, 7) indvendig beklædning. En forside uden etiketter erstatter ikke en teknisk lagbeskrivelse.
+
+Dette omslag er en selvstændig udvendig variant. Tavle 3's 22 dele og 18 snitdele samt `geometri.json` er bevaret. Der ændres ingen projektmængder, materialevalg eller klima-/pristal. Fastgørelsesmønster og detaljer ved top, bund, hjørner, åbninger samt brandtiltag er ikke projekteret. De ti fagkildeposter og de otte oprindelige PDF-hash er bevaret; der er tilføjet én afgrænset omslagsreference i det grafiske register.

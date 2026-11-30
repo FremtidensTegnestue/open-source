@@ -1,4 +1,4 @@
-"""Egne arkitektoniske læsetavler, R08. Funktionelle principper, ikke udførelsesdetaljer."""
+"""Egne arkitektoniske læsetavler, R09. Funktionelle principper, ikke udførelsesdetaljer."""
 from pathlib import Path
 from html import escape
 import json
@@ -527,6 +527,103 @@ def quantity():
     s+=text(30,694,'m³','big')+text(100,690,'Isolering: 0,91 × 0,91 × 0,18 ≈ 0,149 m³','small')
     return s
 
+def cover_wall():
+    """Exterior cutaway with plain rectangular rough boards, without rebates.
+
+    Generic drawing choices: 19 x 150 mm, 125 mm vertical course pitch.
+    Parallel boards incline so that the back of each upper board rests on
+    the lower board's front. These are illustrative choices, not source
+    minima, a product match or a release for construction.
+    Seven functional layers remain visible through stepped cutbacks.
+    """
+    faces=[]
+    def face(coords,fill,weight):
+        pts=[p(*v) for v in coords]
+        qs=[.55*x-d+.33*z for x,d,z in coords]
+        (u0,v0),(u1,v1),(u2,v2)=pts[:3]
+        det=(u1-u0)*(v2-v0)-(u2-u0)*(v1-v0)
+        assert abs(det)>1e-8
+        a=((qs[1]-qs[0])*(v2-v0)-(qs[2]-qs[0])*(v1-v0))/det
+        b=((u1-u0)*(qs[2]-qs[0])-(u2-u0)*(qs[1]-qs[0]))/det
+        depth=lambda u,v,A=a,B=b,C=qs[0]-a*u0-b*v0:A*u+B*v+C
+        edges=list(zip(coords,coords[1:]+coords[:1]))
+        faces.append(dict(points=pts,depth=depth,fill=fill,weight=weight,
+                          edges=[(p(*a),p(*b)) for a,b in edges]))
+    def block(x,d,z,w,dd,h,fill,weight):
+        face([(x,d,z),(x+w,d,z),(x+w,d,z+h),(x,d,z+h)],fill,weight)
+        if fill==FIBRE:
+            # Direct vector curves: SVG pattern tiles became soft in PDF.
+            def xy(xx,zz):
+                u,v=p(xx,d,zz);return f'{u:.3f} {v:.3f}'
+            zz=z+h;left,right=x+2,x+w-2;curve='M'+xy(left,zz)
+            while zz>z:
+                end=max(z,zz-30);step=zz-end
+                curve+='C'+xy(left,zz-step*.55)+' '+xy(right,zz-step*.45)+' '+xy(right,end)
+                left,right=right,left;zz=end
+            faces[-1]['texture']=curve
+        face([(x+w,d,z),(x+w,d+dd,z),(x+w,d+dd,z+h),(x+w,d,z+h)],fill,weight*.75)
+        face([(x,d,z+h),(x+w,d,z+h),(x+w,d+dd,z+h),(x,d+dd,z+h)],fill,weight*.8)
+    k=.4;thickness=19;breadth=150;pitch=125
+    sn=thickness/pitch;cs=(1-sn*sn)**.5
+    A=(0,0);B=(breadth*sn,breadth*cs)
+    C=(B[0]+thickness*cs,B[1]-thickness*sn)
+    D=(thickness*cs,-thickness*sn)
+    H=(5*pitch+B[1])*k;W=267;batten=C[0]*k
+    wind=batten+10;core=wind+3;seal=core+72;service=seal+.8;lining=service+10
+    # Stepped removal exposes all seven functions, including the interior.
+    block(0,lining,0,W,4,H,'#eeeae0',.55)
+    for x in [0,222]:block(x,service,0,15,10,H,WOOD,.65)
+    block(0,seal,0,213,.8,H,'#b89586',.8)
+    for x in [0,108,183]:block(x,core,0 if x!=108 else 18,18,72,H if x!=108 else H-36,WOOD,1.5)
+    for z in [0,H-18]:block(18,core,z,165,72,18,WOOD,1.5)
+    for x,w in [(18,90),(126,57)]:block(x,core,18,w,72,H-36,FIBRE,.95)
+    block(0,wind,0,145,3,H,'#c8d0c2',1.05)
+    # Only vertical support battens; a free vertical cavity remains beside them.
+    for x in [6,72,110]:block(x,batten,0,18,10,H,WOOD,1.3)
+    # A separate starter packer supports the first board's inclination.
+    # It is in front of the battens, not across the ventilation cavity.
+    z1,z2=0,10
+    rear=lambda z:(thickness/cs+z/k*sn/cs)*k
+    pack=[(rear(z1),z1),(rear(z2),z2),(batten,z2),(batten,z1)]
+    face([(92,d,z) for d,z in pack],WOOD,1.5)
+    face([(0,*pack[1]),(92,*pack[1]),(92,*pack[2]),(0,*pack[2])],WOOD,1.0)
+    for course in range(6):
+        z0=course*pitch*k;right=92
+        def v(x,d,z):return (x,d*k,z0+z*k)
+        # Each end is a rectangle in its own inclined plane: no tongue,
+        # groove, rebate or taper. The lap is created by assembly alone.
+        face([v(0,*A),v(right,*A),v(right,*B),v(0,*B)],WOOD,1.6)
+        face([v(0,*B),v(right,*B),v(right,*C),v(0,*C)],WOOD,1.05)
+        face([v(right,*a) for a in [A,B,C,D]],'#d8caa9',2.25)
+    # Fills first, contours second: later face paint cannot erase half the
+    # weight of a foreground edge. Both passes use the same visibility.
+    defs='';visible=[]
+    for i,f in enumerate(faces):
+        clips=[]
+        for j,g in enumerate(faces):
+            if i==j:continue
+            overlap=polygon_intersection(f['points'],g['points'])
+            if not overlap:continue
+            diffs=[g['depth'](*v)-f['depth'](*v) for v in overlap]
+            assert not(min(diffs)<-1e-5 and max(diffs)>1e-5),(i,j,diffs)
+            if sum(diffs)/len(diffs)>1e-5:
+                ident=f'cover-{i}-{j}'
+                hole='M'+'L'.join(f'{x:.8f} {y:.8f}' for x,y in g['points'])+'Z'
+                defs+=f'<clipPath id="{ident}" clipPathUnits="userSpaceOnUse"><path d="M-100-500H600V200H-100Z{hole}" clip-rule="evenodd"/></clipPath>'
+                clips.append(ident)
+        visible.append(''.join(f'<g clip-path="url(#{c})">' for c in clips))
+        f['close']='</g>'*len(clips)
+    s='<defs>'+defs+'</defs>'
+    for f,opens in zip(faces,visible):s+=opens+poly(f['points'],f['fill'],'')+f['close']
+    for f,opens in zip(faces,visible):
+        if 'texture' in f:
+            s+=opens+f'<path d="{f["texture"]}" fill="none" stroke="#a6ab9a" stroke-width=".55"/>'+f['close']
+    # Finer distant edges are painted before the stronger section contours.
+    for i in sorted(range(len(faces)),key=lambda i:faces[i]['weight']):
+        f=faces[i];d=''.join(f'M{a[0]:.3f} {a[1]:.3f}L{b[0]:.3f} {b[1]:.3f}' for a,b in f['edges'])
+        s+=visible[i]+f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="{f["weight"]}" stroke-linejoin="round" stroke-linecap="round"/>'+f['close']
+    return s
+
 DRAWINGS=[('01-proever.svg','Genkendelige råvarestudier og eksempler på former',samples),('02-laesoe.svg','Tre placeringer af ålegræs',sea_roles),('03-vaeggen.svg','Samlet væg og registreret lagforløb',wall),('04-tykkelsen.svg','Samme varmeretning i to isoleringssnit',thickness),('05-luften.svg','To transportveje og tætning om et kabel',air),('06-regnen.svg','Vandets vej ud ved facadefoden',rain),('07-forsoeget.svg','Forsøgsprøve og indbygget materiale',laboratory),('08-lukningen.svg','Samme leverance gennem byggeforløbet',closing),('09-branden.svg','Prøve, beklædning og samlet bygningsdel',fire),('10-lyden.svg','Lydens vej i to arkitektoniske planer',sound),('11-kulstoffet.svg','Kulstoflager og separate beregningsmoduler',carbon),('12-landskabet.svg','Landskab, råvarestrømme og en konkret vare',landscape),('13-skruen.svg','Frigørelse og genmontage vinkelret på facaden',screw),('14-maengden.svg','Målsat forside og snit af samme regneprøve',quantity)]
 
 def save(name,title,body,viewbox='0 0 600 720'):
@@ -534,13 +631,7 @@ def save(name,title,body,viewbox='0 0 600 720'):
 
 if __name__=='__main__':
     OUT.mkdir(exist_ok=True)
-    cover=wall_part().replace('url(#timber)',WOOD).replace('url(#endgrain)',WOOD).replace('url(#fibre)',FIBRE)
-    # A graphical continuation of the removed room-side lining, in its own plane.
-    # Only the three free edges are ghosted; the surviving lining remains solid.
-    ghost=[p(50,0,300),p(267,0,300),p(267,0,0),p(50,0,0)]
-    d='M'+'L'.join(f'{x:.2f} {y:.2f}' for x,y in ghost)
-    cover+=f'<path d="{d}" fill="none" stroke="#83927e" stroke-width=".45" stroke-dasharray="3.8 3.2" stroke-linecap="round"/>'
-    save('00-omslag.svg','Åbnet væg med fin stiplet fortsættelse af frontbeklædningen',group(cover,40,340,1.4),'25 -170 540 540')
+    save('00-omslag.svg','Væg fra ydersiden med vandret klinkbeklædning og åbnet lagfølge',group(cover_wall(),40,340,1.4),'25 -170 540 540')
     for filename,title,drawing in DRAWINGS:save(filename,title,drawing())
     geometry={'unit':'m','status':'Geometrisk regneprøve, ikke statisk dimensioneret','width':1,'height':1,'timber_cross_section':[.045,.18],'members':[{'count':2,'length':1},{'count':2,'length':.91}],'timber_length':3.82,'timber_volume':.030942,'insulation_volume':.149058,'face_area_before_overlaps':1,'excluded':['Fastgørelser','Øvrige lag','Overlap','Indkøb og spild'],'thermal_reading_example':{'product':'Gutex Thermoflex','edition':'2026-08','lambda_D_W_mK':.036,'thickness_m':.180,'R_D_m2K_W':5,'scope':'Kun homogent lag, ikke væggens U-værdi'}}
     (OUT.parent/'geometri.json').write_text(json.dumps(geometry,ensure_ascii=False,indent=2)+'\n')

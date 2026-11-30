@@ -1,6 +1,6 @@
 {
   "checked": "2026-11-30",
-  "revision": "R06",
+  "revision": "R09",
   "originals_redistributed": false,
   "references": [
     {
@@ -64,6 +64,32 @@
         10
       ],
       "scope": "Grafisk praksis for to navngivne opbygninger; ingen brandgodkendelse af essayets væg"
+    },
+    {
+      "id": "vadstrup-almindelig-klink",
+      "title": "Træbeklædninger i Danmark",
+      "author": "Søren Vadstrup, Center for Bygningsbevaring",
+      "edition": "Januar 2010",
+      "url": "https://www.bygningsbevaring.dk/uploads/files/anvisninger/9-ANVISN_Traefacader.pdf",
+      "sha256": "d37e87dbe4ed137558a705ad1b5c07c1b9a8c0493590fbf96b592009fae74df9",
+      "bytes": 1119616,
+      "pdf_pages_read": [
+        4,
+        6
+      ],
+      "printed_pages": [
+        4,
+        6
+      ],
+      "scope": "Historisk princip: ru brædder på klink særskilt fra falsede profiler; ventileret bagside. Egen geometrisk tegning, ingen gengivelse eller bearbejdning af originaltegninger. Ikke aktuel ydeevne-/montagegodkendelse.",
+      "illustration_assumptions": {
+        "rectangular_board_mm": [
+          19,
+          150
+        ],
+        "vertical_course_pitch_mm": 125,
+        "status": "Egne illustrationsvalg, ikke kildekrav eller produktvalg"
+      }
     }
   ]
 }

@@ -83,6 +83,19 @@ Loftet tegnes nu som et fladt paneludsnit. Rammens og tværlistens rumsider flug
 Fremover opsøges det konkrete fremstillings-/montageafsnit, når en tegning påstår lagfølge, fastholdelse eller montering. Et generelt oversigtsafsnit er utilstrækkeligt til dette. Slutfiguren kontrolleres igen mod den faktiske kilde efter den grafiske bearbejdning.
 
 
-### Fin stiplet frontbeklædning R08 · 30. november 2026
+### Historik: forkastet stiplet frontbeklædning R08 · 30. november 2026
 
 Den fjernede frontbeklædning på omslaget får en tynd stiplet fortsættelse i samme frontplan som den bevarede del. Linjen er 0,45 SVG-enhed mod den almindelige kant på 1,05; stipling 3,8/3,2. Den afgrænses til de tre frie kanter og har ingen fyldflade. Grebet viser, hvilket lag der er fjernet grafisk, uden at skjule væggens indre. Farve og vægt skal kontrolleres på det faktisk mørke omslag og i gråtone; lyst skærmbillede alene er utilstrækkeligt. Kildestatus er afstemt, så tegningernes illustrative status ikke forveksles med byggeteknisk eftervisning.
+
+
+### Klink og stregdybde R09 · 30. november 2026
+
+Seneste feedback erstatter R08: de stiplede omslagslinjer fjernes. Dybden kommer fra synlige kanters vægt: 2,25 ved brætendernes skårne kontur, 1,6 ved klinkens forkanter, omkring 1,3–1,5 ved underlag/skelet og 0,55–0,8 ved de bageste hovedkonturer, med finere returkanter. Ved 92 mm omslagsmotiv svarer disse hovedvægte omtrent til 0,54 og 0,13 mm. Det er en grafisk prioritering, ikke en påstand om normoverensstemmelse. Fyldflader tegnes før kanter; begge gennemgår samme geometriske synlighed, så senere flader ikke halverer en tykkere kontur.
+
+Thais præciserede dernæst almindelige ru brædder, uden fer, not eller fals, og at hele opbygningen skal kunne ses. Derfor er omslaget vendt til ydersiden. Seks almindelige rektangulære brædder hælder og overlapper fysisk i modellen. Ingen færdig klinkprofil videreføres. Vindspærre, skelet og øvrige lag åbnes trinvist, så man stadig kan skelne regnskærm, lodrette afstandslister med frit facadehulrum, vindspærre, skelet med isolering, tæthedsplan, installationsrum og indvendig beklædning. Startunderlag ligger foran afstandslisterne, ikke på tværs af luftspalten.
+
+Historisk tegningsgrundlag: Søren Vadstrup, Center for Bygningsbevaring, *Træbeklædninger i Danmark*, januar 2010, PDF/trykt side 4 (almindelig klink adskilt fra falsede profiler) samt side 6 (ventileret bagside). [Original](https://www.bygningsbevaring.dk/uploads/files/anvisninger/9-ANVISN_Traefacader.pdf#page=4). Der er tegnet en egen geometrisk forklaring, uden kopiering af kildens tegninger eller tekstuddrag. Bræddernes 19 × 150 mm og lodrette stigning på 125 mm er egne illustrationsantagelser, ikke kildekrav eller et valgt handelsprodukt. Kilden bruges for byggeskikkens princip, ikke som nutidig systemgodkendelse.
+
+Omslaget har sin egen udvendige variant i `cover_wall()`. Tavle 3's indvendige 22-dels læsemodel og dens snit er uændrede og kaldes ikke længere omslagets identiske geometri. De øvrige 14 tavler, regneprøver og fagkilder ændres ikke. Tæthed, fugt, brand, understøtning, net, fastgørelser, terræn-/top-/hjørneafslutninger og produktvalg skal stadig projekteres i en konkret sag.
+
+Den første R09-PDF viste bløde isoleringssløjfer, selv om SVG-skærmbilledet var skarpt. Mønstertilen er derfor erstattet af direkte, geometrisk klippede vektorkurver i omslaget. Isoleringen skal læses som fyld og ikke som et tomt felt. Tæthedsplanet stopper nu før den synlige installationslægte, så det frie installationsrum kan ses som en fordybning. Begge ændringer kontrolleres i den endelige PDF, ikke kun i original-SVG'en.
