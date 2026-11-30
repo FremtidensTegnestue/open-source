@@ -1,4 +1,4 @@
-"""Egne arkitektoniske læsetavler, R10. Funktionelle principper, ikke udførelsesdetaljer."""
+"""Egne arkitektoniske læsetavler, R11. Funktionelle principper, ikke udførelsesdetaljer."""
 from pathlib import Path
 from html import escape
 import json
@@ -534,15 +534,15 @@ def cover_wall():
     Parallel boards incline so that the back of each upper board rests on
     the lower board's front. These are illustrative choices, not source
     minima, a product match or a release for construction.
-    Seven functional layers remain visible through stepped cutbacks.
+    Four groups are graphically separated to reveal seven functions.
     """
     # Cover-only oblique parallel view. The depth vector is in the
     # projection kernel, so all overlap tests still use true geometry.
-    def project(x,d,z):return x+.62*d,.15*x-.38*d-z
+    def project(x,d,z):return .75*x+.55*d,.15*x-.38*d-z
     faces=[]
     def face(coords,fill,weight,edge_weights=None):
         pts=[project(*v) for v in coords]
-        qs=[.62*x-d+.473*z for x,d,z in coords]
+        qs=[(.55/.75)*x-d+(.38+.15*.55/.75)*z for x,d,z in coords]
         (u0,v0),(u1,v1),(u2,v2)=pts[:3]
         det=(u1-u0)*(v2-v0)-(u2-u0)*(v1-v0)
         assert abs(det)>1e-8
@@ -599,27 +599,29 @@ def cover_wall():
     A=(0,0);B=(breadth*sn,breadth*cs)
     C=(B[0]+thickness*cs,B[1]-thickness*sn)
     D=(thickness*cs,-thickness*sn)
-    H=(5*pitch+B[1])*k;W=360;batten=C[0]*k
-    wind=batten+10;core=wind+3;seal=core+72;service=seal+.8;lining=service+10
-    shoulder=125*k+ B[1]*k
-    # A connected wall fragment, not seven equally tall sample strips.
-    # Two intact lower courses form a common foreground. Above them the
-    # cutbacks expose one generous framed insulation bay.
-    block(0,lining,0,W,4,H,'#eeeae0',.6)
-    for x in [0,328]:block(x,service,0,15,10,H,WOOD,.75)
-    block(0,seal,0,316,.8,H,'#b89586',.85)
-    block(316,seal,0,W-316,.8,shoulder,'#b89586',.85)
-    for x,z,h in [(0,0,H),(114,18,H-36),(260,18,H-18)]:block(x,core,z,18,72,h,WOOD,1.25)
-    block(342,core,0,18,72,shoulder,WOOD,1.25)
-    block(18,core,0,324,72,18,WOOD,1.35)
-    block(18,core,H-18,242,72,18,WOOD,1.35)
-    for x,w,h in [(18,96,H-36),(132,128,H-36),(278,64,shoulder-18)]:block(x,core,18,w,72,h,FIBRE,1.0)
-    block(0,wind,0,W,3,shoulder,'#c8d0c2',1.0)
-    block(0,wind,shoulder,154,3,H-shoulder,'#c8d0c2',1.0)
-    # Vertical supports leave a genuinely open facade cavity, including
-    # the small recess beside the revealed batten above the shoulder.
-    for x in [6,88,132]:block(x,batten,0,18,10,H,WOOD,1.1)
-    for x in [244,342]:block(x,batten,0,18,10,shoulder,WOOD,1.1)
+    H=(3*pitch+B[1])*k;W=210
+    # The d offsets below are display translations, NOT physical cavities.
+    # The two real cavities stay bounded by battens and backing planes.
+    facade=340;structure=680;inside=1060
+    # Group B: complete wind plane and vertical cavity battens.
+    block(0,facade+10,0,W,3,H,'#c8d0c2',.9)
+    for x in [0,W-18]:block(x,facade,0,18,10,H,WOOD,1.15)
+    # Group C: one complete framed and filled bay; no cutaway hides it.
+    for x in [0,W-18]:block(x,structure,0,18,72,H,WOOD,1.25)
+    for zz in [0,H-18]:block(18,structure,zz,W-36,72,18,WOOD,1.25)
+    block(18,structure,18,W-36,72,H-36,FIBRE,.9)
+    # Group D: enough membrane is removed graphically to expose the true
+    # service cavity and the wide room-side lining behind its batten.
+    # Illustrative 45 mm service zone (.4 drawing units/mm), not a
+    # dimension adopted in the pavilion. Its backing gets a quiet tone
+    # in the open bay; no extra panel or physical joint is introduced.
+    service_depth=18
+    block(0,inside+.8+service_depth,0,W,4,H,'#eeeae0',.7)
+    face([(82,inside+.8+service_depth,0),(132,inside+.8+service_depth,0),(132,inside+.8+service_depth,H),(82,inside+.8+service_depth,H)],'#dce0d3',0)
+    for x in [0,132]:block(x,inside+.8,0,18,service_depth,H,WOOD,1.0)
+    block(0,inside,0,82,.8,H,'#b89586',1.0)
+    # Group A: four ordinary rectangular boards, still lapped together.
+    batten=C[0]*k
     # A separate starter packer supports the first board's inclination.
     # It is in front of the battens, not across the ventilation cavity.
     z1,z2=0,10
@@ -627,8 +629,8 @@ def cover_wall():
     pack=[(rear(z1),z1),(rear(z2),z2),(batten,z2),(batten,z1)]
     face([(W,d,z) for d,z in pack],'#cdbf9e',1.3)
     face([(0,*pack[1]),(W,*pack[1]),(W,*pack[2]),(0,*pack[2])],'#f0e7d2',.8)
-    for course in range(6):
-        z0=course*pitch*k;right=W if course<2 else 116
+    for course in range(4):
+        z0=course*pitch*k;right=W
         def v(x,d,z):return (x,d*k,z0+z*k)
         # Each end is a rectangle in its own inclined plane: no tongue,
         # groove, rebate or taper. The lap is created by assembly alone.
@@ -643,6 +645,10 @@ def cover_wall():
         face([v(right,*a) for a in [A,B,C,D]],'#cdbf9e',1.65,[1.65,.75,.65,1.0])
     # Fills first, contours second: later face paint cannot erase half the
     # weight of a foreground edge. Both passes use the same visibility.
+    xs=[x for f in faces for x,y in f['points']]
+    ys=[y for f in faces for x,y in f['points']]
+    left,right,bottom,top=min(xs)-10,max(xs)+10,min(ys)-10,max(ys)+10
+    clip_frame=f'M{left} {bottom}H{right}V{top}H{left}Z'
     defs='';visible=[]
     for i,f in enumerate(faces):
         clips=[]
@@ -655,11 +661,16 @@ def cover_wall():
             if sum(diffs)/len(diffs)>1e-5:
                 ident=f'cover-{i}-{j}'
                 hole='M'+'L'.join(f'{x:.8f} {y:.8f}' for x,y in g['points'])+'Z'
-                defs+=f'<clipPath id="{ident}" clipPathUnits="userSpaceOnUse"><path d="M-100-500H600V200H-100Z{hole}" clip-rule="evenodd"/></clipPath>'
+                defs+=f'<clipPath id="{ident}" clipPathUnits="userSpaceOnUse"><path d="{clip_frame}{hole}" clip-rule="evenodd"/></clipPath>'
                 clips.append(ident)
         visible.append(''.join(f'<g clip-path="url(#{c})">' for c in clips))
         f['close']='</g>'*len(clips)
     s='<defs>'+defs+'</defs>'
+    # Fine solid registration lines connect corresponding corners of ONE
+    # assembly. They are drawn behind every material face, not as ghosts.
+    for xx,zz in [(0,0),(W,H)]:
+        u0,v0=project(xx,0,zz);u1,v1=project(xx,inside+22.8,zz)
+        s+=f'<path d="M{u0} {v0}L{u1} {v1}" fill="none" stroke="#7e9185" stroke-width=".7"/>'
     for f,opens in zip(faces,visible):s+=opens+poly(f['points'],f['fill'],'')+f['close']
     for f,opens in zip(faces,visible):
         if 'detail' in f:
@@ -672,6 +683,10 @@ def cover_wall():
             d=''.join(f'M{a[0]:.3f} {a[1]:.3f}L{b[0]:.3f} {b[1]:.3f}' for a,b,w in f['edges'] if w==weight)
             s+=f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="{weight}" stroke-linejoin="round" stroke-linecap="round"/>'
         s+=f['close']
+    s+='<g fill="#f5f1e5" font-family="Arial,sans-serif" font-size="25">'
+    s+='<text x="0" y="68" style="fill:#f5f1e5;font-size:25px">UDE</text>'
+    s+='<text x="585" y="-652" style="fill:#f5f1e5;font-size:25px">INDE</text>'
+    s+='</g>'
     return s
 
 DRAWINGS=[('01-proever.svg','Genkendelige råvarestudier og eksempler på former',samples),('02-laesoe.svg','Tre placeringer af ålegræs',sea_roles),('03-vaeggen.svg','Samlet væg og registreret lagforløb',wall),('04-tykkelsen.svg','Samme varmeretning i to isoleringssnit',thickness),('05-luften.svg','To transportveje og tætning om et kabel',air),('06-regnen.svg','Vandets vej ud ved facadefoden',rain),('07-forsoeget.svg','Forsøgsprøve og indbygget materiale',laboratory),('08-lukningen.svg','Samme leverance gennem byggeforløbet',closing),('09-branden.svg','Prøve, beklædning og samlet bygningsdel',fire),('10-lyden.svg','Lydens vej i to arkitektoniske planer',sound),('11-kulstoffet.svg','Kulstoflager og separate beregningsmoduler',carbon),('12-landskabet.svg','Landskab, råvarestrømme og en konkret vare',landscape),('13-skruen.svg','Frigørelse og genmontage vinkelret på facaden',screw),('14-maengden.svg','Målsat forside og snit af samme regneprøve',quantity)]
@@ -681,7 +696,7 @@ def save(name,title,body,viewbox='0 0 600 720'):
 
 if __name__=='__main__':
     OUT.mkdir(exist_ok=True)
-    save('00-omslag.svg','Væg fra ydersiden med vandret klinkbeklædning og åbnet lagfølge',group(cover_wall(),35,275,1.15),'0 -160 560 560')
+    save('00-omslag.svg','Hele vægopbygningen vist i fire grafisk adskilte grupper','<rect x="-30" y="-690" width="810" height="810" fill="#273c34"/>'+cover_wall(),'-30 -690 810 810')
     for filename,title,drawing in DRAWINGS:save(filename,title,drawing())
     geometry={'unit':'m','status':'Geometrisk regneprøve, ikke statisk dimensioneret','width':1,'height':1,'timber_cross_section':[.045,.18],'members':[{'count':2,'length':1},{'count':2,'length':.91}],'timber_length':3.82,'timber_volume':.030942,'insulation_volume':.149058,'face_area_before_overlaps':1,'excluded':['Fastgørelser','Øvrige lag','Overlap','Indkøb og spild'],'thermal_reading_example':{'product':'Gutex Thermoflex','edition':'2026-08','lambda_D_W_mK':.036,'thickness_m':.180,'R_D_m2K_W':5,'scope':'Kun homogent lag, ikke væggens U-værdi'}}
     (OUT.parent/'geometri.json').write_text(json.dumps(geometry,ensure_ascii=False,indent=2)+'\n')

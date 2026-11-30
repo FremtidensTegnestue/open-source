@@ -110,3 +110,16 @@ Omslaget er derfor omkomponeret til et sammenhængende vægstykke: to hele nedre
 Snitkanter er stærkere end lange bræddesamlinger og fine returkanter. Brætendernes for- og bagkant bruger forskellige vægte; de får ikke én tyk kontur hele vejen rundt. Rolige træretninger, afstemte top-/sideflader og mindre isoleringssløjfer understøtter materialerne. Isoleringens vandrette skårne flade får få fibermærker, så den ikke ligner en massiv hylde. Tegning og materialestreger er direkte vektorer.
 
 De syv funktioner og valget af almindelige rektangulære ru brædder bevares. Perspektiv, viste afskæringer og stregvægt er egne formidlingsvalg. Der er ingen ny bygningsfaglig kilde, materiale- eller ydeevnepåstand i R10. Den grafiske variant er fortsat adskilt fra tavle 3's læsemodel og regnegeometrien. Den faktisk satte 92 mm-figur kontrolleres i farve og gråtone; en A4-prøve forberedes med 100 mm kontrolstreg. Digital prøve og fysisk papiraccept holdes adskilt.
+
+
+### Hele opbygningen skal være synlig R11 · 30. november 2026
+
+Thais gentog kravet efter R10: hele opbygningen skal være synlig. Påstanden om syv synlige funktioner var for bred. En vindspærre som smal stribe, et hulrum som næsten kun en kant og en indvendig beklædning som afsluttende trim opfylder ikke kravet, selv om delene findes i geometrien.
+
+R11 viser derfor én opbygning i fire grafisk adskilte grupper langs samme retning: (A) fire hele, almindelige ru klinkbrædder med tre synlige overlæg; (B) to lodrette lægter, åbent facadehulrum og en bred vindspærreflade; (C) et helt træskelet med tydeligt isoleringsfyld; (D) tæthedsplan med bred flade, installationslægte og et åbent felt foran en selvstændig indvendig plade. Fine, ubrudte samlingslinjer forbinder tilsvarende hjørner. UDE og INDE angiver læseretningen. Der tegnes ingen stiplede ghostkonturer.
+
+Grupperne er flyttet grafisk, mens de fysiske hulrum i B og D beholder kontakt mellem lægter og bagflade. Mellemrummene mellem grupperne er ikke ventilationsspalter eller projektmål. Den illustrative installationszone er tegnet som 45 mm for at give et aflæseligt tilbagefald; det er ikke et nyt valg til pavillonen. Den afstemte tone på bagpladen i det åbne felt er skygge, ikke en ekstra plade eller samling. Kilderegistre og projektdata er uændrede.
+
+Første eksport klippede den fjerne indvendige plade, fordi synlighedsrammen stadig havde det gamle motifs grænser. Rammen dannes nu af samtlige faktisk projekterede flader, og pladen er genlæst i outputtet. Lyse UDE/INDE-etiketter forsvandt i den lyse browservisning; en omslagsspecifik mørk baggrund i SVG'en løser samme læsning på begge flader.
+
+Acceptkontrollen skal afprøve hver funktion i den faktiske slutgengivelse: flere overlæg; hel lægte og frit felt; vindspærre som flade; stolpe og fyld; tæthedsplan som flade; installationslægte med dybde; indvendig plade som flade. Tilstedeværelse i kode, en samlet kontrolsum eller en farvet kant er utilstrækkelig. Den digitale læsekontrol og fysisk/menneskelig accept holdes fortsat adskilt.

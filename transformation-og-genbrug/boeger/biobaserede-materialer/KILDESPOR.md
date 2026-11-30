@@ -1,6 +1,6 @@
 # Kildespor for Huset af mark, skov og hav
 
-## Dokumentationsstatus · R10
+## Dokumentationsstatus · R11
 
 Essayet har et fagligt relevant og sporbart kildegrundlag med henvisninger ved alle 14 opslag. Kildetype og anvendelsesgrænse skal læses sammen: forskning, historisk case, producentdata og scenarier dokumenterer forskellige ting. Egne principvalg og regnegeometri fremgår særskilt. Der er ikke gennemført en fuld uafhængig udsagn-for-udsagn-kontrol af hele bogen eller en samlet kontrol mod aktuelle standardkrav. Loftrettelsen i R07 viser, at en relevant kilde ikke sikrer korrekt dækning, når det afgørende afsnit overses. To supplerende lydkilder er læst på nettet uden verificeret originalhash; det er en sporbarhedsgrænse, ikke i sig selv en kvalitetsdom. Principtegningerne er ikke projektspecifikt efterviste konstruktioner.
 
@@ -110,3 +110,10 @@ Dette omslag er en selvstændig udvendig variant. Tavle 3's 22 dele og 18 snitde
 Kun omslagets formidling er viderebearbejdet: skrå parallelvisning, én samlet åbning over to hele klinkbrædder, bredere isoleringsfag, synlige hulrum, lettere bræddekanter og fine materialestreger. Almindelige rektangulære ru brædder uden fer, not eller fals bevares med samme bredde, tykkelse, lodrette stigning og faktiske overlæg. Ingen ny produkt-, klima-, styrke-, fugt- eller branddata er tilføjet. Kilderegistre og deres hash er uændrede fra R09.
 
 De grafisk åbnede lag er ikke virkelige ubeskyttede afslutninger eller et vindueshul. Den vandrette blotlagte flade er et grafisk snit gennem isoleringsfyldet; den er ikke en projekteret sålbænk. Afskæringer, proportioner og markeringer tjener læsningen. En korrekt illustrativ kontakt er ikke en eftervisning af fastgørelse eller udførelse.
+
+
+## Fuld lagvisning R11 · 30. november 2026
+
+Omslaget er ændret til en delvist eksploderet læsemodel. Fire grupper af samme væg er trukket grafisk fra hinanden. Det er ikke fire vægge og ikke en angivelse af fysiske afstande mellem lag. Egentlige luft-/installationshulrum vises ved lægter foran deres bagflader. De syv funktioner har nu hver en aflæselig flade eller et frit felt.
+
+Fire ru rektangulære brædder har samme illustrative 19 × 150 mm og lodrette stigning 125 mm som tidligere. Der er hverken fer, not eller fals. Installationszonen er illustreret som 45 mm, alene som formidlingsvalg i denne tegning; den er ikke projekteret til pavillonen. De øvrige proportioner og komponentmål er ligeledes læsegeometri. De grafiske translationsafstande indgår ikke i geometri.json eller nogen fysisk mængde. Ingen nye materiale-, klima-, pris-, styrke- eller systemdata er tilføjet.
