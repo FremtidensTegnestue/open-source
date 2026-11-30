@@ -4,7 +4,9 @@ Biobaserede materialer fra råvare til bygningsdel. Følg fibre fra bordets mate
 
 [Læs bogen som PDF](bog.pdf?raw=true) · [Læs i browseren](bog.html) · [Trykfil med udfald](tryk.pdf?raw=true) · [Kilder og tegningsgrundlag](KILDESPOR.md) · [Grafiske referencer og greb](GRAFIK.md)
 
-36 sider, 14 illustrerede opslag. Samme bogformat og sats som seriens øvrige fortællende bind. Revideret læseudgave R16, 30. november 2026. Illustrationerne er principtegninger; bogen indeholder ingen frigivne udførelsesdetaljer.
+36 sider, 14 illustrerede opslag. Samme bogformat og sats som seriens øvrige fortællende bind. Revideret læseudgave R17, 30. november 2026. Illustrationerne er principtegninger; bogen indeholder ingen frigivne udførelsesdetaljer.
+
+R17 viser på side 11, hvordan enten en tyndere måtte eller en højere varmeledningsevne ændrer lagets varmemodstand. Regnestykket kan efterprøves i Gutex’ datablad.
 
 R16 giver væggen på side 9 én gennemgående nummerering fra inde til ude. Snit A–A viser præcis de dele, det vandrette plan skærer. Laglisten står direkte ved snittet.
 

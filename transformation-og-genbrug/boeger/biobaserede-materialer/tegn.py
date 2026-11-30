@@ -600,18 +600,60 @@ def sea_roles():
     diagram.append(text(23, 697, 'Begge stoffer spændes om kanten og hæftes i træet.', 'ls-label'))
     return ''.join(diagram)
 
+# Measured across each drawn layer. The third conductivity is a teaching assumption.
+THERMAL_CASES = (
+    ('Gutex Thermoflex', 180, 0.036, 5.00),
+    ('Samme måtte, tyndere', 120, 0.036, 3.30),
+    ('Tænkt materiale, samme tykkelse', 180, 0.045, None),
+)
+
 def thickness():
-    s=text(30,35,'ET HOMOGENT ISOLERINGSLAG','small')+rect(165,100,255,150,'url(#fibre)','cut')
-    s+=text(80,85,'Varmere side','small')+text(500,85,'Koldere side','small','end')
-    s+=line(80,174,500,174,'flow')+text(75,133,'Varme','small')
-    s+=line(165,262,165,290,'guide')+line(420,262,420,290,'guide')+dim(165,278,420,278,'180 mm',292,312)
-    s+='<text x="300" y="364" class="big" text-anchor="middle">R<tspan baseline-shift="sub" font-size="18">D</tspan><tspan baseline-shift="baseline"> = 0,180 / 0,036</tspan></text>'+text(300,405,'= 5,00 m²K/W','big','middle')
-    s+='<text x="300" y="443" class="small" text-anchor="middle">Deklareret λ<tspan baseline-shift="sub" font-size="11">D</tspan><tspan baseline-shift="baseline"> = 0,036 W/(m·K)</tspan></text>'
-    s+=text(30,508,'VANDRET SNIT · TRÆ OG ISOLERING ER TO VARMEVEJE','micro')+rect(165,548,255,112,'url(#fibre)','cut')
-    s+=rect(165,607,255,35,'url(#endgrain)')+line(80,572,500,572,'flow')+line(80,625,500,625,'flow')
-    s+=text(30,577,'Fibre','small')+text(30,630,'Træ','small')
-    s+=text(30,701,'Pilene viser retning. Væggens samlede varmetab er ikke regnet.','micro')
-    return s
+    diagram = ["""<style>
+        .th-title{font:32px Georgia,serif}.th-subtitle{font:24px Georgia,serif}
+        .th-label{font:17px Arial,sans-serif}.th-name{font:16px Arial,sans-serif}
+        .th-value{font:22px Arial,sans-serif}.th-result{font:bold 22px Arial,sans-serif}
+        .th-formula{font:29px Georgia,serif}.th-head{font:bold 15px Arial,sans-serif}
+        .th-rule{fill:none;stroke:#8b968c;stroke-width:.8}
+    </style>"""]
+    diagram += [text(23, 41, 'Isoleringens varmemodstand', 'th-title'),
+                text(23, 73, 'Et lag træfiberisolering · Gutex Thermoflex', 'th-label')]
+    diagram += [line(48, 140, 48, 113, 'guide'), line(248, 140, 248, 113, 'guide'),
+                dim(48, 120, 248, 120, '180 mm', 148, 108),
+                insulation_rect(48, 143, 200, 76, ident='th-snit'),
+                line(23, 181, 272, 181, 'flow'),
+                text(23, 247, 'Varm side', 'th-label'),
+                text(272, 247, 'Kold side', 'th-label', 'end')]
+    diagram += [text(304, 121, 'Tykkelse, d', 'th-label'),
+                text(304, 154, '180 mm = 0,180 m', 'th-value'),
+                text(304, 196, 'Deklareret varmeledningsevne', 'th-label'),
+                '<text x="304" y="230" class="th-value">λ<tspan dy="5" font-size="14">D</tspan><tspan dy="-5"> = 0,036 W/(m·K)</tspan></text>',
+                line(23, 274, 578, 274, 'th-rule'),
+                text(23, 311, 'Tykkelse delt med varmeledningsevne', 'th-subtitle'),
+                text(23, 356, 'R = d / λ =', 'th-formula'),
+                text(262, 337, '0,180 m', 'th-value', 'middle'),
+                line(182, 346, 342, 346),
+                text(262, 372, '0,036 W/(m·K)', 'th-value', 'middle'),
+                text(365, 356, '= 5,00 m²·K/W', 'th-formula'),
+                line(23, 389, 578, 389, 'th-rule'),
+                text(23, 433, 'Hvad sker der, når ét tal ændres?', 'th-subtitle'),
+                text(23, 478, 'Lagtykkelse', 'th-head'),
+                text(265, 478, 'λ i W/(m·K)', 'th-head'),
+                text(406, 478, 'Beregnet R i m²·K/W', 'th-head')]
+    for index, (label, mm, conductivity, declared) in enumerate(THERMAL_CASES):
+        y = 510 + index * 74
+        resistance = mm / 1000 / conductivity
+        width = mm * .60
+        sample_fill = 'url(#fibre)' if declared is not None else '#d5dbd1'
+        result = f'{resistance:.2f}'.replace('.', ',')
+        if abs(round(resistance, 2) - resistance) > .000001:
+            result = '≈ ' + result
+        diagram += [text(23, y, label, 'th-name'),
+                    rect(23, y+11, width, 15, sample_fill, 'edge'),
+                    text(34+width, y+26, f'{mm} mm', 'th-label'),
+                    text(265, y+26, f'{conductivity:.3f}'.replace('.', ','), 'th-value'),
+                    rect(406, y+11, resistance*20, 15, '#486458', ''),
+                    text(580, y+26, result, 'th-result', 'end')]
+    return ''.join(diagram)
 
 def air():
     s=text(30,35,'VANDDAMP GENNEM MATERIALER','small')+text(30,62,'Forskel i vanddamptryk','micro')
@@ -1019,7 +1061,7 @@ def cover_wall():
     s+='</g>'
     return s
 
-DRAWINGS=[('01-proever.svg','Genkendelige råvarestudier og eksempler på former',samples),('02-laesoe.svg','Ålegræs som isolering, beklædning og polstring i Det Moderne Tanghus, 2013',sea_roles),('03-vaeggen.svg','Væggens syv lag fra inde til ude i rumtegning og vandret snit A–A',wall),('04-tykkelsen.svg','Samme varmeretning i to isoleringssnit',thickness),('05-luften.svg','To transportveje og tætning om et kabel',air),('06-regnen.svg','Vandets vej ud ved facadefoden',rain),('07-forsoeget.svg','Forsøgsprøve og indbygget materiale',laboratory),('08-lukningen.svg','Samme leverance gennem byggeforløbet',closing),('09-branden.svg','Prøve, beklædning og samlet bygningsdel',fire),('10-lyden.svg','Lydens vej i to arkitektoniske planer',sound),('11-kulstoffet.svg','Kulstoflager og separate beregningsmoduler',carbon),('12-landskabet.svg','Landskab, råvarestrømme og en konkret vare',landscape),('13-skruen.svg','Frigørelse og genmontage vinkelret på facaden',screw),('14-maengden.svg','Målsat forside og snit af samme regneprøve',quantity)]
+DRAWINGS=[('01-proever.svg','Genkendelige råvarestudier og eksempler på former',samples),('02-laesoe.svg','Ålegræs som isolering, beklædning og polstring i Det Moderne Tanghus, 2013',sea_roles),('03-vaeggen.svg','Væggens syv lag fra inde til ude i rumtegning og vandret snit A–A',wall),('04-tykkelsen.svg','Isoleringens varmemodstand ved tre kombinationer af tykkelse og varmeledningsevne',thickness),('05-luften.svg','To transportveje og tætning om et kabel',air),('06-regnen.svg','Vandets vej ud ved facadefoden',rain),('07-forsoeget.svg','Forsøgsprøve og indbygget materiale',laboratory),('08-lukningen.svg','Samme leverance gennem byggeforløbet',closing),('09-branden.svg','Prøve, beklædning og samlet bygningsdel',fire),('10-lyden.svg','Lydens vej i to arkitektoniske planer',sound),('11-kulstoffet.svg','Kulstoflager og separate beregningsmoduler',carbon),('12-landskabet.svg','Landskab, råvarestrømme og en konkret vare',landscape),('13-skruen.svg','Frigørelse og genmontage vinkelret på facaden',screw),('14-maengden.svg','Målsat forside og snit af samme regneprøve',quantity)]
 
 def save(name,title,body,viewbox='0 0 600 720'):
     (OUT/name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{viewbox}" role="img" aria-labelledby="title"><title id="title">{escape(title)}</title>{DEFS}{body}</svg>')
@@ -1029,4 +1071,10 @@ if __name__=='__main__':
     save('00-omslag.svg','Hele vægopbygningen vist i fire grafisk adskilte grupper','<rect x="-30" y="-690" width="810" height="810" fill="#273c34"/>'+cover_wall(),'-30 -690 810 810')
     for filename,title,drawing in DRAWINGS:save(filename,title,drawing())
     geometry={'unit':'m','status':'Geometrisk regneprøve, ikke statisk dimensioneret','width':1,'height':1,'timber_cross_section':[.045,.18],'members':[{'count':2,'length':1},{'count':2,'length':.91}],'timber_length':3.82,'timber_volume':.030942,'insulation_volume':.149058,'face_area_before_overlaps':1,'excluded':['Fastgørelser','Øvrige lag','Overlap','Indkøb og spild'],'thermal_reading_example':{'product':'Gutex Thermoflex','edition':'2026-08','lambda_D_W_mK':.036,'thickness_m':.180,'R_D_m2K_W':5,'scope':'Kun homogent lag, ikke væggens U-værdi'}}
+    geometry['thermal_reading_example']['comparison_cases'] = [
+        {'label': label, 'thickness_mm': mm, 'conductivity_W_mK': conductivity,
+         'conductivity_basis': 'Gutex Thermoflex, deklareret' if declared is not None else 'Regneantagelse',
+         'calculated_R_m2K_W': mm / 1000 / conductivity, 'declared_R_D_m2K_W': declared}
+        for label, mm, conductivity, declared in THERMAL_CASES
+    ]
     (OUT.parent/'geometri.json').write_text(json.dumps(geometry,ensure_ascii=False,indent=2)+'\n')

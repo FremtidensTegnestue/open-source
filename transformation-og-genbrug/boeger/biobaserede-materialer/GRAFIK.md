@@ -173,3 +173,9 @@ R14 viste facadens bundter stående. Materialets navn og sammensætning var rigt
 1–7 går fra inde til ude i begge visninger. I rumtegningen læses numrene fra venstre mod højre. De to tegn A angiver samme vandrette højde. I snittet er tegneplanet drejet, så rumsiden ligger øverst, og lagnavnene kan stå på linje med de enkelte henvisninger. Klammer spænder over den frie zone ved 2 og 6. En delt henvisning peger på både træ og isolering ved 4. Tæthedsplan og vindspærre har egne henvisninger.
 
 Den tidligere stiplede projektion af to facadelægter lignede et ottende lag. Snit A–A viser nu kun delene i planet. Begge visninger tegnes fortsat af de samme 22 dele. Tjek, hvor henvisningen lander på den *synlige* flade efter projektion. Et korrekt 3D-punkt kan gemme sig bag en anden del.
+
+## Isoleringens varmemodstand · R17
+
+Varmepilen angiver retningen gennem et homogent snit. I sammenligningen nedenunder viser de lyse snitbredder tykkelse efter én fælles målestok. De mørke bjælker har fælles nulpunkt og længde proportional med beregnet R. Første række er reference for de to andre. I række to ændres tykkelsen alene. I række tre ændres varmeledningsevnen alene. Produkttal og tænkt værdi fremgår ved figuren.
+
+Det tidligere enkeltresultat på 5,00 kunne læses som en generel identitet mellem egen division og producentens tabel. Vis ved mindst én anden tykkelse, hvad der er beregnet, og hvad der faktisk er deklareret. Vis ét ændret input ad gangen, og brug resultater før afrunding til bjælkelængderne.

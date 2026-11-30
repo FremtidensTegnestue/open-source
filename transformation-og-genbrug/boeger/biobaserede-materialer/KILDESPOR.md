@@ -1,6 +1,6 @@
 # Kildespor for Huset af mark, skov og hav
 
-## Dokumentationsstatus · R16
+## Dokumentationsstatus · R17
 
 Essayet har et fagligt relevant og sporbart kildegrundlag med henvisninger ved alle 14 opslag. Kildetype og anvendelsesgrænse skal læses sammen: forskning, historisk case, producentdata og scenarier dokumenterer forskellige ting. Egne principvalg og regnegeometri fremgår særskilt. Der er ikke gennemført en fuld uafhængig udsagn-for-udsagn-kontrol af hele bogen eller en samlet kontrol mod aktuelle standardkrav. Loftrettelsen i R07 viser, at en relevant kilde ikke sikrer korrekt dækning, når det afgørende afsnit overses. To supplerende lydkilder er læst på nettet uden verificeret originalhash; det er en sporbarhedsgrænse, ikke i sig selv en kvalitetsdom. Principtegningerne er ikke projektspecifikt efterviste konstruktioner.
 
@@ -13,7 +13,7 @@ De otte oprindelige PDF-udgaver blev hentet og de anvendte afsnit læst 27. nove
 | 1 · Prøver | BUILD2024:10, trykt7; Andersen/Rasmussen, tabel1; Søuld Acoustic Mats og Acoustic Boards FR, aktuelle1sidesdatablade | Råvarer, udvalgte dele, byggeformer og øvrige bestanddele skelnes. Hampefibre og skæver har hver sin vej; ålegræs vises som måtte med bindefibre og FR-plade med bindefibre og brandhæmmer. Ler er mineralsk. |
 | 2 · Læsø | Realdania Byg 2013, trykt s. 26-29 og 43-45 / PDF 28-31 og 45-47 | Tre roller; uldnet udvendigt samt træramme, fyld, tværlister, stout og hørstof i loftspanelet. Hæftning og omtalt klikmontage. Ingen rekonstruktion af huset eller genbrug af dets gamle klimatal. |
 | 3 · Væggen | BUILD 2026:25, trykt s. 14–18 / PDF 16–20 | Funktioner og knudepunkter skal koordineres. Rapportens forslag til kommende konstruktionskatalog er ikke et allerede dokumenteret katalog. |
-| 4 · Tykkelsen | Gutex Thermoflex, datablad 2026-08, PDF 1 og 4 | λD = 0,036 W/(m·K) og deklareret R<sub>D</sub> ved 180 mm = 5,00 m²K/W. λB = 0,038 i databladets tyske beregningssammenhæng er en anden værdi. Intet dansk dimensioneringsvalg udledes. |
+| 4 · Tykkelsen | Gutex Thermoflex, datablad 2026-08, PDF 1, 3 og 4 | λD = 0,036 W/(m·K). Deklareret R<sub>D</sub> er 3,30 ved 120 mm og 5,00 m²·K/W ved 180 mm. λB = 0,038 i databladets tyske beregningssammenhæng er en anden værdi. Intet dansk dimensioneringsvalg udledes. |
 | 5 · Luften | BUILD 2026:25, trykt s. 25–27; BUILD 2024:10, trykt s. 41 | Diffusion og lufttransport er forskellige; tæthedsplanet og forbindelser skal hænge sammen. Der gives intet generelt sd-krav eller dampbremseprodukt. |
 | 6 · Regnen | BUILD 2024:10, trykt s. 50–51 og 59–60 | Beskyttelse, afvanding og konstruktive overgange. Sokkel, fald og ventilationsåbninger er ikke dimensioneret her. |
 | 7 · Forsøget | Andersen og Rasmussen 2025, metode, resultater og diskussion, PDF 4–10 | Tre belastninger og produktforskelle. Tørring i bokse uden låg ved ca. 23 °C / 45 % RF kan ikke overføres som tørretid til en lukket væg. |
@@ -155,3 +155,15 @@ Tavlen viser huset ved opførelsen. Bygherren oplyser, at den nye ejer fjernede 
 ## Vægopbygningen på side 9 · R16
 
 Væggen er tegnestuens læsemodel. BUILD-referencen i kapitel 3 vedrører samspillet mellem funktioner og knudepunkter. Placering, lagnumre og snit er afledt af vores egen model. R16 ændrer læseretning, projektion og henvisninger. Modellens 22 dele har samme koordinater som i R15. Snitplanet gennemskærer 18 af dem. Top- og bundstykket og to vandrette facadelægter ligger uden for planet. De indvendige lag er delvist fjernet i læsemodellen for at vise opbygningen. De afkortede flader er tegnegreb og angiver ingen fysisk åbning i en færdig væg.
+
+## Isoleringen på side 11 · R17
+
+Tavlen bruger R = d / λ for stationær, endimensional varmeledning vinkelret gennem et homogent lag. Tykkelsen sættes ind i meter. Enhedskontrollen giver m / [W/(m·K)] = m²·K/W. Ved samme temperaturforskel mellem lagets flader bliver varmefluxen mindre, når R bliver større.
+
+| Eksempel | d i m | λ i W/(m·K) | Beregnet R i m²·K/W | Producentens R<sub>D</sub> i m²·K/W |
+| --- | ---: | ---: | ---: | ---: |
+| Gutex Thermoflex | 0,180 | 0,036 | 5,00 | 5,00 |
+| Samme træfibermåtte | 0,120 | 0,036 | ≈ 3,33 | 3,30 |
+| Tænkt materiale | 0,180 | 0,045 | 4,00 | Ingen produktdeklaration |
+
+De første to rækker bruger samme deklarerede λ<sub>D</sub> fra databladets side 1. I tredje række er λ en valgt undervisningsværdi. Kolonnen med beregnet R bruger kvotienten før afrunding. Producentens R<sub>D</sub> aflæses for den konkrete tykkelse og holdes særskilt fra databladets R-række på det tyske beregningsgrundlag. I en projekteret væg skal den relevante designværdi for materialet, de parallelle veje gennem træ og isolering, øvrige lag og overflademodstande fastlægges. [Producentens tabel for 120 mm](https://www.gutex.de/Downloads/PDF/Technisches%20Datenblatt/gutex-thermoflex_technisches-datenblatt_de-de.pdf#page=3) · [Tabellen for 180 mm](https://www.gutex.de/Downloads/PDF/Technisches%20Datenblatt/gutex-thermoflex_technisches-datenblatt_de-de.pdf#page=4)

@@ -33,6 +33,32 @@
     "lambda_D_W_mK": 0.036,
     "thickness_m": 0.18,
     "R_D_m2K_W": 5,
-    "scope": "Kun homogent lag, ikke væggens U-værdi"
+    "scope": "Kun homogent lag, ikke væggens U-værdi",
+    "comparison_cases": [
+      {
+        "label": "Gutex Thermoflex",
+        "thickness_mm": 180,
+        "conductivity_W_mK": 0.036,
+        "conductivity_basis": "Gutex Thermoflex, deklareret",
+        "calculated_R_m2K_W": 5.0,
+        "declared_R_D_m2K_W": 5.0
+      },
+      {
+        "label": "Samme måtte, tyndere",
+        "thickness_mm": 120,
+        "conductivity_W_mK": 0.036,
+        "conductivity_basis": "Gutex Thermoflex, deklareret",
+        "calculated_R_m2K_W": 3.3333333333333335,
+        "declared_R_D_m2K_W": 3.3
+      },
+      {
+        "label": "Tænkt materiale, samme tykkelse",
+        "thickness_mm": 180,
+        "conductivity_W_mK": 0.045,
+        "conductivity_basis": "Regneantagelse",
+        "calculated_R_m2K_W": 4.0,
+        "declared_R_D_m2K_W": null
+      }
+    ]
   }
 }
