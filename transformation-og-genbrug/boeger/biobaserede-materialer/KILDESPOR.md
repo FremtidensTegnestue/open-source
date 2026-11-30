@@ -1,6 +1,6 @@
 # Kildespor for Huset af mark, skov og hav
 
-## Dokumentationsstatus · R14
+## Dokumentationsstatus · R15
 
 Essayet har et fagligt relevant og sporbart kildegrundlag med henvisninger ved alle 14 opslag. Kildetype og anvendelsesgrænse skal læses sammen: forskning, historisk case, producentdata og scenarier dokumenterer forskellige ting. Egne principvalg og regnegeometri fremgår særskilt. Der er ikke gennemført en fuld uafhængig udsagn-for-udsagn-kontrol af hele bogen eller en samlet kontrol mod aktuelle standardkrav. Loftrettelsen i R07 viser, at en relevant kilde ikke sikrer korrekt dækning, når det afgørende afsnit overses. To supplerende lydkilder er læst på nettet uden verificeret originalhash; det er en sporbarhedsgrænse, ikke i sig selv en kvalitetsdom. Principtegningerne er ikke projektspecifikt efterviste konstruktioner.
 
@@ -142,3 +142,12 @@ Side5 er viderebearbejdet efter Thais' visuelle kritik og henvisning til Søuld.
 Ålegræs vises nu som to aktuelle Søuld-former: Acoustic Mats og Acoustic Boards FR. Begge officielle1sidesdatablade er hentet og visuelt læst30.11.2026, via producentens produktsider. Mats:40mm, ålegræs og bi-komponentbindefibre, uden FR-tilsætning i den navngivne variant. Boards FR:18mm, ålegræs, bi-komponentbindefibre og brandhæmmer. Side5s egne formtegninger bruger tykkelsesforholdet40:18. Øvrige proportioner og materialestreger er illustrative; de viser ikke en fælles målestok, præcis fibersammensætning eller fremstillingsopskrift. Uldnettet på side7 er fortsat Læsø-projektets historiske eksempel.
 
 Der tilføjes to fagposter med verificeret originalhash, læsested og anvendelsesgrænse. De ti tidligere fagposter, otte oprindelige PDF-hash og alle otte grafiske poster fraR13 bevares. Producentens lyd-, brand-, klima-, certificerings- og cirkularitetstal er ikke importeret eller overført til læsemodellen. Produktfotos er kun privat formreference; billeder og PDFer genudgives ikke. Geometri/regnetal og pavillonens materialevalg er uændrede.
+
+
+## Tanghuset som opført i 2013 · R15
+
+Det åbne kassettefag er tegnet efter arbejdsbeskrivelsen og fotografiet på trykt s. 26–27. På fotografiet af det monterede facadeudsnit på trykt s. 34 ses lange vandrette bundter mellem lodrette trækanter. Trykt s. 27 beskriver facadens lærkerammer og de større bundter på granrafter på taget. De fire vandrette rækker i tavlens udsnit viser kun en del af en ramme. [Kassetter og uldnet](https://rbbk.imgix.net/media/1815/bogen-om-det-moderne-tanghus-paa-laesoe.pdf?fm=pdf#page=28) · [Facadefotografi](https://rbbk.imgix.net/media/1815/bogen-om-det-moderne-tanghus-paa-laesoe.pdf?fm=pdf#page=36)
+
+Snittet gennem det flade loftspanel læses fra rummet indad gennem lyst hørstof og inderstof af stout til polstringsfyldet. Den nedfældede tværliste holder ålegræsset og flugter med rammen. Hæftningen er vist principielt. Tegningen udelader de midlertidige blåsøm og forstørrer de to tekstiler grafisk. Den dokumenterer hverken en fastgørelsesafstand eller en ydeevne. [Møbelpolstrerens arbejdsbeskrivelse, trykt s. 44–45](https://rbbk.imgix.net/media/1815/bogen-om-det-moderne-tanghus-paa-laesoe.pdf?fm=pdf#page=46)
+
+Tavlen viser huset ved opførelsen. Bygherren oplyser, at den nye ejer fjernede den synlige tang på tag og gavl i 2016. Det er grundlaget for oplysningen på side 6. [Realdania By & Bygs projektside](https://realdania.dk/projekter/tanghuse-paa-laesoe-det-moderne-tanghus)

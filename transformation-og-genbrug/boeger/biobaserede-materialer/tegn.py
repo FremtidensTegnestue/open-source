@@ -369,45 +369,136 @@ def samples():
     return s
 
 def sea_roles():
-    s=text(30,36,'SAMME RÅVARE · TRE PLACERINGER','small')
-    s+=number(35,85,'A')+text(61,91,'Løst fyld i konstruktionen')
-    s+=rect(150,119,260,116,WOOD,'edge')+rect(170,131,220,92,'url(#ribbons)')
-    s+=line(170,119,170,235)+line(390,119,390,235)
-    s+=rect(150,175,75,60,'#eeeae0','edge')
-    s+=text(445,175,'Åbnet','small')+text(445,199,'vægfag','small')
-    s+=number(35,292,'B')+text(61,298,'En polstret loftflade')
-    s+=text(150,324,'PANEL · LODRET SNIT','micro')
-    # Installed orientation: room below. Infill is retained within a frame,
-    # not suspended below a continuous wooden plate.
-    s+='<g transform="translate(400 340) rotate(90)">'+insulation_rect(0,0,60,230)+'</g>'
-    for x in [150,400]:s+=rect(x,340,20,60,'url(#endgrain)','cut')
-    # A cross-list cut perpendicular to its length; its room face is flush.
-    s+=rect(265,386,20,14,'url(#endgrain)','cut')
-    # Two contiguous textile bands, folded around the edge. Thickness enlarged
-    # for reading, with no air gap or invented glue layer.
-    s+=path('M147 369V403H423V369H420V400H150V369Z','edge','#bdcbbf')
-    s+=path('M144 369V406H426V369H423V403H147V369Z','edge','#f6f2e6')
-    # One indicative staple into the side of the timber frame, not an exact fixing design.
-    s+=path('M143 381V385M143 383H155','edge')
-    s+=call(158,362,30,359,'Træramme')
-    s+=call(144,383,30,412,'Hæftning')
-    s+=call(226,359,565,347,'Ålegræs','end')
-    s+=call(275,393,565,378,'Tværliste','end')
-    s+=call(354,401.5,565,426,'Stout · inderstof','end',radius=.8)
-    s+=call(314,404.5,565,454,'Hørstof · synligt','end',radius=.8)
-    s+=text(30,484,'Rummet er under panelet. Stoflag er grafisk forstørret.','micro')
-    s+=number(35,505,'C')+text(61,511,'Bundter mod vejret')
-    s+=rect(145,538,260,128,WOOD)
-    for i,x in enumerate([150,233,316]):
-        s+=rect(x,540,75,127,'url(#ribbons)','edge',28)
-        ident='net-'+str(i)
-        s+=f'<defs><clipPath id="{ident}"><rect x="{x}" y="540" width="75" height="127" rx="28"/></clipPath></defs><g clip-path="url(#{ident})">'
-        for yy in range(490,700,21):
-            s+=line(x,yy,x+75,yy+75,'rear')+line(x,yy+75,x+75,yy,'rear')
-        s+='</g>'
-    s+=call(378,604,555,596,'Net af uld','end')
-    s+=text(30,703,'Tre anvendelser. Læsø-husets detaljer er ikke rekonstrueret.','micro')
-    return s
+    """Læsø, 2013. To materialeudsnit og en forstørret, monteret panelkant."""
+    from random import Random
+
+    rng = Random(133)
+    diagram = ['''<desc>Ved opførelsen blev ålegræs lagt løst i trækassetterne,
+        samlet i vandrette, uldomsvøbte bundter på facaden og brugt som fyld i
+        loftspaneler. Fra rummet møder man hørstof, stout og fyld i en træramme.</desc>
+        <defs><style>
+        .ls-title{font:30px Georgia,serif;fill:#283c34}
+        .ls-name{font:bold 20px Arial,sans-serif}
+        .ls-label{font:18px Arial,sans-serif}
+        .ls-note{font:16px Arial,sans-serif}
+        .ls-key{font:bold 15px Arial,sans-serif;letter-spacing:1.1px;fill:#526257}
+        .ls-leader{stroke:#526257;stroke-width:1.1;fill:none;stroke-linejoin:round}
+        </style>
+        <linearGradient id="ls-sleeve" x1="0" y1="0" x2="0%" y2="100%">
+          <stop offset="0" stop-color="#6d6350"/><stop offset=".35" stop-color="#a09176"/>
+          <stop offset=".74" stop-color="#8b7e63"/><stop offset="1" stop-color="#655b4a"/>
+        </linearGradient>
+        <pattern id="ls-longwood" width="83" height="21" patternUnits="userSpaceOnUse">
+          <rect width="83" height="21" fill="#e3d6b7"/><path d="M0 5q20 0 39 1t44 -1 M0 16q25 -2 51 0t32 0"
+          stroke="#bcac8c" stroke-width=".65" fill="none"/>
+        </pattern>
+        <pattern id="ls-weave" width="7" height="5" patternUnits="userSpaceOnUse">
+          <rect width="7" height="5" fill="#fbf7e9"/>
+          <path d="M1 0v5 M4.5 0v5 M0 2.5h7" stroke="#a79e89" stroke-width=".65"/>
+        </pattern></defs>''']
+
+    def ribbons(outline, ident, bounds, count, palette):
+        # Short twisted ribbons are spread over each specimen, then clipped to its contour.
+        x, y, w, h = bounds
+        marks = [f'<clipPath id="{ident}"><path d="{outline}"/></clipPath>',
+                 f'<g clip-path="url(#{ident})">']
+        for _ in range(count):
+            cx, cy = rng.uniform(x, x + w), rng.uniform(y, y + h)
+            angle = rng.uniform(0, 180)
+            length, bend = rng.uniform(5, 17), rng.uniform(-3, 3)
+            width = rng.uniform(.45, 1.05)
+            # Build a narrow taper along one bent centreline. An offset
+            # upper edge keeps the ribbon slim all the way through a turn.
+            marks.append(f'<path transform="translate({cx:.1f} {cy:.1f}) rotate({angle:.0f})" '
+                         f'd="M0 0q{length*.37:.1f} {bend:.1f} {length*.58:.1f} {bend*.68:.1f} '
+                         f'l{length*.42:.1f} {-bend*.68:.1f} '
+                         f'l{-length*.42:.1f} {bend*.68+width:.1f} '
+                         f'Q{length*.37:.1f} {bend+width:.1f} 0 0Z" '
+                         f'fill="{rng.choice(palette)}"/>')
+        return ''.join(marks) + '</g>'
+
+    def leader(points, x, y):
+        return path(points, 'ls-leader') + circle(x, y, 1.5, INK, '')
+
+    diagram.append(text(23, 37, 'Det Moderne Tanghus på Læsø', 'ls-title'))
+    diagram.append(text(575, 35, '2013', 'ls-key', 'end'))
+
+    # Open cassette seen in the workshop. The front timber rim occludes the fill.
+    diagram.append(path('M26 154L85 91H269L210 154Z', 'edge', '#dccaad'))
+    for ident, outline in [
+        ('ls-bay-left', 'M40 148L90 97H164L115 148Z'),
+        ('ls-bay-right', 'M127 148L176 97H255L206 148Z'),
+    ]:
+        diagram.append(path(outline, 'edge', '#91836b'))
+        diagram.append(ribbons(outline, ident, (30, 92, 230, 65), 920,
+                               ['#514e40', '#6c624f', '#d7caac', '#bfaf90']))
+    diagram.append(path('M26 154H210V179H26Z', 'edge', 'url(#ls-longwood)'))
+    diagram.append(path('M210 154L269 91V115L210 179Z', 'edge', '#c1ad8c'))
+    diagram.append(path('M26 179H210L269 115', 'edge'))
+    diagram.append(text(23, 224, 'Isolering i kassetten', 'ls-name'))
+    diagram.append(text(23, 251, 'Afvejet ålegræs ligger løst', 'ls-note'))
+    diagram.append(text(23, 273, 'i trærammens kamre.', 'ls-note'))
+
+    # An elevation fragment: long horizontal net sleeves between the larch uprights.
+    diagram.append(rect(327, 82, 232, 112, '#665c49', 'edge'))
+    for i in range(4):
+        y = 84 + 27*i
+        top = f'M334 {y+3} Q371 {y-2} 405 {y+1} T484 {y+2} Q516 {y-1} 554 {y+2}'
+        outline = top + f' L554 {y+23} Q522 {y+28} 487 {y+24} T408 {y+25} Q366 {y+28} 334 {y+23}Z'
+        diagram.append(path(outline, 'edge', 'url(#ls-sleeve)'))
+        diagram.append(ribbons(outline, f'ls-net-{i}', (334, y, 220, 27), 285,
+                               ['#625a49', '#cebea0', '#c2b292', '#706450']))
+        diagram.append(f'<g clip-path="url(#ls-net-{i})">')
+        for j in range(15):
+            x = 329 + 16*j + (i%2)*4
+            diagram.append(f'<path d="M{x} {y}q-3 6 -1 13q3 9 1 15 M{x-1} {y+13}q5 5 10 2q4 -3 6 -2" '
+                           'fill="none" stroke="#473f35" stroke-width="1.65"/>')
+        diagram.append('</g>')
+    for x in [324, 554]:
+        diagram.append(rect(x, 80, 10, 116, 'url(#timber)', 'edge'))
+    diagram.append(text(322, 224, 'Beklædning mod vejret', 'ls-name'))
+    diagram.append(text(322, 251, 'På facaden ligger bundterne', 'ls-note'))
+    diagram.append(text(322, 273, 'vandret i strikkede uldnet.', 'ls-note'))
+
+    diagram.append(line(23, 306, 576, 306, 'guide'))
+    diagram.append(text(23, 349, 'Polstring i loftet', 'ls-title'))
+    diagram.append(text(23, 379, 'SNIT VED PANELKANT', 'ls-key'))
+
+    # Local section, room below. The right edge crops the same panel through all its layers.
+    # The lower face of the cross-batten shares the frame datum (y=544).
+    diagram.append(rect(63, 467, 46, 77, 'url(#endgrain)', 'cut'))
+    outline = 'M109 467H347L342 487L350 499L342 514L347 530V544H109Z'
+    diagram.append(path(outline, 'edge', '#c1b59c'))
+    diagram.append(ribbons(outline, 'ls-padding', (103, 460, 250, 92), 910,
+                           ['#887f68', '#f0e5cd', '#a1957c', '#a99c84']))
+    diagram.append(rect(198, 522, 39, 22, 'url(#endgrain)', 'cut'))
+
+    # Both textile bands turn around the edge, with neither a void nor a backing board.
+    diagram.append(path('M56 496H63V542Q63 544 65 544H347V551H61Q56 551 56 546Z', 'edge', '#77867a'))
+    diagram.append(path('M48 496H56V546Q56 551 61 551H347V560H60Q48 560 48 548Z', 'edge', 'url(#ls-weave)'))
+    diagram.append(path('M71 507H47V515H69', 'edge'))
+
+    diagram.append(text(40, 427, 'Træramme', 'ls-label'))
+    diagram.append(leader('M86 435V481', 86, 481))
+    diagram.append(text(168, 427, 'Nedfældet tværliste', 'ls-label'))
+    diagram.append(leader('M217 435V531', 217, 531))
+
+    diagram.append(leader('M309 486H388', 309, 486))
+    diagram.append(text(399, 492, 'Tørret ålegræs', 'ls-label'))
+    diagram.append(leader('M330 547.5H357L380 529H388', 330, 547.5))
+    diagram.append(text(399, 535, 'Stout', 'ls-label'))
+    diagram.append(text(399, 556, 'Inderstof', 'ls-note'))
+    diagram.append(leader('M330 555.5H357L381 581H388', 330, 555.5))
+    diagram.append(text(399, 587, 'Lyst hørstof', 'ls-label'))
+    diagram.append(text(399, 608, 'Synligt fra rummet', 'ls-note'))
+
+    diagram.append(leader('M47 511H32V571', 47, 511))
+    diagram.append(text(23, 596, 'Hæftning på siden', 'ls-note'))
+    diagram.append(text(205, 591, 'RUMSIDE', 'ls-key'))
+    diagram.append(line(23, 639, 576, 639, 'guide'))
+    diagram.append(text(23, 670, 'Tværlisten holder fyldet og flugter med trærammen.', 'ls-label'))
+    diagram.append(text(23, 697, 'Begge stoffer spændes om kanten og hæftes i træet.', 'ls-label'))
+    return ''.join(diagram)
 
 def thickness():
     s=text(30,35,'ET HOMOGENT ISOLERINGSLAG','small')+rect(165,100,255,150,'url(#fibre)','cut')
@@ -828,7 +919,7 @@ def cover_wall():
     s+='</g>'
     return s
 
-DRAWINGS=[('01-proever.svg','Genkendelige råvarestudier og eksempler på former',samples),('02-laesoe.svg','Tre placeringer af ålegræs',sea_roles),('03-vaeggen.svg','Samlet væg og registreret lagforløb',wall),('04-tykkelsen.svg','Samme varmeretning i to isoleringssnit',thickness),('05-luften.svg','To transportveje og tætning om et kabel',air),('06-regnen.svg','Vandets vej ud ved facadefoden',rain),('07-forsoeget.svg','Forsøgsprøve og indbygget materiale',laboratory),('08-lukningen.svg','Samme leverance gennem byggeforløbet',closing),('09-branden.svg','Prøve, beklædning og samlet bygningsdel',fire),('10-lyden.svg','Lydens vej i to arkitektoniske planer',sound),('11-kulstoffet.svg','Kulstoflager og separate beregningsmoduler',carbon),('12-landskabet.svg','Landskab, råvarestrømme og en konkret vare',landscape),('13-skruen.svg','Frigørelse og genmontage vinkelret på facaden',screw),('14-maengden.svg','Målsat forside og snit af samme regneprøve',quantity)]
+DRAWINGS=[('01-proever.svg','Genkendelige råvarestudier og eksempler på former',samples),('02-laesoe.svg','Ålegræs som isolering, beklædning og polstring i Det Moderne Tanghus, 2013',sea_roles),('03-vaeggen.svg','Samlet væg og registreret lagforløb',wall),('04-tykkelsen.svg','Samme varmeretning i to isoleringssnit',thickness),('05-luften.svg','To transportveje og tætning om et kabel',air),('06-regnen.svg','Vandets vej ud ved facadefoden',rain),('07-forsoeget.svg','Forsøgsprøve og indbygget materiale',laboratory),('08-lukningen.svg','Samme leverance gennem byggeforløbet',closing),('09-branden.svg','Prøve, beklædning og samlet bygningsdel',fire),('10-lyden.svg','Lydens vej i to arkitektoniske planer',sound),('11-kulstoffet.svg','Kulstoflager og separate beregningsmoduler',carbon),('12-landskabet.svg','Landskab, råvarestrømme og en konkret vare',landscape),('13-skruen.svg','Frigørelse og genmontage vinkelret på facaden',screw),('14-maengden.svg','Målsat forside og snit af samme regneprøve',quantity)]
 
 def save(name,title,body,viewbox='0 0 600 720'):
     (OUT/name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{viewbox}" role="img" aria-labelledby="title"><title id="title">{escape(title)}</title>{DEFS}{body}</svg>')

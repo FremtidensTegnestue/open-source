@@ -160,3 +160,10 @@ Første lokale omtegning lod halm krydse træets beskrivelse og gav ballen en sk
 En afsluttende figurkontrol fandt, at den fælles forbindelsesgaffel kunne få også skæverne til at se ud som en del af bastlaget. Den er erstattet med to korte ledere: fra den afskallede ydre flig til bastfibrene og fra stænglens indre til skæverne. Betegnelsen er præciseret til “Lange bastfibre”. Højrepilene er bevaret.
 
 Stregprøven i slutformat viste, at de fineste 0,25–0,38 SVG-enheder svarede til cirka0,06–0,09mm ved den aktuelle sats. De er hævet til mindst0,45enhed, cirka0,10mm. Den bløde måttes kontur er cirka0,16mm, faste forkanter cirka0,25mm og stammens snitkant cirka0,31mm. Dette er egne grafiske valg udledt af satsens skala, ikke normkrav. Faktisk papirprøve står åben.
+
+
+### Ålegræsset i Det Moderne Tanghus · R15
+
+To udsnit viser forskellen mellem det løse, afvejede fyld i kassetten og de vandrette, uldomsvøbte bundter mellem facadens trækanter. Begge har navnet under tegningen. Et større snit ved loftspanelets kant viser, hvor fyld, tværliste og træramme møder de to tekstiler. Følg den lyse yderste stribe fra loftets synlige side til ombukket. Den mørkere stribe på indersiden viser stout. De to striber deler grænse i både flade og ombuk. Stoffernes tegnede tykkelse er valgt af hensyn til læsningen.
+
+R14 viste facadens bundter stående. Materialets navn og sammensætning var rigtige, mens retningen var forkert. Kontrollér fremover retningen på et foto af den færdige bygningsdel, og brug værkstedsfotos og håndværksbeskrivelsen til at fastslå lag og fastgørelse.

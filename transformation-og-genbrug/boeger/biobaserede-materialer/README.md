@@ -4,7 +4,9 @@ Biobaserede materialer fra råvare til bygningsdel. Følg fibre fra bordets mate
 
 [Læs bogen som PDF](bog.pdf?raw=true) · [Læs i browseren](bog.html) · [Trykfil med udfald](tryk.pdf?raw=true) · [Kilder og tegningsgrundlag](KILDESPOR.md) · [Grafiske referencer og greb](GRAFIK.md)
 
-36 sider, 14 illustrerede opslag. Samme bogformat og sats som seriens øvrige fortællende bind. Revideret læseudgave R14, 30. november 2026. Illustrationerne er principtegninger; bogen indeholder ingen frigivne udførelsesdetaljer.
+36 sider, 14 illustrerede opslag. Samme bogformat og sats som seriens øvrige fortællende bind. Revideret læseudgave R15, 30. november 2026. Illustrationerne er principtegninger; bogen indeholder ingen frigivne udførelsesdetaljer.
+
+R15 viser tre anvendelser af ålegræs i Det Moderne Tanghus ved opførelsen i 2013. På side 7 kan man følge de vandrette facadebundter mellem trækanterne og de to stoflag rundt om loftspanelets kant.
 
 R14 omkomponerer side 5 som fire par af materialeprøver. Store procespile er fjernet fra de entydige par. Kanter, overflader og stregvægt skelner den faste plade, den bløde måtte, presset halm og blokken med skæver; ålegræs vises nu som både akustikmåtte og akustikplade FR fra Søuld. Læsø-projektets uldnet bliver på side7. Kun hampens nødvendige forgrening beholder to fine pile. Prøverne har illustrative proportioner og er ikke tegnet i samme målestok.
 

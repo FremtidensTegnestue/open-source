@@ -100,15 +100,21 @@
         29,
         30,
         31,
+        36,
         45,
         46,
         47
       ],
-      "page_numbering": "Trykt s. 26-29 = PDF28-31; trykt s. 43-45 = PDF45-47.",
-      "used_for": "Tre roller for ålegræs; uldnet; polstring med stout og hørstof, nedfældede tværlister, hæftning og omtalt klikmontage.",
+      "page_numbering": "Trykt s. 26–29, 34 og 43–45 svarer til PDF 28–31, 36 og 45–47.",
+      "used_for": "Tre roller for ålegræs; uldnet; polstring med stout og hørstof, nedfældede tværlister, hæftning og omtalt klikmontage. Facadefotoet på trykt s. 34 viser bundternes vandrette retning.",
       "limits": "Historisk case, ikke aktuelle produktgodkendelser eller gamle klimatal som nye data. Stout beskrives som brandhæmmende, uden at dette tildeler panelet en brandklasse. Ingen mål på lag, lim, gennemgående bagplade eller bestemt klikbeslag udledt.",
       "redistribution": "Original-PDF er ikke med i bogpakken; se udgiverens egne vilkår.",
-      "r07_review": "2026-11-30: Den detaljerede håndværksbeskrivelse på trykt44-45 korrigerer R06s manglende inderstof og tværlister; samme original-PDF og hash."
+      "r07_review": "2026-11-30: Den detaljerede håndværksbeskrivelse på trykt44-45 korrigerer R06s manglende inderstof og tværlister; samme original-PDF og hash.",
+      "project_update": {
+        "url": "https://realdania.dk/projekter/tanghuse-paa-laesoe-det-moderne-tanghus",
+        "checked": "2026-11-30",
+        "used_for": "Afgrænsning til huset som opført i 2013. Den nye ejer fjernede den synlige tang på tag og gavl i 2016."
+      }
     },
     {
       "url": "https://www.gutex.de/Downloads/PDF/Technisches%20Datenblatt/gutex-thermoflex_technisches-datenblatt_de-de.pdf",
