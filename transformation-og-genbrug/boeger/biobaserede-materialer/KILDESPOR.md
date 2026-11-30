@@ -1,6 +1,6 @@
 # Kildespor for Huset af mark, skov og hav
 
-## Dokumentationsstatus · R18
+## Dokumentationsstatus · R19
 
 Essayet har et fagligt relevant og sporbart kildegrundlag med henvisninger ved alle 14 opslag. Kildetype og anvendelsesgrænse skal læses sammen: forskning, historisk case, producentdata og scenarier dokumenterer forskellige ting. Egne principvalg og regnegeometri fremgår særskilt. Der er ikke gennemført en fuld uafhængig udsagn-for-udsagn-kontrol af hele bogen eller en samlet kontrol mod aktuelle standardkrav. Loftrettelsen i R07 viser, at en relevant kilde ikke sikrer korrekt dækning, når det afgørende afsnit overses. To supplerende lydkilder er læst på nettet uden verificeret originalhash; det er en sporbarhedsgrænse, ikke i sig selv en kvalitetsdom. Principtegningerne er ikke projektspecifikt efterviste konstruktioner.
 
@@ -15,7 +15,7 @@ De otte oprindelige PDF-udgaver blev hentet og de anvendte afsnit læst 27. nove
 | 3 · Væggen | BUILD 2026:25, trykt s. 14–18 / PDF 16–20 | Funktioner og knudepunkter skal koordineres. Rapportens forslag til kommende konstruktionskatalog er ikke et allerede dokumenteret katalog. |
 | 4 · Tykkelsen | Gutex Thermoflex, datablad 2026-08, PDF 1, 3 og 4 | λD = 0,036 W/(m·K). Deklareret R<sub>D</sub> er 3,30 ved 120 mm og 5,00 m²·K/W ved 180 mm. λB = 0,038 i databladets tyske beregningssammenhæng er en anden værdi. Intet dansk dimensioneringsvalg udledes. |
 | 5 · Luften | BUILD 2024:10, trykt s. 41, BUILD 2026:25, trykt s. 26, Lstiburek RR-0412 og pro clima KAFLEX, PDF 1–3 | To uafhængige transportveje. Én kabelmanchet vises forfra og i længdesnit. A viser den elastiske kontakt om kablet og B klæbeflangen på membranen. |
-| 6 · Regnen | BUILD 2024:10, trykt s. 50–51 og 59–60 | Beskyttelse, afvanding og konstruktive overgange. Sokkel, fald og ventilationsåbninger er ikke dimensioneret her. |
+| 6 · Regnen | BUILD 2024:10, trykt s. 51 og 59–60, NPI bilag 1B s. 10, Building America ved figur 6 | Regnskærmens to vandveje, overlæg og åbent bundindtag. FNR og DBI er grafiske referencer for blød isolering. |
 | 7 · Forsøget | Andersen og Rasmussen 2025, metode, resultater og diskussion, PDF 4–10 | Tre belastninger og produktforskelle. Tørring i bokse uden låg ved ca. 23 °C / 45 % RF kan ikke overføres som tørretid til en lukket væg. |
 | 8 · Lukningen | BUILD 2024:10, trykt s. 37–41 og 62–64 | Modtagelse, fugtbeskyttelse og kontrol før lukning. Ingen universel fugtgrænse. |
 | 9 · Branden | Brandbank 2026, version 01, trykt s. 12–15, 28–29 og 70–73 / PDF-opslag 7–8, 15, 36–37 | Reaktion, beskyttelse og brandmodstand samt klassifikationens anvendelsesområde og gennemføringer. Væggen har ingen tildelt brandklasse. |
@@ -177,3 +177,9 @@ Den tidligere ring omkring kablet gjorde det vanskeligt at afgøre, hvor tætnin
 ## Omslagets frie brætender · R18
 
 Princippet for vandrette rå brædder på klink følger Center for Bygningsbevarings anvisning om træfacader, PDF-side 4. Den nye sammenhængende prøve har fire brædder og en fri ende ud over modulets sidekant. Fremspring, synligt endetræ og lag, der er skåret tilbage af hensyn til læseren, er vores egne tegnevalg. Figurerne på side 9 og mængdegrundlaget følger fortsat deres egne læsemodeller.
+
+## Facadefoden på side 15 · R19
+
+BUILD 2024:10, trykt s. 51 og 59–60, beskriver beskyttelse mod regn og den lagdelte ydervæg. NPI viser en ventileret regnskærm over en skrå inddækning med en fri vandnæse foran soklen. Fugtspærren under træbundremmen har sin egen placering. Building America beskriver, hvordan det vandafledende lag overlapper inddækningens opkant, og hvordan insektbeskyttelse ved lægternes underender tillader luftpassage. Bogens to udsnit er egne principtegninger. I en konkret konstruktion vælger man en kompatibel tilslutning for plade eller dug og dokumenterer frit åbningsareal, fald, overlæg, frihøjde, insektbeskyttelse og brandtiltag. [NPI, bilag 1B, detalje 1](https://www.npi.dk/nordisk-pladeimport/wp-content/uploads/2025/06/montagevejl_egger-DHF.pdf#page=10) · [Building America, træbeklædt regnskærm, trin 1–4](https://basc.pnnl.gov/resource-guides/flashing-bottom-exterior-walls)
+
+For isoleringssignaturen er FNR's lodrette vægsnit og DBI's tegnede vægfag genlæst. De viser afrundede løkker på tværs af faget med gentagelse i dets længderetning. I bogens snit ligger blød isolering på bundremmen og inden for vindspærren. Signaturen angiver materialets form i snit. Råvare, produkt, densitet og brandegenskaber kan først tilskrives en konkret vare, når denne er valgt. [FNR, trykt s. 38](https://www.fnr.de/fileadmin/Mediathek/526/526-Leitfaden-Strohbau-2024.pdf#page=40) · [DBI, snit s. 6](https://brandogsikring.dk/files/Pdf/FogU/Wuh/Covering%20used%20in%20the%20project%20WoodUpHigh.pdf#page=6)

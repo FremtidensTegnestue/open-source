@@ -1,6 +1,6 @@
 {
   "checked": "2026-11-30",
-  "revision": "R13",
+  "revision": "R19",
   "originals_redistributed": false,
   "references": [
     {
@@ -125,6 +125,18 @@
         15
       ],
       "scope": "Zostera marina: båndformede blade og stumpe spidser. Tørre bladfragmenter er eget formstudie, ikke kopieret illustration. Ingen aktuelle udbredelses-, høst- eller ydeevnepåstande; NOAA er arkivvært."
+    },
+    {
+      "id": "rockwool-wood-frame-detail-01",
+      "title": "ROCKWOOL · Typical Wall at Foundation Wall (Crawlspace)",
+      "url": "https://www.rockwool.com/siteassets/o2-rockwool/documentation/construction-details/residential/constructiondetails-woodframe-construction-lightweight-horizontal-cladding.pdf",
+      "edition": "Detail 01 · februar 2025 i tegningens titelblok.",
+      "pdf_pages_read": [
+        2
+      ],
+      "bytes": 2994625,
+      "sha256": "6c2464fbb48fb3c61e3d11af7556ebdde56d384dcc8420f47e828818c685d76f",
+      "scope": "Grafisk forbillede for blød isolering i lodret vægsnit. Kontinuerlig linje, vendesløjfer langs fagets sider og stop ved remmen. Hverken producentens isoleringsprodukt, dimensioner, klimaforudsætninger eller funderingsløsning indgår i essayet."
     }
   ]
 }

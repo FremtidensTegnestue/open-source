@@ -721,29 +721,121 @@ def air():
     return ''.join(art)
 
 def rain():
-    s=text(30,35,'LODRET SNIT · AFSLUTNING VED FACADENS FOD','micro')
-    s+=text(94,81,'INDE','micro')+text(450,81,'UDE','micro')
-    s+=insulation_rect(137,115,163,350)+rect(115,115,22,350,'url(#timber)','cut')
-    s+=rect(115,465,185,25,WOOD,'cut')+rect(115,490,185,3,'#293c34','')
-    s+=rect(115,493,200,160,'url(#mineral)','')+path('M115 652V493H315V652','cut')
-    s+=rect(300,115,10,320,'#c8d0c2','cut')+rect(375,115,24,300,'url(#timber)','cut')
-    # A horizontal batten outside the section plane; no invented solid barrier in the cavity.
-    s+=rect(343,115,17,279,WOOD,'rear dash')
-    # Flashing laps below the wind barrier and ends in a distinct free drip.
-    s+=path('M299 420V445L429 465V484L433 488','cut')
-    s+=path('M312 415V440L435 460V499','flow')
-    s+=path('M408 160V394Q408 422 452 451V516','flow')
-    s+=path('M449 539q-10 15 0 20q11-5 0-20','edge','#bed1d4')
-    s+=path('M448 433H326V263','flow dash')
-    s+=number(465,119,5)+line(452,119,309,132,'guide')
-    s+=number(465,160,6)+line(452,160,327,180,'guide')
-    s+=number(465,201,7)+line(452,201,387,221,'guide')
-    s+=call(326,312,562,291,'Luft ind i','end')+text(562,315,'hulrummet','small','end')
-    s+=call(430,480,562,478,'Fri drypkant','end')
-    s+=call(205,491,560,591,'Adskillelse mod fugt','end')
-    s+=path('M315 615H418L560 647','rear')+text(518,676,'Terræn','small')
-    s+=text(30,704,'5 Vindspærre   6 Facadehulrum   7 Regnskærm','small')
-    return s
+    # Coordinates are common to both views. The section cuts the field
+    # between battens. Its two water tracks converge on the same flashing.
+    art = ['''<defs><style>
+      .foot-title{font:31px Georgia,serif}.foot-head{font:24px Georgia,serif}
+      .foot-label{font:16px Arial,sans-serif}.foot-key{font:bold 16px Arial,sans-serif}
+      .foot-note{font:15px Arial,sans-serif}.foot-cut{stroke:#293c34;stroke-width:2.35;stroke-linejoin:round}
+      .foot-metal{stroke:#293c34;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+      .foot-edge{stroke:#526157;stroke-width:1.1;stroke-linejoin:round}
+      .foot-hatch{stroke:#8b8977;stroke-width:.62;stroke-linecap:round}
+      .foot-batt{stroke:#7e806f;stroke-width:.78;stroke-linejoin:round}
+      .foot-leader{stroke:#667169;stroke-width:.72;stroke-linejoin:round}
+      .foot-water{stroke:#28667e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      .foot-air{stroke:#576355;stroke-width:1.8;stroke-dasharray:5 3.8;stroke-linecap:butt}
+    </style>
+    <marker id="foot-water-head" viewBox="0 0 10 10" refX="8" refY="5" orient="auto" markerWidth="4.3" markerHeight="4.3">
+      <path d="M0 0L10 5 0 10Z" fill="#28667e"/></marker>
+    <marker id="foot-air-head" viewBox="0 0 10 10" refX="8" refY="5" orient="auto" markerWidth="5.6" markerHeight="5.6">
+      <path d="M1 1L8 5 1 9" fill="none" stroke="#576355" stroke-width="1.7"/></marker>
+    <clipPath id="foot-batt-field"><rect x="3" y="0" width="115" height="126"/></clipPath>
+    <clipPath id="foot-sole"><rect x="0" y="126" width="118" height="23"/></clipPath>
+    <clipPath id="foot-socket"><rect x="0" y="152" width="136" height="46"/></clipPath>
+    <clipPath id="foot-inlet-view"><rect x="0" y="0" width="330" height="160"/></clipPath></defs>''']
+    # Conventional batt symbol: a single returning strand, diagonal runs
+    # with a rounded turn at each long boundary. Crop it at the sole plate.
+    from math import asin, atan2, hypot
+    left, right, pitch = 3.8, 117.2, 32
+    radius = pitch / 2
+    run = right - left - 2 * radius
+    # Common inner tangents give smooth joins to each return. Successive
+    # circles on one boundary touch; overlapping arcs would add tiny eyes.
+    theta = asin(2 * radius / hypot(run,radius)) - atan2(radius,run)
+    end_inset = radius * (1 + sin(theta))
+    rise = radius * cos(theta)
+    a, b = left + end_inset, right - end_inset
+    centre = -2 * pitch
+    loop = [f'M{a:.3f} {centre+rise:.3f}']
+    while centre < 126 + pitch:
+        r = centre + pitch / 2
+        loop += [f'L{b:.3f} {r-rise:.3f}A{radius} {radius} 0 1 1 {b:.3f} {r+rise:.3f}']
+        centre += pitch
+        loop += [f'L{a:.3f} {centre-rise:.3f}A{radius} {radius} 0 1 0 {a:.3f} {centre+rise:.3f}']
+    geom = [rect(0,0,3,126,'#b89586',''), rect(3,0,115,126,FIBRE,''),
+            '<g clip-path="url(#foot-batt-field)">',path(''.join(loop),'foot-batt'),'</g>',
+            path('M0 0V126M3 0V126M118 0V126','foot-edge'),
+            rect(0,126,118,23,WOOD,'foot-cut'),
+            '<g clip-path="url(#foot-sole)">']
+    # Sole plate runs across the cut. Arc fragments represent end grain.
+    for r in range(7,150,12):
+        geom.append(path(f'M{54-r} 177A{r} {r*.68} 0 0 1 {54+r} 177','foot-hatch'))
+    geom += ['</g>',rect(0,149,118,3,INK,''),
+             rect(0,152,136,46,'#e1e4dc',''),
+             '<g clip-path="url(#foot-socket)">']
+    # Restrained cut hatching on the mineral plinth. The bottom is cropped.
+    for x in range(-49,147,10):
+        geom.append(path(f'M{x} 198l46-46','foot-hatch'))
+    geom += ['</g>',path('M0 198V152H136V198','foot-cut'),
+             # Metal upright slips behind the wind barrier above the sill.
+             path('M118.8 87V139L216 157V169L220 172','foot-metal'),
+             poly([(118,0),(126,0),(126,115),(119.7,115),(119.7,87),(118,87)],'#c8d0c2','foot-edge'),
+             # Vertical timber cladding: cut parallel to the grain; slight
+             # outward fall of its bottom face gives a free outer edge.
+             poly([(175,0),(194,0),(194,112),(175,108)],WOOD,'foot-cut')]
+    for x,bow in [(179,1.3),(184,-1.7),(190,1)]:
+        geom.append(path(f'M{x} 1C{x+bow} 28 {x-bow*2} 61 {x+.5} 105','foot-hatch'))
+    art += ['<defs><g id="foot-materials">',''.join(geom),'</g></defs>']
+
+    def arrow(d,cls,head):
+        return f'<path d="{d}" class="{cls}" fill="none" marker-end="url(#{head})"/>'
+
+    art += [text(22,37,'Facadefoden i snit','foot-title'),
+            text(22,66,'Lodret snit mellem to facadelægter. Ude er til højre.','foot-label'),
+            line(22,82,578,82,'guide'),
+            text(22,115,'Vandets vej','foot-head')]
+    # Two accessible tracks along exposed surfaces. The exterior track
+    # drops onto the flashing before the common, free lip outside the plinth.
+    runoff = [
+        '<use href="#foot-materials"/>',
+        path('M128.5 9V113Q128.5 116 125.8 119L122.5 135.3L219 153.5V167.4L223.5 170.8','foot-water'),
+        arrow('M223.5 170.8V183','foot-water','foot-water-head'),
+        path('M197.5 14V145.5Q197.5 149.7 201 150.1','foot-water'),
+        arrow('M128.5 29V51','foot-water','foot-water-head'),
+        arrow('M197.5 33V55','foot-water','foot-water-head'),
+        path('M223.5 189q-3.9 5.2-3.9 7.5a3.9 3.9 0 0 0 7.8 0q0-2.3-3.9-7.5Z','foot-edge','#91b6be'),
+    ]
+    art += [group(''.join(runoff),31,167,1.23)]
+    # Locate exterior functions directly above their section positions.
+    art += [text(31,146,'Blød isolering','foot-label'),line(96,151,96,164,'foot-leader')]
+    for x,n in [(181.1,5),(216.1,6),(258,7)]:
+        art += [circle(x,140,10.2,'#faf9f3','foot-edge'),text(x,145,str(n),'foot-key','middle'),
+                line(x,152,x,164,'foot-leader')]
+    art += [text(337,156,'5  Vindspærre','foot-key'),
+            text(337,181,'6  Facadehulrum','foot-key'),
+            text(337,206,'7  Regnskærm','foot-key'),
+            text(337,254,'Vand på begge sider af','foot-label'),
+            text(337,276,'regnskærmen mødes på','foot-label'),
+            text(337,298,'inddækningen med fald.','foot-label'),
+            path('M303 378H325','foot-leader'),
+            text(337,383,'Fri drypkant','foot-key'),
+            line(22,435,578,435,'guide'),
+            text(22,473,'Luftens vej','foot-head'),
+            text(22,500,'Forstørret udsnit af samme åbning.','foot-label')]
+    # A true crop of the same model. Keep the dashed arrow continuous
+    # from outside through the mouth to a point inside the clear cavity.
+    inlet = ['<use href="#foot-materials"/>',
+             arrow('M251 127H166Q149 127 149 110V66','foot-air','foot-air-head')]
+    # Top left of crop is (61,56) in the geometry above.
+    scale=1.58
+    air_view = group(''.join(inlet),-61*scale,-56*scale,scale)
+    art += [group('<g clip-path="url(#foot-inlet-view)">'+air_view+'</g>',22,522),
+            text(368,556,'Udeluft ind under','foot-key'),
+            text(368,578,'brættet','foot-key'),
+            text(368,616,'Over inddækningen og','foot-label'),
+            text(368,638,'op i facadehulrummet.','foot-label'),
+            text(22,710,'Åbningen er vist fri. Net og friareal vælges ved projektering.','foot-note')]
+    return ''.join(art)
 
 def laboratory():
     s=text(30,35,'TRE FORSØG · VAND ER IKKE DET SAMME SOM FUGTIG LUFT','micro')
@@ -1158,7 +1250,7 @@ def cover_wall():
         s+=f['close']
     return s
 
-DRAWINGS=[('01-proever.svg','Genkendelige råvarestudier og eksempler på former',samples),('02-laesoe.svg','Ålegræs som isolering, beklædning og polstring i Det Moderne Tanghus, 2013',sea_roles),('03-vaeggen.svg','Væggens syv lag fra inde til ude i rumtegning og vandret snit A–A',wall),('04-tykkelsen.svg','Isoleringens varmemodstand ved tre kombinationer af tykkelse og varmeledningsevne',thickness),('05-luften.svg','Dampdiffusion, luftlækage og kabelmanchettens to tætte forbindelser',air),('06-regnen.svg','Vandets vej ud ved facadefoden',rain),('07-forsoeget.svg','Forsøgsprøve og indbygget materiale',laboratory),('08-lukningen.svg','Samme leverance gennem byggeforløbet',closing),('09-branden.svg','Prøve, beklædning og samlet bygningsdel',fire),('10-lyden.svg','Lydens vej i to arkitektoniske planer',sound),('11-kulstoffet.svg','Kulstoflager og separate beregningsmoduler',carbon),('12-landskabet.svg','Landskab, råvarestrømme og en konkret vare',landscape),('13-skruen.svg','Frigørelse og genmontage vinkelret på facaden',screw),('14-maengden.svg','Målsat forside og snit af samme regneprøve',quantity)]
+DRAWINGS=[('01-proever.svg','Genkendelige råvarestudier og eksempler på former',samples),('02-laesoe.svg','Ålegræs som isolering, beklædning og polstring i Det Moderne Tanghus, 2013',sea_roles),('03-vaeggen.svg','Væggens syv lag fra inde til ude i rumtegning og vandret snit A–A',wall),('04-tykkelsen.svg','Isoleringens varmemodstand ved tre kombinationer af tykkelse og varmeledningsevne',thickness),('05-luften.svg','Dampdiffusion, luftlækage og kabelmanchettens to tætte forbindelser',air),('06-regnen.svg','Facadefoden i snit. To vandveje mod fri drypkant og udeluft ind bag beklædningen',rain),('07-forsoeget.svg','Forsøgsprøve og indbygget materiale',laboratory),('08-lukningen.svg','Samme leverance gennem byggeforløbet',closing),('09-branden.svg','Prøve, beklædning og samlet bygningsdel',fire),('10-lyden.svg','Lydens vej i to arkitektoniske planer',sound),('11-kulstoffet.svg','Kulstoflager og separate beregningsmoduler',carbon),('12-landskabet.svg','Landskab, råvarestrømme og en konkret vare',landscape),('13-skruen.svg','Frigørelse og genmontage vinkelret på facaden',screw),('14-maengden.svg','Målsat forside og snit af samme regneprøve',quantity)]
 
 def save(name,title,body,viewbox='0 0 600 720'):
     (OUT/name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{viewbox}" role="img" aria-labelledby="title"><title id="title">{escape(title)}</title>{DEFS}{body}</svg>')

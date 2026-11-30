@@ -296,6 +296,37 @@
       "used_for": "Princippet for ét kabel, 4,8–12 mm, elastisk EPDM omkring kabelkappen og selvklæbende flange på en egnet membran. Slipfolie, modtryk, foldefri membran og trækfri klæbning.",
       "limits": "Tegningen forstørrer tykkelserne. Antal huller, separate tapeprodukter og montage for flerkabelvarianten overføres ikke. Ingen målt tæthed eller projektvalg.",
       "redistribution": "Egne tegninger. Udgiverens fotos og produkt-PDF følger ikke med."
+    },
+    {
+      "id": "npi-egger-dhf-dansk",
+      "title": "NPI · Montagevejledning Egger DHF tg-4",
+      "edition": "Bilag 1B. PDF-metadata dateret 19. november 2025.",
+      "url": "https://www.npi.dk/nordisk-pladeimport/wp-content/uploads/2025/06/montagevejl_egger-DHF.pdf",
+      "downloaded": "2026-11-30",
+      "sha256": "adb28213410654756e27e7f03fae13f781316549e6156b8b36d479b53e6fbf9d",
+      "bytes": 7525609,
+      "pdf_pages_used_and_read": [
+        10
+      ],
+      "page_numbering": "PDF-side 10, bilag 1B, detalje 1.",
+      "used_for": "Placering af beklædning, ventileret felt og faldende vandnæse ved sokkel. Separat fugtspærre under bundremmen.",
+      "limits": "Leverandørens pladeløsning. Bogens udsnit er eget eksempel. Ingen mål, systemvalg eller krav til underlag og montage overføres.",
+      "redistribution": "Originaltegningen ligger hos NPI."
+    },
+    {
+      "id": "basc-flashing-bottom",
+      "title": "Building America Solution Center · Flashing at Bottom of Exterior Walls",
+      "url": "https://basc.pnnl.gov/resource-guides/flashing-bottom-exterior-walls",
+      "edition": "Webvejledning, mærket Last Updated 2017-06-13.",
+      "sha256": null,
+      "downloaded": null,
+      "access_method": "Udgiverens webtekst læst 30. november 2026.",
+      "sections_read": [
+        "Description · How to Construct a Drainable Wall Assembly with a Rain Screen Air Gap for Wood or Fiber-Cement Siding, trin 1–4 og figur 6."
+      ],
+      "used_for": "Vandafledende lag overlapper inddækningens opkant. Vandet løber mod drypkanten, og en åben bund ved lægterne tillader luftpassage bag beklædningen.",
+      "limits": "Amerikansk systemeksempel. Der overføres hverken amerikanske dimensioner, produktkrav eller dokumenteret luftmængde til den danske principtegning.",
+      "redistribution": "Udgiverens figurer er ikke genudgivet."
     }
   ]
 }
