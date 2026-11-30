@@ -123,3 +123,10 @@ Grupperne er flyttet grafisk, mens de fysiske hulrum i B og D beholder kontakt m
 Første eksport klippede den fjerne indvendige plade, fordi synlighedsrammen stadig havde det gamle motifs grænser. Rammen dannes nu af samtlige faktisk projekterede flader, og pladen er genlæst i outputtet. Lyse UDE/INDE-etiketter forsvandt i den lyse browservisning; en omslagsspecifik mørk baggrund i SVG'en løser samme læsning på begge flader.
 
 Acceptkontrollen skal afprøve hver funktion i den faktiske slutgengivelse: flere overlæg; hel lægte og frit felt; vindspærre som flade; stolpe og fyld; tæthedsplan som flade; installationslægte med dybde; indvendig plade som flade. Tilstedeværelse i kode, en samlet kontrolsum eller en farvet kant er utilstrækkelig. Den digitale læsekontrol og fysisk/menneskelig accept holdes fortsat adskilt.
+
+
+### Plads ud over modulet R12 · 30. november 2026
+
+Thais tillader, at illustrationen går lidt ud over det tidligere modul. Omslagsmotivet er derfor forstørret fra 92 til 110 mm, cirka 20 procent lineært. En boglokal CSS-regel bevarer centrering og normalt flow, så undertitlen følger motivet ned. Titlens placering og typografi bevares. De øvrige bøgers layout og alle 15 SVG'er ændres ikke.
+
+Den større gengivelse giver lag og hulrum mere plads og gør de samme vektorstregvægte større på papiret. Det er en satsændring, ikke ændret bygningsgeometri. Forsiden kontrolleres ved faktisk størrelse i farve og gråtone med afstand til titel, undertitel og beskæringskant. Modulet tjener læsningen; det er ikke en grund til at gøre væsentlige dele unødigt små.

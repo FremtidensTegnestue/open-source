@@ -5,3 +5,6 @@ body:not(.fagbog) .figure-zoom{display:block;margin-top:14px} .fagbog .figure-zo
 /* R06: the back cover is deliberately typographic, with no reduced wall diagram. */
 .fagbog.biobaserede-materialer .backart{display:none}
 .fagbog.biobaserede-materialer .backtext{max-width:120mm}
+
+/* R12: the cover drawing may exceed the earlier 92 mm module. */
+.fagbog.biobaserede-materialer .cover .coverart{height:110mm}

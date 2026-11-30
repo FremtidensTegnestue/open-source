@@ -1,6 +1,6 @@
 # Kildespor for Huset af mark, skov og hav
 
-## Dokumentationsstatus · R11
+## Dokumentationsstatus · R12
 
 Essayet har et fagligt relevant og sporbart kildegrundlag med henvisninger ved alle 14 opslag. Kildetype og anvendelsesgrænse skal læses sammen: forskning, historisk case, producentdata og scenarier dokumenterer forskellige ting. Egne principvalg og regnegeometri fremgår særskilt. Der er ikke gennemført en fuld uafhængig udsagn-for-udsagn-kontrol af hele bogen eller en samlet kontrol mod aktuelle standardkrav. Loftrettelsen i R07 viser, at en relevant kilde ikke sikrer korrekt dækning, når det afgørende afsnit overses. To supplerende lydkilder er læst på nettet uden verificeret originalhash; det er en sporbarhedsgrænse, ikke i sig selv en kvalitetsdom. Principtegningerne er ikke projektspecifikt efterviste konstruktioner.
 
@@ -117,3 +117,8 @@ De grafisk åbnede lag er ikke virkelige ubeskyttede afslutninger eller et vindu
 Omslaget er ændret til en delvist eksploderet læsemodel. Fire grupper af samme væg er trukket grafisk fra hinanden. Det er ikke fire vægge og ikke en angivelse af fysiske afstande mellem lag. Egentlige luft-/installationshulrum vises ved lægter foran deres bagflader. De syv funktioner har nu hver en aflæselig flade eller et frit felt.
 
 Fire ru rektangulære brædder har samme illustrative 19 × 150 mm og lodrette stigning 125 mm som tidligere. Der er hverken fer, not eller fals. Installationszonen er illustreret som 45 mm, alene som formidlingsvalg i denne tegning; den er ikke projekteret til pavillonen. De øvrige proportioner og komponentmål er ligeledes læsegeometri. De grafiske translationsafstande indgår ikke i geometri.json eller nogen fysisk mængde. Ingen nye materiale-, klima-, pris-, styrke- eller systemdata er tilføjet.
+
+
+## Større omslagsmotiv R12 · 30. november 2026
+
+Omslagets billedfelt er udvidet fra 92 til 110 mm efter Thais' præcisering om modulet. Alle 15 SVG'er, kildeposter og regnegeometri er uændrede. Forstørrelsen er grafisk sats; den angiver ingen nye fysiske mål eller egenskaber.

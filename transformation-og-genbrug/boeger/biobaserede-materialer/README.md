@@ -4,9 +4,9 @@ Biobaserede materialer fra råvare til bygningsdel. Følg fibre fra bordets mate
 
 [Læs bogen som PDF](bog.pdf?raw=true) · [Læs i browseren](bog.html) · [Trykfil med udfald](tryk.pdf?raw=true) · [Kilder og tegningsgrundlag](KILDESPOR.md) · [Grafiske referencer og greb](GRAFIK.md)
 
-36 sider, 14 illustrerede opslag. Samme bogformat og sats som seriens øvrige fortællende bind. Revideret læseudgave R11, 30. november 2026. Illustrationerne er principtegninger; bogen indeholder ingen frigivne udførelsesdetaljer.
+36 sider, 14 illustrerede opslag. Samme bogformat og sats som seriens øvrige fortællende bind. Revideret læseudgave R12, 30. november 2026. Illustrationerne er principtegninger; bogen indeholder ingen frigivne udførelsesdetaljer.
 
-R11 ændrer omslaget til fire grafisk adskilte grupper, så hele vægopbygningen bliver synlig. R10 skjulte fortsat vindspærre, hulrum og indvendig beklædning for meget. Klinkbrædder, facadelægter med vindspærre, isoleret træskelet samt tæthedsplan, installationsrum og indvendig plade har nu tydelige flader. Gruppernes afstand er en grafisk forklaring. Almindelige ru rektangulære brædder uden fer, not eller fals bevares. Tavle 3 og regnegeometrien er uændrede. Se [grafisk grundlag](GRAFIK.md) og [kildespor](KILDESPOR.md).
+R12 giver omslagsfiguren mere plads: 110 mm mod tidligere 92 mm. Figurens lag og geometri er uændrede. R11 ændrede omslaget til fire grafisk adskilte grupper, så hele vægopbygningen bliver synlig. R10 skjulte fortsat vindspærre, hulrum og indvendig beklædning for meget. Klinkbrædder, facadelægter med vindspærre, isoleret træskelet samt tæthedsplan, installationsrum og indvendig plade har nu tydelige flader. Gruppernes afstand er en grafisk forklaring. Almindelige ru rektangulære brædder uden fer, not eller fals bevares. Tavle 3 og regnegeometrien er uændrede. Se [grafisk grundlag](GRAFIK.md) og [kildespor](KILDESPOR.md).
 
 ## I bogen
 
