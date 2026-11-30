@@ -4,9 +4,9 @@ Biobaserede materialer fra råvare til bygningsdel. Følg fibre fra bordets mate
 
 [Læs bogen som PDF](bog.pdf?raw=true) · [Læs i browseren](bog.html) · [Trykfil med udfald](tryk.pdf?raw=true) · [Kilder og tegningsgrundlag](KILDESPOR.md) · [Grafiske referencer og greb](GRAFIK.md)
 
-36 sider, 14 illustrerede opslag. Samme bogformat og sats som seriens øvrige fortællende bind. Revideret læseudgave R05, 30. november 2026. Illustrationerne er principtegninger; bogen indeholder ingen frigivne udførelsesdetaljer.
+36 sider, 14 illustrerede opslag. Samme bogformat og sats som seriens øvrige fortællende bind. Revideret læseudgave R06, 30. november 2026. Illustrationerne er principtegninger; bogen indeholder ingen frigivne udførelsesdetaljer.
 
-I R05 er de 14 tavler gennemgået én ad gangen mod deres tilsigtede forklaring og de relevante kildeafsnit. 13 tavler er rettet, blandt andet materialeforgrening, henvisninger, åbninger og transportveje, absorption, kulstoffets mulige forløb og frigørelse af et facadebræt. Landskabstavlen er bevaret. Regneprøvernes tal og de otte oprindelige kildeudgaver er uændrede; to begrebskilder supplerer lydtavlen med oplyste adgangsgrænser. Digital egenkontrol er ikke et fysisk prøvetryk eller en forståelsesprøve med nye læsere.
+R06 følger 13 konkrete tegningskommentarer til R03. Råvarerne er genkendelige studier med tekst under, konstruktionernes snit bruger velkendte signaturer, lagfiguren har geometrisk afgjort synlighed, og mængderne vises i ortogonal forside og snit. Oplagring, loft, brand, kulstofforløb og landskab er omtegnet; omslaget har roligere flader, og bagsiden er typografisk. Se [grafisk grundlag](GRAFIK.md) og [kildespor](KILDESPOR.md). Regnetal og fagkilder er bevaret. Digital egenkontrol er ikke fysisk prøvetryk eller en forståelsesprøve med nye læsere.
 
 ## I bogen
 

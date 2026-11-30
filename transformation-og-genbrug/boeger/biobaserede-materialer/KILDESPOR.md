@@ -63,3 +63,12 @@ Lydtavlens rumakustiske forklaring var ikke dækket af den hidtidige lydisolatio
 Alle 14 tavler er læst i rækkefølge mod et konkret forståelsesformål. 13 er rettet; landskabstavlen er bevaret. Nye rettelser omfatter blandt andet råvareforgrening, fyldets synlige volumen, præcise henvisninger, R<sub>D</sub>-betegnelse, reelle åbninger for luft, vand og prøveboksens perforering, leverancens luftafstand, brandbeskyttet materiale, lydabsorption, mulige kulstofforløb, frigørelse/genfastgørelse samt regnefigurens flugtende isolering. Billedtekster og brødtekst er afstemt med det faktisk tegnede.
 
 De fysiske regnetal er bevaret. Den tidligere note om 15 tabelposter i fugtartiklen er rettet efter optælling af de 14 faktiske rækker; et spring i ID-rækken er ikke en ekstra observation. De otte oprindelige kildehash bevares. De to nye begrebskilders manglende originalhash står eksplicit i registret. Ingen konstruktionsgodkendelse, målt ydeevne eller fuld LCA følger af disse principtegninger.
+
+
+## Tegningsrevision R06 · 30. november 2026
+
+R06 retter visuel forståelse efter13 konkrete R03-kommentarer og spørgsmålet om signatur for halm, hamp og ålegræs. Det grafiske referencegrundlag og adgangsgrænser står i [GRAFIK.md](GRAFIK.md); originale hash og læsesteder står i [grafiske-referencer.json](grafiske-referencer.json). De ti eksisterende fagkildeposter, herunder de otte originale PDF-hash, er uændrede. Nye referencer er grafisk praksis, ikke supplerende produktdata eller tekniske godkendelser.
+
+Råvareform vises særskilt fra snitsignatur. Isoleringens sløjfesignatur følges af navn og vareform. De 22 vægdele og den fysiske mængdeprøve er uændrede. Vægfigurens overflader har nu korrekt geometrisk skjulning; snit A–A udledes fortsat af modellen. Mængdetavlen er ændret til forside og snit B–B uden ændring af 3,82 m træ, 1 m² fladelag eller 0,149058 m³ isolering. Oplagsafdækningens stativ og polstringens sammenhængende hørstofhud er tegnede principper, ikke rekonstrueret historisk udførelse.
+
+Den første foreløbige beskrivelse af FNR som krydsskravering blev rettet ved faktisk visuel læsning: det er krydsende isoleringssløjfer med runde vendinger. En cachetekst og et gammelt link er ikke bevis for den aktuelle fils indhold eller tilgængelighed. Den fungerende officielle URL er fastholdt sammen med PDF 40/trykt 38. Ingen manglende originalhash er gættet, og ingen normfuldtekst er erklæret læst.

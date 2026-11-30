@@ -1,0 +1,69 @@
+{
+  "checked": "2026-11-30",
+  "revision": "R06",
+  "originals_redistributed": false,
+  "references": [
+    {
+      "id": "lignum-detaljer",
+      "url": "https://www.lignum.ch/files/_migrated/content_uploads/Details_maquettes_Lignum_01.pdf",
+      "sha256": "b8e5c11ab77782343081eb06f67e736f517f77f069d7cabe9770c3f408be407e",
+      "bytes": 1648983,
+      "pdf_pages_read": [
+        4,
+        5,
+        8,
+        12
+      ],
+      "scope": "Grafisk praksis; ingen overførsel af tekniske krav eller ydeevne"
+    },
+    {
+      "id": "lignum-3d",
+      "url": "https://www.lignum.ch/files/_migrated/content_uploads/Details_maquettes_Lignum_vues_3D_01.pdf",
+      "sha256": "67322ac4fc90c6588145deb6c6c71a20ae3cfc3e86a968b1c87768bb50aa82a7",
+      "bytes": 10248547,
+      "pdf_pages_read": [
+        4
+      ],
+      "scope": "Grafisk praksis; ingen overførsel af tekniske krav eller ydeevne"
+    },
+    {
+      "id": "forest-stand",
+      "url": "https://www.nrcs.usda.gov/sites/default/files/2022-12/106-Managing_Your_Woodlands_-_Joint_Management_Template.pdf",
+      "sha256": "995b98482f02f4df34a6bc0a5d5fbffceec64c10d5af3ebddfe75bf0dc569912",
+      "bytes": 249090,
+      "pdf_pages_read": [
+        11
+      ],
+      "scope": "Grafisk praksis; ingen overførsel af tekniske krav eller ydeevne"
+    },
+    {
+      "id": "fnr-stroh-aktuel",
+      "url": "https://www.fnr.de/fileadmin/Mediathek/526/526-Leitfaden-Strohbau-2024.pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "sha256": "6b39bcb80978c7eaa198def98dd7531e74d44da7084f0194e2fbece0c1ecd40d",
+      "bytes": 8454543,
+      "pages_read": [
+        40
+      ],
+      "printed_pages": [
+        38
+      ],
+      "pdf_pages_read": [
+        40
+      ],
+      "scope": "Grafisk praksis; ingen overførsel af tekniske krav eller ydeevne"
+    },
+    {
+      "id": "dbi-signatur",
+      "url": "https://brandogsikring.dk/files/Pdf/FogU/Wuh/Covering%20used%20in%20the%20project%20WoodUpHigh.pdf",
+      "sha256": "1ca8aaad1db03c6dea579b6634ea79a8bb3c6e2780ed615b7495356a6df7ca90",
+      "bytes": 587194,
+      "pdf_pages_read": [
+        6,
+        10
+      ],
+      "scope": "Grafisk praksis for to navngivne opbygninger; ingen brandgodkendelse af essayets væg"
+    }
+  ]
+}

@@ -50,3 +50,25 @@ Kontrollen har især skærpet fire greb:
 - Et forløb skal medtage de afgørende handlinger. Løse skruer er ikke nødvendigvis fri af underlaget; tilbageføring er ikke genfastgørelse.
 
 Brødtekst, alt-tekst og billedtekst følger nu de faktisk viste principper. To supplerende primære begrebskilder dækker lydtavlens absorption og flanketransmission; de er registreret med deres adgangsbegrænsninger. De fysiske regnetal og de otte oprindelige kildeudgaver er bevaret. Visuel egenkontrol af den færdige sats er fortsat adskilt fra papirprøve og nye læseres forståelse.
+
+
+### Tegningslæsning efter konkret feedback, R06 · 30. november 2026
+
+13 markeringer i R03 gav konkrete omtegninger, også hvor R05 havde bestået en tidligere egenkontrol. En teknisk kontrol af filen kan ikke erstatte læserens oplevelse af motivet.
+
+- Råvarerne er studier af form: stammestykke, hule strå, stængel med bastfibre og båndformede blade. Materialebeskrivelser står under objekterne. De er ikke snitsignaturer.
+- I snit bruges velkendte, krydsende isoleringssløjfer med afrundede vendinger. Materialenavn og færdig form skal stå i forklaringen. En fælles signatur gør ikke halm, hampefibre og ålegræs teknisk ækvivalente. Hamp-kalk er ikke en fibermåtte. Der er ikke fastslået en obligatorisk, særskilt normsignatur for hver af disse tre råvarer.
+- Snitkontur, synlig kant, baggrund og henvisning har forskellige vægte. Træets længderetning og endeflade holdes adskilt. Luft og vand følger hver sin åbne vej ved facadefoden. En hængende tekstilflade ligger faktisk omkring loftets fyld.
+- Den åbnede væg og A–A dannes fortsat af de samme 22 dele. Synlighed beregnes nu for de enkelte projicerede flader, så en bagvedliggende flade ikke males oven på en nærmere. Hulrum markeres med klammer, hvor en prik kunne ligne et materialepunkt. Den særskilte mængdeprøve vises ortogonalt, så målenes flugt kan aflæses direkte.
+- Brandopbygningen vises som én væg i snit med en lokal åbning og en neutral menneskesilhuet. Landskabet vises i plan, og den genbrugte komponent har samme tegnede mål som den indbyggede. Den tidligere lille vægkopi er fjernet fra bagsiden; forsiden har særskilt rolige materialeflader.
+
+#### Nye grafiske primærreferencer
+
+| Reference og faktisk læst sted | Brugt til | Afgrænsning |
+| --- | --- | --- |
+| [Lignum · detaljer, PDF 4, 5, 8, 12](https://www.lignum.ch/files/_migrated/content_uploads/Details_maquettes_Lignum_01.pdf) og [rumlige detaljer, PDF 4](https://www.lignum.ch/files/_migrated/content_uploads/Details_maquettes_Lignum_vues_3D_01.pdf#page=4) | Sammenhæng mellem snit/rumfigur, snithierarki, træ/isolering og henvisninger | Ingen historiske schweiziske krav eller ydeevner overføres. Egne tegninger, ingen kopier af opslag. |
+| [FNR · Leitfaden Strohbau 2024, trykt 38/PDF 40](https://www.fnr.de/fileadmin/Mediathek/526/526-Leitfaden-Strohbau-2024.pdf#page=40) | Faktisk tegningspraksis: isoleringssløjfer og navngiven signaturforklaring for bl.a. halm og hamp | Vejledningens praksis er ikke en universel dansk materialsignaturnorm. Aktuel original er hentet og visuelt læst; ældre fundet URL gav ikke PDF. |
+| [DBI · Covering used in Wood:UpHigh, PDF 6 og 10](https://brandogsikring.dk/files/Pdf/FogU/Wuh/Covering%20used%20in%20the%20project%20WoodUpHigh.pdf#page=10) | Samme familie af snitsignatur for træfiber og seaweed wool i to konkrete opbygninger | Tegningspraksis, ikke produktmatch, brandklassifikation eller godkendelse af essayets væg. |
+| [USDA/NRCS · Managing Your Woodlands, PDF 11/trykt 10](https://www.nrcs.usda.gov/sites/default/files/2022-12/106-Managing_Your_Woodlands_-_Joint_Management_Template.pdf#page=11) | Kroneplan som et læsbart alternativ til træpiktogrammer | Kun repræsentationsprincip. Vores kroneplan er ikke et bestemt sted, en skovregistrering eller en biodiversitetsvurdering. |
+
+Originalernes adresser, faktisk læste sider og hash står i [grafiske referencer](grafiske-referencer.json). Original-PDFerne distribueres ikke med bogen. ISO 128-3:2022 er kun læst på [ISO's offentlige emneside](https://www.iso.org/standard/83356.html); standardens fuldtekst er ikke grundlag for en påstand om disse tre materialers symboler.
