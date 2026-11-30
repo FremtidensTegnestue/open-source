@@ -1,6 +1,6 @@
 # Kildespor for Huset af mark, skov og hav
 
-## Dokumentationsstatus · R15
+## Dokumentationsstatus · R16
 
 Essayet har et fagligt relevant og sporbart kildegrundlag med henvisninger ved alle 14 opslag. Kildetype og anvendelsesgrænse skal læses sammen: forskning, historisk case, producentdata og scenarier dokumenterer forskellige ting. Egne principvalg og regnegeometri fremgår særskilt. Der er ikke gennemført en fuld uafhængig udsagn-for-udsagn-kontrol af hele bogen eller en samlet kontrol mod aktuelle standardkrav. Loftrettelsen i R07 viser, at en relevant kilde ikke sikrer korrekt dækning, når det afgørende afsnit overses. To supplerende lydkilder er læst på nettet uden verificeret originalhash; det er en sporbarhedsgrænse, ikke i sig selv en kvalitetsdom. Principtegningerne er ikke projektspecifikt efterviste konstruktioner.
 
@@ -151,3 +151,7 @@ Det åbne kassettefag er tegnet efter arbejdsbeskrivelsen og fotografiet på try
 Snittet gennem det flade loftspanel læses fra rummet indad gennem lyst hørstof og inderstof af stout til polstringsfyldet. Den nedfældede tværliste holder ålegræsset og flugter med rammen. Hæftningen er vist principielt. Tegningen udelader de midlertidige blåsøm og forstørrer de to tekstiler grafisk. Den dokumenterer hverken en fastgørelsesafstand eller en ydeevne. [Møbelpolstrerens arbejdsbeskrivelse, trykt s. 44–45](https://rbbk.imgix.net/media/1815/bogen-om-det-moderne-tanghus-paa-laesoe.pdf?fm=pdf#page=46)
 
 Tavlen viser huset ved opførelsen. Bygherren oplyser, at den nye ejer fjernede den synlige tang på tag og gavl i 2016. Det er grundlaget for oplysningen på side 6. [Realdania By & Bygs projektside](https://realdania.dk/projekter/tanghuse-paa-laesoe-det-moderne-tanghus)
+
+## Vægopbygningen på side 9 · R16
+
+Væggen er tegnestuens læsemodel. BUILD-referencen i kapitel 3 vedrører samspillet mellem funktioner og knudepunkter. Placering, lagnumre og snit er afledt af vores egen model. R16 ændrer læseretning, projektion og henvisninger. Modellens 22 dele har samme koordinater som i R15. Snitplanet gennemskærer 18 af dem. Top- og bundstykket og to vandrette facadelægter ligger uden for planet. De indvendige lag er delvist fjernet i læsemodellen for at vise opbygningen. De afkortede flader er tegnegreb og angiver ingen fysisk åbning i en færdig væg.

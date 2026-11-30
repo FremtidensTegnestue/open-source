@@ -19,7 +19,7 @@ Ingen billeder, tegninger eller PDF-filer fra referencerne er kopieret ind i bog
 
 ## Grebene i denne bog
 
-- **Rumlig sammenhæng:** Væggen er samlet og grafisk åbnet. Syv lagnumre forbinder den med snit A–A, som dannes af de samme 22 geometriske dele. Snitplanet er markeret i rumfiguren; lægter uden for planet vises stiplet. Loftets polstring er tegnet som et loft; den aftagelige facade vises forfra, rumligt og i plan.
+- **Rumlig sammenhæng:** Væggen er samlet og grafisk åbnet. Syv lagnumre forbinder den med snit A–A, som dannes af de samme 22 geometriske dele. Snitplanet er markeret i rumfiguren; snittet viser de dele, der gennemskæres. Loftets polstring er tegnet som et loft; den aftagelige facade vises forfra, rumligt og i plan.
 - **Materialer:** Træ, endetræ, fibre, tekstil og mineralsk underlag har forskellige, beskårne mønstre. Konturerne følger geometrien; mønsterstregerne er ikke skæve konstruktionskanter.
 - **Hierarki:** Snit er mørkest og kraftigst. Synlige kanter følger efter. Henvisninger, baggrund og materialetegning er lettere. Farven understøtter forskellen; den bærer ikke forklaringen alene.
 - **Bevægelse:** Pile viser en faktisk vej gennem det tegnede. Blå viser transport eller forløb. Rød viser udtagning eller en særskilt vej. I lufttæthedssnittet viser rød streg tæthedsplanet; frontens røde bånd viser tætningen om kablet. Pilenes bredde er ikke en måling.
@@ -167,3 +167,9 @@ Stregprøven i slutformat viste, at de fineste 0,25–0,38 SVG-enheder svarede t
 To udsnit viser forskellen mellem det løse, afvejede fyld i kassetten og de vandrette, uldomsvøbte bundter mellem facadens trækanter. Begge har navnet under tegningen. Et større snit ved loftspanelets kant viser, hvor fyld, tværliste og træramme møder de to tekstiler. Følg den lyse yderste stribe fra loftets synlige side til ombukket. Den mørkere stribe på indersiden viser stout. De to striber deler grænse i både flade og ombuk. Stoffernes tegnede tykkelse er valgt af hensyn til læsningen.
 
 R14 viste facadens bundter stående. Materialets navn og sammensætning var rigtige, mens retningen var forkert. Kontrollér fremover retningen på et foto af den færdige bygningsdel, og brug værkstedsfotos og håndværksbeskrivelsen til at fastslå lag og fastgørelse.
+
+## Væggens syv lag · R16
+
+1–7 går fra inde til ude i begge visninger. I rumtegningen læses numrene fra venstre mod højre. De to tegn A angiver samme vandrette højde. I snittet er tegneplanet drejet, så rumsiden ligger øverst, og lagnavnene kan stå på linje med de enkelte henvisninger. Klammer spænder over den frie zone ved 2 og 6. En delt henvisning peger på både træ og isolering ved 4. Tæthedsplan og vindspærre har egne henvisninger.
+
+Den tidligere stiplede projektion af to facadelægter lignede et ottende lag. Snit A–A viser nu kun delene i planet. Begge visninger tegnes fortsat af de samme 22 dele. Tjek, hvor henvisningen lander på den *synlige* flade efter projektion. Et korrekt 3D-punkt kan gemme sig bag en anden del.

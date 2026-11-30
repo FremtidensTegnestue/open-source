@@ -65,9 +65,9 @@ def person(x,y,size=1):
     d='M-4-103C-9-105-11-111-10-118C-9-126-1-129 5-125C10-123 11-117 9-113L12-110L8-108L7-101C14-97 17-88 17-78L20-57Q18-52 15-55L11-77L9-83L8-51L14-4L21-2V0H8L1-46L-4-3L1-2V0H-13L-12-5L-9-53L-12-80L-16-59Q-19-54-21-57L-17-84Q-14-98-4-103Z'
     return group(path(d,'','#829188'),x,y,size)
 
-def insulation_rect(x,y,w,h,cls='cut'):
+def insulation_rect(x,y,w,h,cls='cut',ident=None):
     """Conventional looped insulation symbol in a cut, not a botanical texture."""
-    ident='ins-'+str(x)+'-'+str(y)+'-'+str(w)+'-'+str(h)
+    ident=ident or 'ins-'+str(x)+'-'+str(y)+'-'+str(w)+'-'+str(h)
     s=f'<defs><clipPath id="{ident}"><rect x="{x}" y="{y}" width="{w}" height="{h}"/></clipPath></defs>'
     s+=rect(x,y,w,h,FIBRE,'')+f'<g clip-path="url(#{ident})">'
     step=min(36,w*.65)
@@ -118,21 +118,33 @@ def polygon_intersection(subject,clip):
     area=abs(sum(out[i][0]*out[(i+1)%len(out)][1]-out[(i+1)%len(out)][0]*out[i][1] for i in range(len(out))))/2 if out else 0
     return out if area>1e-7 else []
 
+def wall_projection(x, depth, z):
+    """Oblique view of the assembled teaching model, from the room side."""
+    return .97*x + .84*depth, .15*x - .30*depth - .74*z
+
+
 def wall_part():
     # Every front/top/right face is clipped by surfaces that are geometrically nearer.
     # No painting-order shortcut; components and section coordinates remain unchanged.
     faces=[]
+    ux,vx = wall_projection(1,0,0)
+    ud,vd = wall_projection(0,1,0)
+    _,vz = wall_projection(0,0,1)
     for c in wall_components():
         x,d,z,w,dd,h=[c[k] for k in ['x','depth','z','w','d','h']]
         timber=c['layer'] in [2,6,7] or c['id'].startswith('stud') or c['id'] in ['top','bottom']
         horizontal=c['id'] in ['top','bottom'] or c['id'].startswith('batten-')
         for face,coords in [('front',[(x,d,z),(x+w,d,z),(x+w,d,z+h),(x,d,z+h)]),('right',[(x+w,d,z),(x+w,d+dd,z),(x+w,d+dd,z+h),(x+w,d,z+h)]),('top',[(x,d,z+h),(x+w,d,z+h),(x+w,d+dd,z+h),(x,d+dd,z+h)])]:
-            if face=='front':depth=lambda u,v,D=d:.55*u-.33*v-1.4114*D
-            elif face=='right':depth=lambda u,v,X=x+w:-2.016181818181818*u-.33*v+2.566181818181818*X
-            else:depth=lambda u,v,Z=z+h:.55*u+3.946969696969697*v+4.276969696969697*Z
+            # All three depth functions return the model x-coordinate on the
+            # view ray. Larger x is closer to the observer.
+            if face=='front':depth=lambda u,v,D=d:(u-ud*D)/ux
+            elif face=='right':depth=lambda u,v,X=x+w:X
+            else:depth=lambda u,v,Z=z+h:(v-vd*u/ud-vz*Z)/(vx-vd*ux/ud)
             fill=c['fill']
             if timber:fill='url(#endgrain)' if (horizontal and face=='right') or (not horizontal and face=='top') else WOOD if horizontal else 'url(#timber)'
-            faces.append(dict(points=[p(*v) for v in coords],depth=depth,fill=fill,id=c['id']+'-'+face))
+            if face=='right' and timber and not horizontal:fill='#cfbf9d'
+            if face=='top' and c['layer']==5:fill='#b1beae'
+            faces.append(dict(points=[wall_projection(*v) for v in coords],depth=depth,fill=fill,id=c['id']+'-'+face))
     s='';comparisons=0
     for i,f in enumerate(faces):
         clips=[]
@@ -150,42 +162,130 @@ def wall_part():
             hole='M'+'L'.join(f'{x:.8f} {y:.8f}' for x,y in points)+'Z'
             s+=f'<defs><clipPath id="{ident}" clipPathUnits="userSpaceOnUse"><path d="M-100-500H600V200H-100Z{hole}" clip-rule="evenodd"/></clipPath></defs>'
             opens+=f'<g clip-path="url(#{ident})">'
-        s+=opens+poly(f['points'],f['fill'])+'</g>'*len(clips)
+        face_id = f['id']
+        s+=opens+f'<g data-wall-face="{face_id}">'+poly(f['points'],f['fill'])+'</g>'+'</g>'*len(clips)
     return s
 
 def wall():
-    ox,oy,scale=85,360,.85
-    s=text(30,35,'RUMFIGUR OG SNIT FRA SAMME LÆSEMODEL','small')+group(wall_part(),ox,oy,scale)
-    for n,(x,d,z),(nx,ny) in [(1,(20,0,180),(45,220)),(2,(50,22.5,200),(45,170)),(3,(70,35,245),(45,120)),(4,(200,37,80),(535,320)),(5,(200,102,200),(535,220)),(6,(267,126.5,195),(535,160)),(7,(260,145,270),(535,100))]:
-        ax,ay=p(x,d,z)
-        if n in [2,6]:
-            pts=[p(50,10,200),p(50,35,200)] if n==2 else [p(267,108,195),p(267,145,195)]
-            bracket=line(*pts[0],*pts[1],'edge')
-            for bx,by in pts:bracket+=line(bx,by-4,bx,by+4,'edge')
-            s+=group(bracket,ox,oy,scale)
-        s+=line(nx,ny,ox+ax*scale,oy+ay*scale,'guide')+(circle(ox+ax*scale,oy+ay*scale,1.8,INK,'rear') if n not in [2,6] else '')+number(nx,ny,n)
-    cut_height=120
-    plane=[p(x,d,cut_height) for x,d in [(0,0),(267,0),(267,155),(0,155)]]
-    s+=group(poly(plane,'none','section'),ox,oy,scale)
-    s+=text(60,382,'INDE','micro')+text(465,77,'UDE','micro')
-    s+=text(65,264,'A','small','end')+text(410,214,'A','small')
-    s+=text(30,405,'VANDRET SNIT A–A · GENNEM DEN ÅBNEDE MODEL','small')
-    s+=rect(130,440,267,13,'none','rear dash')
-    for c in wall_components():
-        if c['z']<cut_height<c['z']+c['h']:
-            fill='url(#endgrain)' if c['fill'] in ['url(#timber)','url(#endgrain)'] else c['fill']
-            if c['id'].startswith('fibre-'):
-                s+=f'<g transform="translate({130+c["x"]+c["w"]} {430+155-c["depth"]-c["d"]}) rotate(90)">'+insulation_rect(0,0,c['d'],c['w'])+'</g>'
-            else:s+=rect(130+c['x'],430+155-c['depth']-c['d'],c['w'],c['d'],fill,'edge' if c['layer'] in [3,5] else 'cut')
-    for n,x,d in [(1,20,5),(2,30,22.5),(3,70,36),(4,200,70),(5,200,105),(6,200,120),(7,245,150)]:
-        cy=608-n*28;cx=130+x;py=430+155-d
-        s+=line(cx,py,525,cy,'guide')+circle(cx,py,1.8,INK,'rear')+number(525,cy,n)
-    s+=text(85,444,'UDE','micro','end')+text(85,582,'INDE','micro','end')
-    labels=['Beklædning','Installationsrum','Tæthedsplan','Skelet + isolering','Vindspærre','Facadehulrum','Regnskærm']
-    for i,label in enumerate(labels):
-        tx=30 if i<4 else 320;ty=624+26*(i if i<4 else i-4)
-        s+=text(tx,ty,f'{i+1}  {label}','small')
-    return s
+    ox, oy = 85, 314
+    section_z = 120
+    labels = ('Indvendig beklædning', 'Installationsrum', 'Tæthedsplan',
+              'Træskelet og isolering', 'Vindspærre', 'Facadehulrum', 'Regnskærm')
+    s = ['''<style>
+      .w-title{font:30px Georgia,serif}.w-head{font:24px Georgia,serif}
+      .w-side{font:bold 15px Arial,sans-serif;letter-spacing:1px;fill:#526257}
+      .w-label{font:18px Arial,sans-serif}.w-lead{stroke:#65756a;stroke-width:.95;fill:none}
+      .w-span{stroke:#263d35;stroke-width:1.5;fill:none}
+      .w-plane{stroke:#934f37;stroke-width:1.65;stroke-dasharray:11 4 2 4;fill:none}
+      .w-a{font:bold 18px Arial,sans-serif;fill:#854731}
+      .w-id{font:bold 15px Arial,sans-serif;fill:#fffdf1}
+      </style><desc>Læs numrene fra 1 til 7 i rumtegningen og i det vandrette snit.
+      Installationsrummet og facadehulrummet er frie mellemrum. Det tynde tæthedsplan
+      ligger på den indvendige side af skelettet, vindspærren på den udvendige.</desc>''']
+    def badge(x, y, n):
+        return (circle(x, y, 10.8, '#30473e', '')
+                + text(x, y+5, str(n), 'w-id', 'middle'))
+
+    def at(x, d, z):
+        u, v = wall_projection(x, d, z)
+        return ox + u, oy + v
+
+    s.append(text(24, 34, 'Væggens syv lag', 'w-title'))
+    s.append(group(wall_part(), ox, oy))
+
+    # Mark only the two near borders of the horizontal cutting plane. A on
+    # either side identifies the same elevation; there is no panel here.
+    trace = [at(x,d,section_z) for x,d in [(-18,0),(267,0),(267,173)]]
+    s.append(path('M'+'L'.join(f'{u:.2f} {v:.2f}' for u,v in trace),'w-plane'))
+    s.append(text(trace[0][0]-5,trace[0][1]+4,'A','w-a','end'))
+    s.append(text(trace[-1][0]+5,trace[-1][1]+4,'A','w-a'))
+
+    # One numbered row in the reading direction. A material gets a point;
+    # a cavity gets a span between its real boundaries next to the open edge.
+    pins = {
+        1: at(20,0,22), 3: at(55,35,30), 4: at(208,37,26),
+        5: at(166,102,178), 7: at(267,150,23),
+    }
+    for n, x, d0, d1 in [(2,48,10,35),(6,267,108,145)]:
+        a, b = at(x,d0,-7), at(x,d1,-7)
+        s.append(line(*a,*b,'w-span'))
+        for u,v in (a,b):
+            s.append(line(u,v-4,u,v+4,'w-span'))
+        pins[n] = (0.5*(a[0]+b[0]),0.5*(a[1]+b[1]))
+    marker_y = 390
+    for n, nx in enumerate([82,145,196,322,404,456,511], 1):
+        u,v = pins[n]
+        if n==4:
+            # Stud and infill share one depth zone. Point at the two visible faces.
+            ux,vy = at(258,37,24)
+            joint_y = marker_y-25
+            s.append(path(f'M{u} {v}L{nx} {joint_y}L{ux} {vy}M{nx} {joint_y}V{marker_y-10.8}', 'w-lead'))
+            s.append(circle(ux,vy,1.65,INK,''))
+        else:
+            s.append(line(u,v,nx,marker_y-10.8,'w-lead'))
+        if n not in (2,6):
+            s.append(circle(u,v,1.65,INK,''))
+        s.append(badge(nx,marker_y,n))
+    s.append(text(24,395,'INDE','w-side'))
+    s.append(text(575,395,'UDE','w-side','end'))
+    s.append(line(24,420,576,420,'guide'))
+
+    # True plan from above, turned so one reads layers down the page.
+    # Both screen axes change sign relative to the previous plan orientation.
+    s.append(text(24,455,'Vandret snit A–A', 'w-head'))
+    s.append(text(576,454,'SET OVENFRA','w-side','end'))
+    scale, right, top = 1.07, 315, 508
+    s.append(text(right-scale*28,490,'INDE','w-side','middle'))
+    s.append(text(right-scale*28,705,'UDE','w-side','middle'))
+    parts = wall_components()
+    components = [c for c in parts if c['z'] < section_z < c['z']+c['h']]
+    for c in components:
+        px = right - scale*(c['x']+c['w'])
+        py = top + scale*c['depth']
+        width, height = scale*c['w'], scale*c['d']
+        s.append(f'<g data-section-part="{c["id"]}" data-layer="{c["layer"]}">')
+        if c['id'].startswith('fibre-'):
+            s.append(f'<g transform="translate({px+width} {py}) rotate(90)">'
+                     + insulation_rect(0,0,height,width,ident='wall-cut-'+c['id'])+'</g>')
+        else:
+            fill = 'url(#endgrain)' if c['fill'] in ('url(#timber)','url(#endgrain)') else c['fill']
+            s.append(rect(px,py,width,height,fill,'edge' if c['layer'] in (3,5) else 'cut'))
+        s.append('</g>')
+
+    # Thin layers have a leader from their exposed end. Each gap is marked in
+    # a free bay. No timber beyond the cutting plane appears in this view.
+    section_ranges = {
+        n: (min(c['depth'] for c in parts if c['layer']==n),
+            max(c['depth']+c['d'] for c in parts if c['layer']==n))
+        for n in range(1,8)
+    }
+    for i, label in enumerate(labels, 1):
+        d0,d1 = section_ranges[i]
+        y0,y1 = top + scale*d0, top + scale*d1
+        yy = (y0+y1)/2
+        target_y = 499+(i-1)*32
+        if i in (2,6):
+            # Same x=38 model axis is clear of both service and counterbattens.
+            xx = right - scale*38
+            s.append(line(xx,y0+1,xx,y1-1,'w-span'))
+            for v in [y0+1,y1-1]:
+                s.append(line(xx-4,v,xx+4,v,'w-span'))
+        elif i==4:
+            xx = right+1
+            for model_x, offset in [(32,-7),(7,7)]:
+                anchor_x = right-scale*model_x
+                s.append(line(anchor_x,yy+offset,xx,yy,'w-lead'))
+                s.append(circle(anchor_x,yy+offset,1.45,INK,''))
+        else:
+            xx = right+1
+        if i in (2,6):
+            s.append(line(xx,yy,323,yy,'guide'))
+            xx = 323
+        s.append(path(f'M{xx} {yy}H323L346 {target_y}H362','w-lead'))
+        s.append(badge(373,target_y,i))
+        s.append(text(391,target_y+6,label,'w-label'))
+    return ''.join(s)
+
 
 def samples():
     """Material studies: observed features and own illustrative proportions.
@@ -919,7 +1019,7 @@ def cover_wall():
     s+='</g>'
     return s
 
-DRAWINGS=[('01-proever.svg','Genkendelige råvarestudier og eksempler på former',samples),('02-laesoe.svg','Ålegræs som isolering, beklædning og polstring i Det Moderne Tanghus, 2013',sea_roles),('03-vaeggen.svg','Samlet væg og registreret lagforløb',wall),('04-tykkelsen.svg','Samme varmeretning i to isoleringssnit',thickness),('05-luften.svg','To transportveje og tætning om et kabel',air),('06-regnen.svg','Vandets vej ud ved facadefoden',rain),('07-forsoeget.svg','Forsøgsprøve og indbygget materiale',laboratory),('08-lukningen.svg','Samme leverance gennem byggeforløbet',closing),('09-branden.svg','Prøve, beklædning og samlet bygningsdel',fire),('10-lyden.svg','Lydens vej i to arkitektoniske planer',sound),('11-kulstoffet.svg','Kulstoflager og separate beregningsmoduler',carbon),('12-landskabet.svg','Landskab, råvarestrømme og en konkret vare',landscape),('13-skruen.svg','Frigørelse og genmontage vinkelret på facaden',screw),('14-maengden.svg','Målsat forside og snit af samme regneprøve',quantity)]
+DRAWINGS=[('01-proever.svg','Genkendelige råvarestudier og eksempler på former',samples),('02-laesoe.svg','Ålegræs som isolering, beklædning og polstring i Det Moderne Tanghus, 2013',sea_roles),('03-vaeggen.svg','Væggens syv lag fra inde til ude i rumtegning og vandret snit A–A',wall),('04-tykkelsen.svg','Samme varmeretning i to isoleringssnit',thickness),('05-luften.svg','To transportveje og tætning om et kabel',air),('06-regnen.svg','Vandets vej ud ved facadefoden',rain),('07-forsoeget.svg','Forsøgsprøve og indbygget materiale',laboratory),('08-lukningen.svg','Samme leverance gennem byggeforløbet',closing),('09-branden.svg','Prøve, beklædning og samlet bygningsdel',fire),('10-lyden.svg','Lydens vej i to arkitektoniske planer',sound),('11-kulstoffet.svg','Kulstoflager og separate beregningsmoduler',carbon),('12-landskabet.svg','Landskab, råvarestrømme og en konkret vare',landscape),('13-skruen.svg','Frigørelse og genmontage vinkelret på facaden',screw),('14-maengden.svg','Målsat forside og snit af samme regneprøve',quantity)]
 
 def save(name,title,body,viewbox='0 0 600 720'):
     (OUT/name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{viewbox}" role="img" aria-labelledby="title"><title id="title">{escape(title)}</title>{DEFS}{body}</svg>')
