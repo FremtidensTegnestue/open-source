@@ -22,7 +22,7 @@ Ingen billeder, tegninger eller PDF-filer fra referencerne er kopieret ind i bog
 - **Rumlig sammenhæng:** Væggen er samlet og grafisk åbnet. Syv lagnumre forbinder den med snit A–A, som dannes af de samme 22 geometriske dele. Snitplanet er markeret i rumfiguren; snittet viser de dele, der gennemskæres. Loftets polstring er tegnet som et loft; den aftagelige facade vises forfra, rumligt og i plan.
 - **Materialer:** Træ, endetræ, fibre, tekstil og mineralsk underlag har forskellige, beskårne mønstre. Konturerne følger geometrien; mønsterstregerne er ikke skæve konstruktionskanter.
 - **Hierarki:** Snit er mørkest og kraftigst. Synlige kanter følger efter. Henvisninger, baggrund og materialetegning er lettere. Farven understøtter forskellen; den bærer ikke forklaringen alene.
-- **Bevægelse:** Pile viser en faktisk vej gennem det tegnede. Blå viser transport eller forløb. Rød viser udtagning eller en særskilt vej. I lufttæthedssnittet viser rød streg tæthedsplanet; frontens røde bånd viser tætningen om kablet. Pilenes bredde er ikke en måling.
+- **Bevægelse:** Pile viser en faktisk vej gennem det tegnede. Blå viser transport eller forløb. Rød viser udtagning eller en særskilt vej. På tavle 05 går stiplede pile gennem en hel membran. Luftlækagens fuldt optrukne pil løber gennem den frie spalte langs kablet. Membranen genkendes på sin lerfarve, og A og B kan følges gennem begge visninger af manchetten. Pilenes bredde er ikke en måling.
 - **Samme genstand:** Parti A følger materialet fra levering til væg. Det samme fremhævede bræt bliver taget ud og ført tilbage. I regneprøven kan de fire træstykker, dybden og isoleringsrummet findes i tegningen.
 - **Præcis afgrænsning:** Et princip er mærket som princip. Forsøgstavlen følger originalmetoden: vand i bunden af en lukket boks, prøve over vand og tørring i boks uden låg er adskilt. En åben boks må ikke tegnes som en fritliggende prøve. Rumlighed gør ikke en tegning til en eftervist udførelsesdetalje. Lagproportionerne i den gennemgående væg er illustrative; kun den særskilte geometriske regneprøve har de angivne modelmål.
 
@@ -179,3 +179,13 @@ Den tidligere stiplede projektion af to facadelægter lignede et ottende lag. Sn
 Varmepilen angiver retningen gennem et homogent snit. I sammenligningen nedenunder viser de lyse snitbredder tykkelse efter én fælles målestok. De mørke bjælker har fælles nulpunkt og længde proportional med beregnet R. Første række er reference for de to andre. I række to ændres tykkelsen alene. I række tre ændres varmeledningsevnen alene. Produkttal og tænkt værdi fremgår ved figuren.
 
 Det tidligere enkeltresultat på 5,00 kunne læses som en generel identitet mellem egen division og producentens tabel. Vis ved mindst én anden tykkelse, hvad der er beregnet, og hvad der faktisk er deklareret. Vis ét ændret input ad gangen, og brug resultater før afrunding til bjælkelængderne.
+
+## Kabelgennemføringen på side 13 · R18
+
+Tegn først membranen hel og derefter med en synlig spalte omkring kablet. Kontroller, at luftpilen passerer åbningen. Det forseglede kabel ses både forfra og i længdesnit med samme centrum og to identiske henvisninger. A ender på kontakten mellem gummi og kabelkappe. B viser den omgivende flange og i snittet dens klæbning til membranen. Hold midtergummi, flange og membran adskilt også i gråtone.
+
+## En vægprøve på omslaget · R18
+
+De fire fritstående grupper fra R11 er samlet til én vægprøve. Lagene er trappet tilbage langs væggen, mens deres indbyrdes placering i dybden er bevaret. Brædderne rager lidt ud over modulets side. Endetræ og en mørkere forkant gør overlægget synligt. Træets årer og savspor er finere end kanten. I det åbne udsnit kan læseren følge de syv funktioner fra regnskærm til indvendig beklædning. De afkortede lag er redaktionelle udsnit. Brætenderne er tegnede eksempler og angiver ikke placeringen af stød og fastgørelser på en facade.
+
+På den satte forside måler den synlige underkant af et klinkbræt ca. 0,69 mm, kanten ved det savede endetræ 0,54 mm, stolpekanten 0,47 mm og bagpladens kant 0,27 mm. Træets årer er ca. 0,18 mm og savsporene 0,15 mm i en lysere tone. Følg en overlægslinje i gråtone. Den skal fortsætte hen til endetræet og dække den bagvedliggende kant frem til det sted, hvor underbrættet bliver synligt igen. På kabeltavlen skal klæbekontakten stå tydeligere end bogstavets henvisningsstreg. Første gråtoneprøve viste flange og membran næsten lige lyse. Flangen er lysnet og henvisningerne gjort finere i slutudgaven.

@@ -6,5 +6,9 @@ body:not(.fagbog) .figure-zoom{display:block;margin-top:14px} .fagbog .figure-zo
 .fagbog.biobaserede-materialer .backart{display:none}
 .fagbog.biobaserede-materialer .backtext{max-width:120mm}
 
-/* R12: the cover drawing may exceed the earlier 92 mm module. */
+/* The cover drawing has a wider measure than the type. Both fit
+   inside the printable page and share the same vertical flow. */
+.fagbog.biobaserede-materialer .sheet.cover{padding-inline:17mm 11mm}
+.fagbog.biobaserede-materialer .cover main>:is(.eyebrow,h1,.subtitle){margin-inline:6mm}
 .fagbog.biobaserede-materialer .cover .coverart{height:110mm}
+body:not(.fagbog) header img{width:min(100%,560px)}

@@ -71,8 +71,10 @@
   }
   toc.querySelector('main').insertAdjacentHTML('beforeend','<div class="bookrows">'+rows.join('')+'<a href="#kilder"><span>Kilder og videre læsning</span><b>'+ (sheets.length+1) +'</b></a></div>');
   const list=[...refs.values()];
-  for(let i=0;i<list.length;i+=6) {
-    const items=list.slice(i,i+6).map(e=>'<p>'+markup(e.link)+'<small>Læs med på side '+e.pages.join(', ')+'</small></p>');
+  // Keep the material essay's field exercise opposite the colophon.
+  const referencesPerPage = id === 'biobaserede-materialer' ? 7 : 6;
+  for(let i=0;i<list.length;i+=referencesPerPage) {
+    const items=list.slice(i,i+referencesPerPage).map(e=>'<p>'+markup(e.link)+'<small>Læs med på side '+e.pages.join(', ')+'</small></p>');
     page('refpage',i?'':'kilder',book,label('Bibliografi')+title('Kilder og videre læsning')+'<div class="bookrefs">'+items.join('')+'</div>');
   }
   // The final signature includes a field exercise when the bibliography leaves a spare leaf.

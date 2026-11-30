@@ -1,6 +1,6 @@
 # Kildespor for Huset af mark, skov og hav
 
-## Dokumentationsstatus · R17
+## Dokumentationsstatus · R18
 
 Essayet har et fagligt relevant og sporbart kildegrundlag med henvisninger ved alle 14 opslag. Kildetype og anvendelsesgrænse skal læses sammen: forskning, historisk case, producentdata og scenarier dokumenterer forskellige ting. Egne principvalg og regnegeometri fremgår særskilt. Der er ikke gennemført en fuld uafhængig udsagn-for-udsagn-kontrol af hele bogen eller en samlet kontrol mod aktuelle standardkrav. Loftrettelsen i R07 viser, at en relevant kilde ikke sikrer korrekt dækning, når det afgørende afsnit overses. To supplerende lydkilder er læst på nettet uden verificeret originalhash; det er en sporbarhedsgrænse, ikke i sig selv en kvalitetsdom. Principtegningerne er ikke projektspecifikt efterviste konstruktioner.
 
@@ -14,7 +14,7 @@ De otte oprindelige PDF-udgaver blev hentet og de anvendte afsnit læst 27. nove
 | 2 · Læsø | Realdania Byg 2013, trykt s. 26-29 og 43-45 / PDF 28-31 og 45-47 | Tre roller; uldnet udvendigt samt træramme, fyld, tværlister, stout og hørstof i loftspanelet. Hæftning og omtalt klikmontage. Ingen rekonstruktion af huset eller genbrug af dets gamle klimatal. |
 | 3 · Væggen | BUILD 2026:25, trykt s. 14–18 / PDF 16–20 | Funktioner og knudepunkter skal koordineres. Rapportens forslag til kommende konstruktionskatalog er ikke et allerede dokumenteret katalog. |
 | 4 · Tykkelsen | Gutex Thermoflex, datablad 2026-08, PDF 1, 3 og 4 | λD = 0,036 W/(m·K). Deklareret R<sub>D</sub> er 3,30 ved 120 mm og 5,00 m²·K/W ved 180 mm. λB = 0,038 i databladets tyske beregningssammenhæng er en anden værdi. Intet dansk dimensioneringsvalg udledes. |
-| 5 · Luften | BUILD 2026:25, trykt s. 25–27; BUILD 2024:10, trykt s. 41 | Diffusion og lufttransport er forskellige; tæthedsplanet og forbindelser skal hænge sammen. Der gives intet generelt sd-krav eller dampbremseprodukt. |
+| 5 · Luften | BUILD 2024:10, trykt s. 41, BUILD 2026:25, trykt s. 26, Lstiburek RR-0412 og pro clima KAFLEX, PDF 1–3 | To uafhængige transportveje. Én kabelmanchet vises forfra og i længdesnit. A viser den elastiske kontakt om kablet og B klæbeflangen på membranen. |
 | 6 · Regnen | BUILD 2024:10, trykt s. 50–51 og 59–60 | Beskyttelse, afvanding og konstruktive overgange. Sokkel, fald og ventilationsåbninger er ikke dimensioneret her. |
 | 7 · Forsøget | Andersen og Rasmussen 2025, metode, resultater og diskussion, PDF 4–10 | Tre belastninger og produktforskelle. Tørring i bokse uden låg ved ca. 23 °C / 45 % RF kan ikke overføres som tørretid til en lukket væg. |
 | 8 · Lukningen | BUILD 2024:10, trykt s. 37–41 og 62–64 | Modtagelse, fugtbeskyttelse og kontrol før lukning. Ingen universel fugtgrænse. |
@@ -33,7 +33,7 @@ Artiklens tekst og tabel 1 omfatter 14 materialer, herunder mineralsk lerpuds. M
 
 ## Tegningernes grundlag
 
-De 14 tavler er tegnet særskilt til teksten. De bruger lige konturer, beskårne materialemønstre, mørkere snit og korte henvisninger. Blå pile viser transport eller et forløb. Røde pile viser bevægelse eller en særskilt vej; i lufttæthedsdiagrammets snit markerer rød streg tæthedsplanet, og frontens røde bånd markerer tætningen omkring kablet. Pilenes bredde er ikke en målt størrelse.
+De 14 tavler er tegnet særskilt til teksten. De bruger lige konturer, beskårne materialemønstre, mørkere snit og korte henvisninger. Blå pile viser transport eller et forløb. Røde pile viser bevægelse eller en særskilt vej; på tavle 05 er membranen lerfarvet, gummiet mørkt og flangen lys. Stiplede pile viser diffusion og en fuldt optrukket pil viser luftens vej i en åben spalte. Pilenes bredde er ikke en målt størrelse.
 
 Den rumlige væg er samlet og grafisk åbnet, så syv funktioner bliver synlige. Snit A–A dannes af de samme 22 geometriske dele som rumfiguren. Proportionerne er læsemodellens, ikke en projekteret væg. Midterstolpen står mellem top- og bundstykke. Lægter uden for snitplanet ses stiplet. Lægter i to retninger viser underlag og et bagvedliggende facadehulrum. Diagrammet med det aftagelige bræt viser kun beklædning og fastgørelsesunderlag; ventilation og kontralægter er udeladt dér. Front, rumlig visning og vandret plansnit viser samme udtagning vinkelret på facaden samt genmontage. Skruerne skal være fri af lægterne før udtagning, og brættet skal fastgøres igen efter tilbageføring. Brand, fugt, bevægelser og fastgørelser skal stadig afstemmes i et konkret projekt. Adskillelse er et tilvalg.
 
@@ -167,3 +167,13 @@ Tavlen bruger R = d / λ for stationær, endimensional varmeledning vinkelret ge
 | Tænkt materiale | 0,180 | 0,045 | 4,00 | Ingen produktdeklaration |
 
 De første to rækker bruger samme deklarerede λ<sub>D</sub> fra databladets side 1. I tredje række er λ en valgt undervisningsværdi. Kolonnen med beregnet R bruger kvotienten før afrunding. Producentens R<sub>D</sub> aflæses for den konkrete tykkelse og holdes særskilt fra databladets R-række på det tyske beregningsgrundlag. I en projekteret væg skal den relevante designværdi for materialet, de parallelle veje gennem træ og isolering, øvrige lag og overflademodstande fastlægges. [Producentens tabel for 120 mm](https://www.gutex.de/Downloads/PDF/Technisches%20Datenblatt/gutex-thermoflex_technisches-datenblatt_de-de.pdf#page=3) · [Tabellen for 180 mm](https://www.gutex.de/Downloads/PDF/Technisches%20Datenblatt/gutex-thermoflex_technisches-datenblatt_de-de.pdf#page=4)
+
+## Lufttæthed og kabelmanchet · R18
+
+BUILD 2024:10, afsnit 5.3.2, og [Lstibureks afsnit om fugttransport](https://buildingscience.com/documents/reports/rr-0412-insulations-sheathings-and-vapor-retarders/view) ligger bag de to eksempler. Pilenes retning afhænger af den viste forskel i henholdsvis vanddamptryk og lufttryk. Tegningen giver hverken fugtmængder, dampmodstand eller et luftskiftetal.
+
+Den tidligere ring omkring kablet gjorde det vanskeligt at afgøre, hvor tætningen sad. Et foto og montagetrinnene på side 1 i [producentens montagevejledning](https://proclima-pdm.moll-group.eu/documents/KAMODU/application_guide/KAFLEX.pdf?language=en-xx#page=1) viser gummiets forstansede hul og den flade selvklæbende manchet. Producentens krav til underlag og montage står på side 2–3. I snittet er tykkelserne forstørret for at vise begge kontakter. Modhold under montage er en arbejdshandling. Der er ikke indført en permanent bagplade i væggen. Kontrol af den faktiske udførelse og måling af bygningens lufttæthed kræver en konkret byggesag.
+
+## Omslagets frie brætender · R18
+
+Princippet for vandrette rå brædder på klink følger Center for Bygningsbevarings anvisning om træfacader, PDF-side 4. Den nye sammenhængende prøve har fire brædder og en fri ende ud over modulets sidekant. Fremspring, synligt endetræ og lag, der er skåret tilbage af hensyn til læseren, er vores egne tegnevalg. Figurerne på side 9 og mængdegrundlaget følger fortsat deres egne læsemodeller.

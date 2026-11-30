@@ -4,7 +4,9 @@ Biobaserede materialer fra råvare til bygningsdel. Følg fibre fra bordets mate
 
 [Læs bogen som PDF](bog.pdf?raw=true) · [Læs i browseren](bog.html) · [Trykfil med udfald](tryk.pdf?raw=true) · [Kilder og tegningsgrundlag](KILDESPOR.md) · [Grafiske referencer og greb](GRAFIK.md)
 
-36 sider, 14 illustrerede opslag. Samme bogformat og sats som seriens øvrige fortællende bind. Revideret læseudgave R17, 30. november 2026. Illustrationerne er principtegninger; bogen indeholder ingen frigivne udførelsesdetaljer.
+36 sider, 14 illustrerede opslag. Samme bogformat og sats som seriens øvrige fortællende bind. Revideret læseudgave R18, 30. november 2026. Illustrationerne er principtegninger; bogen indeholder ingen frigivne udførelsesdetaljer.
+
+R18 viser forsiden med rå brædder på klink og et synligt fremspring ved modulets kant. På side 13 kan man følge vanddampen gennem membranen, luften langs kablet og de to kontakter i en kabelmanchet.
 
 R17 viser på side 11, hvordan enten en tyndere måtte eller en højere varmeledningsevne ændrer lagets varmemodstand. Regnestykket kan efterprøves i Gutex’ datablad.
 
