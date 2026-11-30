@@ -1,6 +1,6 @@
 # Kildespor for Huset af mark, skov og hav
 
-## Dokumentationsstatus · R09
+## Dokumentationsstatus · R10
 
 Essayet har et fagligt relevant og sporbart kildegrundlag med henvisninger ved alle 14 opslag. Kildetype og anvendelsesgrænse skal læses sammen: forskning, historisk case, producentdata og scenarier dokumenterer forskellige ting. Egne principvalg og regnegeometri fremgår særskilt. Der er ikke gennemført en fuld uafhængig udsagn-for-udsagn-kontrol af hele bogen eller en samlet kontrol mod aktuelle standardkrav. Loftrettelsen i R07 viser, at en relevant kilde ikke sikrer korrekt dækning, når det afgørende afsnit overses. To supplerende lydkilder er læst på nettet uden verificeret originalhash; det er en sporbarhedsgrænse, ikke i sig selv en kvalitetsdom. Principtegningerne er ikke projektspecifikt efterviste konstruktioner.
 
@@ -103,3 +103,10 @@ R08's stiplede fortsættelse er forkastet af Thais og fjernet. Omslaget læses n
 19 × 150 mm og lodret stigning 125 mm er vores egne illustrative parametre. De fastlægger geometrien i denne figur; de er ikke dimensioneringskrav eller et specifikt leverandørprodukt. Syv funktioner betyder her: 1) regnskærm, 2) afstandslister/facadehulrum, 3) vindspærre, 4) træskelet med isolering, 5) tæthedsplan, 6) installationsrum, 7) indvendig beklædning. En forside uden etiketter erstatter ikke en teknisk lagbeskrivelse.
 
 Dette omslag er en selvstændig udvendig variant. Tavle 3's 22 dele og 18 snitdele samt `geometri.json` er bevaret. Der ændres ingen projektmængder, materialevalg eller klima-/pristal. Fastgørelsesmønster og detaljer ved top, bund, hjørner, åbninger samt brandtiltag er ikke projekteret. De ti fagkildeposter og de otte oprindelige PDF-hash er bevaret; der er tilføjet én afgrænset omslagsreference i det grafiske register.
+
+
+## Omslagets læsbarhed R10 · 30. november 2026
+
+Kun omslagets formidling er viderebearbejdet: skrå parallelvisning, én samlet åbning over to hele klinkbrædder, bredere isoleringsfag, synlige hulrum, lettere bræddekanter og fine materialestreger. Almindelige rektangulære ru brædder uden fer, not eller fals bevares med samme bredde, tykkelse, lodrette stigning og faktiske overlæg. Ingen ny produkt-, klima-, styrke-, fugt- eller branddata er tilføjet. Kilderegistre og deres hash er uændrede fra R09.
+
+De grafisk åbnede lag er ikke virkelige ubeskyttede afslutninger eller et vindueshul. Den vandrette blotlagte flade er et grafisk snit gennem isoleringsfyldet; den er ikke en projekteret sålbænk. Afskæringer, proportioner og markeringer tjener læsningen. En korrekt illustrativ kontakt er ikke en eftervisning af fastgørelse eller udførelse.

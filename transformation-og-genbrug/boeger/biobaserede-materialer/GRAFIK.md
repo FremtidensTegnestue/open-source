@@ -99,3 +99,14 @@ Historisk tegningsgrundlag: Søren Vadstrup, Center for Bygningsbevaring, *Træb
 Omslaget har sin egen udvendige variant i `cover_wall()`. Tavle 3's indvendige 22-dels læsemodel og dens snit er uændrede og kaldes ikke længere omslagets identiske geometri. De øvrige 14 tavler, regneprøver og fagkilder ændres ikke. Tæthed, fugt, brand, understøtning, net, fastgørelser, terræn-/top-/hjørneafslutninger og produktvalg skal stadig projekteres i en konkret sag.
 
 Den første R09-PDF viste bløde isoleringssløjfer, selv om SVG-skærmbilledet var skarpt. Mønstertilen er derfor erstattet af direkte, geometrisk klippede vektorkurver i omslaget. Isoleringen skal læses som fyld og ikke som et tomt felt. Tæthedsplanet stopper nu før den synlige installationslægte, så det frie installationsrum kan ses som en fordybning. Begge ændringer kontrolleres i den endelige PDF, ikke kun i original-SVG'en.
+
+
+### Rumlig læsbarhed R10 · 30. november 2026
+
+Thais efterspurgte intensivt arbejde med at få illustrationen klar. R09s tekniske kontroller var bestået, men motivet læstes stadig som lodrette farveprøver. Stolpens side konkurrerede med isoleringsfaget, og den tunge kontur ved klinkenderne samlede sig til en mørk zigzag. At alle dele findes i filen er ikke det samme som, at lag og hulrum kan aflæses i en bog.
+
+Omslaget er derfor omkomponeret til et sammenhængende vægstykke: to hele nedre brædder og fire kortere øvre danner én tydelig åbning. Isoleringsfaget er bredere, og hulrum fremgår ved deres faktiske tilbagespring og åbne topkanter. Den skrå parallelprojektion giver begge vandrette retninger en aflæselig retning. Synligheden beregnes fortsat ud fra fladernes rumlige dybde; ingen maleorden erstatter geometrien. Et reelt overlap mellem en stolpe og bundrem i første omkomponering blev fanget og fjernet, før gengivelsen blev vurderet.
+
+Snitkanter er stærkere end lange bræddesamlinger og fine returkanter. Brætendernes for- og bagkant bruger forskellige vægte; de får ikke én tyk kontur hele vejen rundt. Rolige træretninger, afstemte top-/sideflader og mindre isoleringssløjfer understøtter materialerne. Isoleringens vandrette skårne flade får få fibermærker, så den ikke ligner en massiv hylde. Tegning og materialestreger er direkte vektorer.
+
+De syv funktioner og valget af almindelige rektangulære ru brædder bevares. Perspektiv, viste afskæringer og stregvægt er egne formidlingsvalg. Der er ingen ny bygningsfaglig kilde, materiale- eller ydeevnepåstand i R10. Den grafiske variant er fortsat adskilt fra tavle 3's læsemodel og regnegeometrien. Den faktisk satte 92 mm-figur kontrolleres i farve og gråtone; en A4-prøve forberedes med 100 mm kontrolstreg. Digital prøve og fysisk papiraccept holdes adskilt.
