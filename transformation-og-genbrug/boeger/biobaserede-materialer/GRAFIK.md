@@ -72,3 +72,12 @@ Brødtekst, alt-tekst og billedtekst følger nu de faktisk viste principper. To 
 | [USDA/NRCS · Managing Your Woodlands, PDF 11/trykt 10](https://www.nrcs.usda.gov/sites/default/files/2022-12/106-Managing_Your_Woodlands_-_Joint_Management_Template.pdf#page=11) | Kroneplan som et læsbart alternativ til træpiktogrammer | Kun repræsentationsprincip. Vores kroneplan er ikke et bestemt sted, en skovregistrering eller en biodiversitetsvurdering. |
 
 Originalernes adresser, faktisk læste sider og hash står i [grafiske referencer](grafiske-referencer.json). Original-PDFerne distribueres ikke med bogen. ISO 128-3:2022 er kun læst på [ISO's offentlige emneside](https://www.iso.org/standard/83356.html); standardens fuldtekst er ikke grundlag for en påstand om disse tre materialers symboler.
+
+
+### Loftets faktiske lag, R07 · 30. november 2026
+
+Et roligt snit var ikke i sig selv korrekt. Ny feedback på loftet viste, at R06 stadig havde udeladt inderstof og tværlister. Originalens detaljerede håndværksafsnit på trykt44-45/PDF46-47 er derfor læst sammen med fotos og montageomtalen på trykt43/PDF45. Se [kildesporet](KILDESPOR.md).
+
+Loftet tegnes nu som et fladt paneludsnit. Rammens og tværlistens rumsider flugter; ålegræsset ligger bag listen i rammen. To særskilte, sammenhængende tekstillag ligger i kontakt under fyldet: inderst stout, yderst synligt hørstof. Begge vender om kanterne, hvor hæftning er angivet principielt. Kontur og henvisningspunkt skal kunne aflæses i både farve og gråtone. Tekstilernes tegnede tykkelse er øget for læsning og er ikke et materialemål. Der vises ingen massiv bagplade eller hængende madrasform; tagets øvrige lag og et bestemt klikbeslag udledes ikke af kilden.
+
+Fremover opsøges det konkrete fremstillings-/montageafsnit, når en tegning påstår lagfølge, fastholdelse eller montering. Et generelt oversigtsafsnit er utilstrækkeligt til dette. Slutfiguren kontrolleres igen mod den faktiske kilde efter den grafiske bearbejdning.

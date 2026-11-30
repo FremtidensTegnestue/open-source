@@ -4,9 +4,9 @@ Biobaserede materialer fra råvare til bygningsdel. Følg fibre fra bordets mate
 
 [Læs bogen som PDF](bog.pdf?raw=true) · [Læs i browseren](bog.html) · [Trykfil med udfald](tryk.pdf?raw=true) · [Kilder og tegningsgrundlag](KILDESPOR.md) · [Grafiske referencer og greb](GRAFIK.md)
 
-36 sider, 14 illustrerede opslag. Samme bogformat og sats som seriens øvrige fortællende bind. Revideret læseudgave R06, 30. november 2026. Illustrationerne er principtegninger; bogen indeholder ingen frigivne udførelsesdetaljer.
+36 sider, 14 illustrerede opslag. Samme bogformat og sats som seriens øvrige fortællende bind. Revideret læseudgave R07, 30. november 2026. Illustrationerne er principtegninger; bogen indeholder ingen frigivne udførelsesdetaljer.
 
-R06 følger 13 konkrete tegningskommentarer til R03. Råvarerne er genkendelige studier med tekst under, konstruktionernes snit bruger velkendte signaturer, lagfiguren har geometrisk afgjort synlighed, og mængderne vises i ortogonal forside og snit. Oplagring, loft, brand, kulstofforløb og landskab er omtegnet; omslaget har roligere flader, og bagsiden er typografisk. Se [grafisk grundlag](GRAFIK.md) og [kildespor](KILDESPOR.md). Regnetal og fagkilder er bevaret. Digital egenkontrol er ikke fysisk prøvetryk eller en forståelsesprøve med nye læsere.
+R07 retter desuden loftspanelets lag efter den detaljerede håndværksbeskrivelse: træramme og nedfældede tværlister, ålegræsfyld, inderstof stout og synligt hørstof. Den udokumenterede hængende fyldlinse er fjernet. R06 behandlede de foregående 13 tegningskommentarer til R03. Råvarerne er genkendelige studier med tekst under, konstruktionernes snit bruger velkendte signaturer, lagfiguren har geometrisk afgjort synlighed, og mængderne vises i ortogonal forside og snit. Oplagring, loft, brand, kulstofforløb og landskab er omtegnet; omslaget har roligere flader, og bagsiden er typografisk. Se [grafisk grundlag](GRAFIK.md) og [kildespor](KILDESPOR.md). Regnetal og fagkilder er bevaret. Digital egenkontrol er ikke fysisk prøvetryk eller en forståelsesprøve med nye læsere.
 
 ## I bogen
 

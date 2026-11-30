@@ -1,4 +1,4 @@
-"""Egne arkitektoniske læsetavler, R06. Funktionelle principper, ikke udførelsesdetaljer."""
+"""Egne arkitektoniske læsetavler, R07. Funktionelle principper, ikke udførelsesdetaljer."""
 from pathlib import Path
 from html import escape
 import json
@@ -43,11 +43,11 @@ def group(body,x=0,y=0,scale=1):
     return f'<g transform="translate({x} {y}) scale({scale})">{body}</g>'
 def number(x,y,value):
     return circle(x,y,13,'#faf9f3')+text(x,y+5,str(value),'small','middle')
-def call(x,y,tx,ty,label,anchor='start'):
+def call(x,y,tx,ty,label,anchor='start',radius=1.8):
     width=len(label)*8.5
     left=tx-width if anchor=='end' else tx-width/2 if anchor=='middle' else tx
     right=left+width;end=left-8 if x<(left+right)/2 else right+8
-    return path(f'M{x} {y}L{end} {ty+8}','guide')+circle(x,y,1.8,INK,'rear')+text(tx,ty,label,'small',anchor)
+    return path(f'M{x} {y}L{end} {ty+8}','guide')+circle(x,y,radius,INK,'rear')+text(tx,ty,label,'small',anchor)
 def dim(x1,y1,x2,y2,value,tx,ty,anchor='middle'):
     s=line(x1,y1,x2,y2,'guide')
     for x,y in [(x1,y1),(x2,y2)]:s+=line(x-4,y+5,x+4,y-5)
@@ -237,11 +237,26 @@ def sea_roles():
     s+=rect(150,175,75,60,'#eeeae0','edge')
     s+=text(445,175,'Åbnet','small')+text(445,199,'vægfag','small')
     s+=number(35,292,'B')+text(61,298,'En polstret loftflade')
-    s+=text(150,324,'LODRET SNIT','micro')+rect(150,345,260,16,WOOD,'cut')
-    s+=path('M150 361H410Q280 446 150 361Z','cut','url(#ribbons)')
-    s+=path('M150 362Q280 447 410 362','seal')
-    s+=call(285,377,565,350,'Ålegræs som fyld','end')
-    s+=call(280,405,500,443,'Hørstof','end')
+    s+=text(150,324,'PANEL · LODRET SNIT','micro')
+    # Installed orientation: room below. Infill is retained within a frame,
+    # not suspended below a continuous wooden plate.
+    s+='<g transform="translate(400 340) rotate(90)">'+insulation_rect(0,0,60,230)+'</g>'
+    for x in [150,400]:s+=rect(x,340,20,60,'url(#endgrain)','cut')
+    # A cross-list cut perpendicular to its length; its room face is flush.
+    s+=rect(265,386,20,14,'url(#endgrain)','cut')
+    # Two contiguous textile bands, folded around the edge. Thickness enlarged
+    # for reading, with no air gap or invented glue layer.
+    s+=path('M147 369V403H423V369H420V400H150V369Z','edge','#bdcbbf')
+    s+=path('M144 369V406H426V369H423V403H147V369Z','edge','#f6f2e6')
+    # One indicative staple into the side of the timber frame, not an exact fixing design.
+    s+=path('M143 381V385M143 383H155','edge')
+    s+=call(158,362,30,359,'Træramme')
+    s+=call(144,383,30,412,'Hæftning')
+    s+=call(226,359,565,347,'Ålegræs','end')
+    s+=call(275,393,565,378,'Tværliste','end')
+    s+=call(354,401.5,565,426,'Stout · inderstof','end',radius=.8)
+    s+=call(314,404.5,565,454,'Hørstof · synligt','end',radius=.8)
+    s+=text(30,484,'Rummet er under panelet. Stoflag er grafisk forstørret.','micro')
     s+=number(35,505,'C')+text(61,511,'Bundter mod vejret')
     s+=rect(145,538,260,128,WOOD)
     for i,x in enumerate([150,233,316]):

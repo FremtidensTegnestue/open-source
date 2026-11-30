@@ -7,7 +7,7 @@ De otte oprindelige PDF-udgaver blev hentet og de anvendte afsnit læst 27. nove
 | Opslag | Grundlag | Hvad vi bruger det til |
 | --- | --- | --- |
 | 1 · Prøver | BUILD 2024:10, trykt s. 7; Andersen og Rasmussen, tabel 1 | Råvarer, færdige produkter og øvrige bestanddele skal skelnes. Ler er mineralsk. |
-| 2 · Læsø | Realdania Byg 2013, trykt s. 26–28 / PDF 28–30 | Tre dokumenterede roller for ålegræs; uldnet udvendigt og hørstof ved loftet. Ingen rekonstruktion af huset eller genbrug af dets gamle klimatal. |
+| 2 · Læsø | Realdania Byg 2013, trykt s. 26-29 og 43-45 / PDF 28-31 og 45-47 | Tre roller; uldnet udvendigt samt træramme, fyld, tværlister, stout og hørstof i loftspanelet. Hæftning og omtalt klikmontage. Ingen rekonstruktion af huset eller genbrug af dets gamle klimatal. |
 | 3 · Væggen | BUILD 2026:25, trykt s. 14–18 / PDF 16–20 | Funktioner og knudepunkter skal koordineres. Rapportens forslag til kommende konstruktionskatalog er ikke et allerede dokumenteret katalog. |
 | 4 · Tykkelsen | Gutex Thermoflex, datablad 2026-08, PDF 1 og 4 | λD = 0,036 W/(m·K) og deklareret R<sub>D</sub> ved 180 mm = 5,00 m²K/W. λB = 0,038 i databladets tyske beregningssammenhæng er en anden værdi. Intet dansk dimensioneringsvalg udledes. |
 | 5 · Luften | BUILD 2026:25, trykt s. 25–27; BUILD 2024:10, trykt s. 41 | Diffusion og lufttransport er forskellige; tæthedsplanet og forbindelser skal hænge sammen. Der gives intet generelt sd-krav eller dampbremseprodukt. |
@@ -72,3 +72,14 @@ R06 retter visuel forståelse efter13 konkrete R03-kommentarer og spørgsmålet 
 Råvareform vises særskilt fra snitsignatur. Isoleringens sløjfesignatur følges af navn og vareform. De 22 vægdele og den fysiske mængdeprøve er uændrede. Vægfigurens overflader har nu korrekt geometrisk skjulning; snit A–A udledes fortsat af modellen. Mængdetavlen er ændret til forside og snit B–B uden ændring af 3,82 m træ, 1 m² fladelag eller 0,149058 m³ isolering. Oplagsafdækningens stativ og polstringens sammenhængende hørstofhud er tegnede principper, ikke rekonstrueret historisk udførelse.
 
 Den første foreløbige beskrivelse af FNR som krydsskravering blev rettet ved faktisk visuel læsning: det er krydsende isoleringssløjfer med runde vendinger. En cachetekst og et gammelt link er ikke bevis for den aktuelle fils indhold eller tilgængelighed. Den fungerende officielle URL er fastholdt sammen med PDF 40/trykt 38. Ingen manglende originalhash er gættet, og ingen normfuldtekst er erklæret læst.
+
+
+## Loftets lag R07 · 30. november 2026
+
+Brugerens nye markering på R03 side7 gav en ny gennemgang af selve loftspanelet. R06 havde gjort figuren roligere, men viste stadig en udokumenteret træplade, en frit hængende fyldlinse og kun ét stoflag. Den tidligere kontrol havde brugt bogens overordnede beskrivelse, mens den detaljerede polstringsbeskrivelse stod senere.
+
+Den samme original fra2013 er nu genlæst på PDF30-31 og45-47 (trykt28-29 og43-45). Trykt44 angiver først inderstoffet stout, der beskrives som brandhæmmende, og dernæst det synlige stof. Trykt45 beskriver tværlister nedfældet i flugt med trærammen og endelig hæftning efter midlertidig opspænding. Trykt43 omtaler klikmontage. Værkstedsfotos på trykt28 og44-45 viser stramt betræk om panelkanterne. De krumme specialelementer ved kip/ovenlys på trykt28 bruges ikke som form for det viste almindelige panel.
+
+Tavle02 viser derfor et fladt, lodret principudsnit i monteret orientering, med rummet under panelet: træramme, ålegræs og en lokalt gennemskåret tværliste, så stout og yderst synligt hørstof. Begge tekstiler føres om kanten til principiel hæftning i træet. Lagene er tegnet i kontakt; tekstiltykkelserne er grafisk forstørret. Snittet opfinder ingen massiv bagplade, limning, tagopbygning, fastgørerdimensioner eller klikbeslag. Det giver ikke en brandklassifikation.
+
+Kilderegistrets læsesteder og anvendelsesgrænse er opdateret; originalens bytehash er uændret. Øvrige ni fagposter, øvrige tavler og fysisk mængdegrundlag er bevaret. Nyt fagligt fund har ændret figur og brødtekst ved kilden; en generel note om principtegning kunne ikke erstatte den nødvendige rettelse.
