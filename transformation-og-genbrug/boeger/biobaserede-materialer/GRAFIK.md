@@ -130,3 +130,14 @@ Acceptkontrollen skal afprøve hver funktion i den faktiske slutgengivelse: fler
 Thais tillader, at illustrationen går lidt ud over det tidligere modul. Omslagsmotivet er derfor forstørret fra 92 til 110 mm, cirka 20 procent lineært. En boglokal CSS-regel bevarer centrering og normalt flow, så undertitlen følger motivet ned. Titlens placering og typografi bevares. De øvrige bøgers layout og alle 15 SVG'er ændres ikke.
 
 Den større gengivelse giver lag og hulrum mere plads og gør de samme vektorstregvægte større på papiret. Det er en satsændring, ikke ændret bygningsgeometri. Forsiden kontrolleres ved faktisk størrelse i farve og gråtone med afstand til titel, undertitel og beskæringskant. Modulet tjener læsningen; det er ikke en grund til at gøre væsentlige dele unødigt små.
+
+
+### Råvarer og byggeformer R13 · 30. november 2026
+
+Side 5 er et formstudie med fire læserækker. Navne står under deres figurer. Et stammestykke har bark og endetræ; kornstrå har led og hule snit; hampestænglen åbner til lange fibre og korte skæver; ålegræs vises som tørre båndformede blade med stumpe ender. Byggeformerne skelnes gennem kant, struktur og indpakning, ikke gennem farven alene. Pile ender ved den byggeform, som beskrivelsen omtaler.
+
+Hampens to forløb har hver sin pil og navngivne bestanddel. Blokken betegnes “Hamp-kalkblok · Skæver + kalkmørtel”; det åbne net omkring ålegræsset betegnes som uld og knyttes til Det Moderne Tanghus på Læsø (2013), så netindpakningen ikke forveksles med den ældre tængertradition. Ingen af de fem byggeformer er dimensioneret eller valgt som handelsprodukt. De viste råvaredele og bindinger er formstudier, ikke standardiserede snitsignaturer eller en produktionsanvisning.
+
+Formgrundlag: [FNR, halmballer, PDF 31](https://www.fnr.de/fileadmin/Mediathek/526/526-Leitfaden-Strohbau-2024.pdf#page=31); [Texas A&M AgriLife, hampens stængeldele, PDF 1](https://leon.agrilife.org/files/2024/12/2024-12Dec16-TAM-AAMM-Industrial-Hemp-in-Texas-2-Field-Production.pdf#page=1); [Hanlon og Voss, 1975, ålegræs, PDF 15–16](https://repository.library.noaa.gov/view/noaa/41296/noaa_41296_DS1.pdf#page=15). Læsesteder, hash og AgriLifes adgangsgrænse står i [registret](grafiske-referencer.json). Produktformerne følger den eksisterende faglitteratur, se [kildesporet](KILDESPOR.md).
+
+Læring: En fælles, svag fibertekstur får forskellige materialer til at se ens ud. Begynd med få genkendelige kendetegn og kontrollér samtidig navn, bestanddel, pil og byggeform. Når én plante giver forskellige produktdele, skal delingen være synlig før produktpilen. Genlæs den faktiske PDF-side i trykstørrelse og gråtone; en stor SVG alene er ikke tilstrækkelig kontrol.

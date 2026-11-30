@@ -1,6 +1,6 @@
 {
   "checked": "2026-11-30",
-  "revision": "R09",
+  "revision": "R13",
   "originals_redistributed": false,
   "references": [
     {
@@ -44,15 +44,18 @@
       "sha256": "6b39bcb80978c7eaa198def98dd7531e74d44da7084f0194e2fbece0c1ecd40d",
       "bytes": 8454543,
       "pages_read": [
+        31,
         40
       ],
       "printed_pages": [
+        29,
         38
       ],
       "pdf_pages_read": [
+        31,
         40
       ],
-      "scope": "Grafisk praksis; ingen overførsel af tekniske krav eller ydeevne"
+      "scope": "Grafisk praksis: halmballens bindinger og stråretning, samt isoleringssløjfer i snit. Ingen overførsel af tekniske krav eller ydeevne."
     },
     {
       "id": "dbi-signatur",
@@ -90,6 +93,38 @@
         "vertical_course_pitch_mm": 125,
         "status": "Egne illustrationsvalg, ikke kildekrav eller produktvalg"
       }
+    },
+    {
+      "id": "agrilife-hemp-stem",
+      "title": "Industrial Hemp in Texas #2 — Field Production",
+      "author": "Calvin Trostle, Texas A&M AgriLife Extension",
+      "edition": "16. december 2024",
+      "url": "https://leon.agrilife.org/files/2024/12/2024-12Dec16-TAM-AAMM-Industrial-Hemp-in-Texas-2-Field-Production.pdf",
+      "sha256": null,
+      "pdf_pages_read": [
+        1
+      ],
+      "access": "PDF-tekst og figurtekst læst via web; lokal originalhentning HTTP 403. Foto ikke visuelt kontrolleret.",
+      "scope": "Stænglens ydre bastfibre og indre træagtige kerne; egen principtegning. Ingen produkt-, dyrknings- eller ydeevnepåstande."
+    },
+    {
+      "id": "hanlon-voss-eelgrass-1975",
+      "title": "A Guide to the Sea Grasses of Florida, the Gulf of Mexico, and the Caribbean Region",
+      "author": "Roger Hanlon og Gilbert Voss",
+      "edition": "University of Miami Sea Grant Field Guide Series No. 4, juli 1975",
+      "url": "https://repository.library.noaa.gov/view/noaa/41296/noaa_41296_DS1.pdf",
+      "sha256": "e38d6c7ec271df5efe474a529e04267e29efc6d2c25cb2329f5d531d905d2975",
+      "bytes": 1305342,
+      "pdf_pages_read": [
+        1,
+        15,
+        16
+      ],
+      "printed_pages": [
+        14,
+        15
+      ],
+      "scope": "Zostera marina: båndformede blade og stumpe spidser. Tørre bladfragmenter er eget formstudie, ikke kopieret illustration. Ingen aktuelle udbredelses-, høst- eller ydeevnepåstande; NOAA er arkivvært."
     }
   ]
 }

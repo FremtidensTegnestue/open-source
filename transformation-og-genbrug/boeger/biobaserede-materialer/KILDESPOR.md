@@ -1,6 +1,6 @@
 # Kildespor for Huset af mark, skov og hav
 
-## Dokumentationsstatus · R12
+## Dokumentationsstatus · R13
 
 Essayet har et fagligt relevant og sporbart kildegrundlag med henvisninger ved alle 14 opslag. Kildetype og anvendelsesgrænse skal læses sammen: forskning, historisk case, producentdata og scenarier dokumenterer forskellige ting. Egne principvalg og regnegeometri fremgår særskilt. Der er ikke gennemført en fuld uafhængig udsagn-for-udsagn-kontrol af hele bogen eller en samlet kontrol mod aktuelle standardkrav. Loftrettelsen i R07 viser, at en relevant kilde ikke sikrer korrekt dækning, når det afgørende afsnit overses. To supplerende lydkilder er læst på nettet uden verificeret originalhash; det er en sporbarhedsgrænse, ikke i sig selv en kvalitetsdom. Principtegningerne er ikke projektspecifikt efterviste konstruktioner.
 
@@ -10,7 +10,7 @@ De otte oprindelige PDF-udgaver blev hentet og de anvendte afsnit læst 27. nove
 
 | Opslag | Grundlag | Hvad vi bruger det til |
 | --- | --- | --- |
-| 1 · Prøver | BUILD 2024:10, trykt s. 7; Andersen og Rasmussen, tabel 1 | Råvarer, færdige produkter og øvrige bestanddele skal skelnes. Ler er mineralsk. |
+| 1 · Prøver | BUILD 2024:10, trykt s. 7; Andersen og Rasmussen, tabel 1; Realdania Byg 2013, trykt s. 27 / PDF 29 | Råvarer, færdige produkter og øvrige bestanddele skelnes. Lange hampefibre og træagtige skæver føres til hver sin byggeform. Ålegræs i uldnet hører til Det Moderne Tanghus på Læsø (2013). Ler er mineralsk. |
 | 2 · Læsø | Realdania Byg 2013, trykt s. 26-29 og 43-45 / PDF 28-31 og 45-47 | Tre roller; uldnet udvendigt samt træramme, fyld, tværlister, stout og hørstof i loftspanelet. Hæftning og omtalt klikmontage. Ingen rekonstruktion af huset eller genbrug af dets gamle klimatal. |
 | 3 · Væggen | BUILD 2026:25, trykt s. 14–18 / PDF 16–20 | Funktioner og knudepunkter skal koordineres. Rapportens forslag til kommende konstruktionskatalog er ikke et allerede dokumenteret katalog. |
 | 4 · Tykkelsen | Gutex Thermoflex, datablad 2026-08, PDF 1 og 4 | λD = 0,036 W/(m·K) og deklareret R<sub>D</sub> ved 180 mm = 5,00 m²K/W. λB = 0,038 i databladets tyske beregningssammenhæng er en anden værdi. Intet dansk dimensioneringsvalg udledes. |
@@ -122,3 +122,14 @@ Fire ru rektangulære brædder har samme illustrative 19 × 150 mm og lodrette s
 ## Større omslagsmotiv R12 · 30. november 2026
 
 Omslagets billedfelt er udvidet fra 92 til 110 mm efter Thais' præcisering om modulet. Alle 15 SVG'er, kildeposter og regnegeometri er uændrede. Forstørrelsen er grafisk sats; den angiver ingen nye fysiske mål eller egenskaber.
+
+
+## Genkendelige råvarer R13 · 30. november 2026
+
+Kun tavle 1 på side 5 er gennemtegnet. BUILD 2024:10, PDF 8/trykt 7, er genlæst for råvareeksempler og mulige tilsætninger. Andersen og Rasmussen, PDF 3–4, figur 1 og tabel 1, skelner prøve 06 (blød plade af hampefibre) fra prøve 09 (hård blok med hampeskæver og kalkmørtel). Tabelrækkens vareform bruges; figurtekstens generelle ord “hardboards” anvendes ikke som betegnelse for blokken. Tegningen er ikke et produktmatch eller en fuldstændig materialesammensætning. Den påstår ingen bærende funktion eller ydeevne.
+
+Realdania Byg 2013, PDF 29/trykt 27, beskriver ålegræsfyld i netstrømper af uld. Tavlen navngiver derfor både fyld og net og mærker eksemplet “Læsø · Det Moderne Tanghus”. Den præcisering skelner projektets uldnet fra den ældre tradition med snoede og bundne vaskere. Det er ikke en almen produktstandard for ålegræs. Den eksisterende fagpost og originalhash bevares; en direkte henvisning er tilføjet på opslagets tekstside.
+
+Tre afgrænsede formstudier supplerer tegningen: FNR, PDF 31/trykt 29, for halmballens stråretning og bindinger; Texas A&M AgriLife, PDF 1, tekst og figurtekst, for hampestænglens bastfibre og træagtige kerne; Hanlon og Voss, feltguide fra juli 1975, PDF 15–16/trykt 14–15, for Zostera marinas båndformede blade og stumpe spidser. Feltguidens originale udgave er kontrolleret; et nyere datoindeks er ikke dens udgivelsesår. NOAA er arkivvært, ikke forfatter. Tørre bladvendinger er egne formidlingsvalg; hele plantens morfologi vises ikke.
+
+AgriLife kunne læses som PDF-tekst og figurtekst via webadgang, men lokal originalhentning gav HTTP 403. Vi har derfor ingen verificeret originalhash og erklærer ikke fotoet visuelt kontrolleret. Denne adgangsgrænse fremgår af det grafiske register. Ingen nye tekniske, landbrugs-, klima- eller høstrettighedspåstande følger af formstudierne. Alle illustrationer er egne vektorer; kildebilleder og original-PDFer genudgives ikke.
