@@ -141,3 +141,22 @@ Hampens to forløb har hver sin pil og navngivne bestanddel. Blokken betegnes �
 Formgrundlag: [FNR, halmballer, PDF 31](https://www.fnr.de/fileadmin/Mediathek/526/526-Leitfaden-Strohbau-2024.pdf#page=31); [Texas A&M AgriLife, hampens stængeldele, PDF 1](https://leon.agrilife.org/files/2024/12/2024-12Dec16-TAM-AAMM-Industrial-Hemp-in-Texas-2-Field-Production.pdf#page=1); [Hanlon og Voss, 1975, ålegræs, PDF 15–16](https://repository.library.noaa.gov/view/noaa/41296/noaa_41296_DS1.pdf#page=15). Læsesteder, hash og AgriLifes adgangsgrænse står i [registret](grafiske-referencer.json). Produktformerne følger den eksisterende faglitteratur, se [kildesporet](KILDESPOR.md).
 
 Læring: En fælles, svag fibertekstur får forskellige materialer til at se ens ud. Begynd med få genkendelige kendetegn og kontrollér samtidig navn, bestanddel, pil og byggeform. Når én plante giver forskellige produktdele, skal delingen være synlig før produktpilen. Genlæs den faktiske PDF-side i trykstørrelse og gråtone; en stor SVG alene er ikke tilstrækkelig kontrol.
+
+
+### Materialeprøver frem for ikoner R14 · 30. november 2026
+
+Thais vurderer R13 som bedre, men fortsat utilstrækkelig. Side5 er omkomponeret som fire par af prøveemner med navne under. Store blå procespile er fjernet ved de entydige par; hampens to forskellige dele beholder hver sin fine forbindelseslinje og pil.
+
+Bark og endetræ, løse hule kornstrå, halm presset ved snorene, lange bastfibre, en let flosset måttekant og skæver i en lys kalkmatrix skelner prøverne. Faste forkanter har mere vægt end bagkanter og materialestreger. Bløde og faste emner får forskellige konturer. Direkte vektorer bevares i eksporten.
+
+Thais præciserer derefter, at ålegræs findes i andre former, og henviser til Søuld. De aktuelle produktsider og begge1sidesdatablade er læst. Uldnettet er derfor erstattet på side5 af egne tegninger af Acoustic Mats og Acoustic Boards FR. Nettet bevares i Læsø-opslaget på side7. Måtten tegnes tykkere end pladen med forhold40:18 fra databladene, med synlige korte, pressede ålegræsfragmenter. Der er ingen fælles målestok mellem alle prøverne.
+
+Produktfotos fra [måttens](https://www.sould.dk/acoustic-mats) og [pladens](https://www.sould.dk/acoustic-boards-fr) primærsider er set privat for at læse kanter og overflade. Ingen fotoelementer er kopieret eller sporet ind i tegningen. Fotos og original-PDFer er ikke en del af den offentlige bogpakke. Deres private filidentitet står i kontrollens fetch.json; de to faglige PDFers hash står i kilder.json. Nye webopslag på Material Cultures og UBC gav kontekst, men ingen illustrationer eller nye tekniske påstande er overført derfra.
+
+Mats uden FR indeholder ålegræs og bi-komponentbindefibre. Boards FR indeholder også brandhæmmer. En generel produktionsbeskrivelse af brandhæmning må ikke overføres til alle varianter. Ydeevne, certificeringer og markedsførte miljøfordele er ikke overført til tavlen eller principvæggen.
+
+Første lokale omtegning lod halm krydse træets beskrivelse og gav ballen en skæv front gennem akkumulerede relative punkter. Begge er rettet ved tegnekilden. Læring: Mere tekstur løser ikke en skematisk komposition. Vurder form, proportioner, relationer og stregvægt først; derefter de detaljer, som gør materialet lettere at identificere. En bestået digital kontrol er ikke Thais' visuelle accept.
+
+En afsluttende figurkontrol fandt, at den fælles forbindelsesgaffel kunne få også skæverne til at se ud som en del af bastlaget. Den er erstattet med to korte ledere: fra den afskallede ydre flig til bastfibrene og fra stænglens indre til skæverne. Betegnelsen er præciseret til “Lange bastfibre”. Højrepilene er bevaret.
+
+Stregprøven i slutformat viste, at de fineste 0,25–0,38 SVG-enheder svarede til cirka0,06–0,09mm ved den aktuelle sats. De er hævet til mindst0,45enhed, cirka0,10mm. Den bløde måttes kontur er cirka0,16mm, faste forkanter cirka0,25mm og stammens snitkant cirka0,31mm. Dette er egne grafiske valg udledt af satsens skala, ikke normkrav. Faktisk papirprøve står åben.

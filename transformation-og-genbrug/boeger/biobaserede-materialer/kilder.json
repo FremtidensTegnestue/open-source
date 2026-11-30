@@ -224,6 +224,38 @@
       "downloaded": null,
       "access_method": "Officiel webtekst læst via weblæser; ingen byteidentisk HTML-arkivering.",
       "redistribution": "Originalside og figurer er ikke genudgivet."
+    },
+    {
+      "id": "sould-acoustic-mats-2026",
+      "title": "Søuld · Acoustic Mats, materialedatablad",
+      "url": "https://www-static.sould.dk/wp-content/uploads/2026/09/Sould_DataSheets_Sould-Acoustic-Mats.pdf?media=1794480577",
+      "sha256": "170499cee15bcbc89024d3e2d18d8ee112f41b853024564eab6f4016b7273f02",
+      "bytes": 39812,
+      "downloaded": "2026-11-30",
+      "edition": "Material Data Sheet; link fra producentens aktuelle produktside 30.11.2026; URL-mappe2026/09, ingen trykt revisionsdato",
+      "pdf_pages_used_and_read": [
+        1
+      ],
+      "page_numbering": "Ét PDF-ark.",
+      "used_for": "Produktnavn, indvendig anvendelse, form, bestanddele og tykkelse. Acoustic Mats:40mm,ålegræs og bi-komponentbindefibre,uden FR i den navngivne variant.",
+      "limits": "Producentoplysning om den navngivne variant. Ingen overførsel af brand-/lydklasse, klima-, fugt-, cirkularitets- eller sundhedstal til essayets principvæg. Fordelinger og fuld EPD er ikke efterprøvet her. Tykkelsesforhold40/18 bruges alene i egen formtegning.",
+      "redistribution": "Original-PDF og fotos genudgives ikke; brug udgiverens links og vilkår."
+    },
+    {
+      "id": "sould-acoustic-boards-fr-2026",
+      "title": "Søuld · Acoustic Boards FR, materialedatablad",
+      "url": "https://www-static.sould.dk/wp-content/uploads/2026/09/Sould_DataSheets_Sould-Acoustic-Boards-FR.pdf?media=1794480577",
+      "sha256": "8f824dce4594776ab5925ef8d769447c516a445a7d49047c3de364f3c77f68d4",
+      "bytes": 39714,
+      "downloaded": "2026-11-30",
+      "edition": "Material Data Sheet; link fra producentens aktuelle produktside 30.11.2026; URL-mappe2026/09, ingen trykt revisionsdato",
+      "pdf_pages_used_and_read": [
+        1
+      ],
+      "page_numbering": "Ét PDF-ark.",
+      "used_for": "Produktnavn, indvendig anvendelse, form, bestanddele og tykkelse. Acoustic Boards FR:18mm,ålegræs,bi-komponentbindefibre og brandhæmmer.",
+      "limits": "Producentoplysning om den navngivne variant. Ingen overførsel af brand-/lydklasse, klima-, fugt-, cirkularitets- eller sundhedstal til essayets principvæg. Fordelinger og fuld EPD er ikke efterprøvet her. Tykkelsesforhold40/18 bruges alene i egen formtegning.",
+      "redistribution": "Original-PDF og fotos genudgives ikke; brug udgiverens links og vilkår."
     }
   ]
 }

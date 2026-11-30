@@ -1,6 +1,6 @@
 # Kildespor for Huset af mark, skov og hav
 
-## Dokumentationsstatus · R13
+## Dokumentationsstatus · R14
 
 Essayet har et fagligt relevant og sporbart kildegrundlag med henvisninger ved alle 14 opslag. Kildetype og anvendelsesgrænse skal læses sammen: forskning, historisk case, producentdata og scenarier dokumenterer forskellige ting. Egne principvalg og regnegeometri fremgår særskilt. Der er ikke gennemført en fuld uafhængig udsagn-for-udsagn-kontrol af hele bogen eller en samlet kontrol mod aktuelle standardkrav. Loftrettelsen i R07 viser, at en relevant kilde ikke sikrer korrekt dækning, når det afgørende afsnit overses. To supplerende lydkilder er læst på nettet uden verificeret originalhash; det er en sporbarhedsgrænse, ikke i sig selv en kvalitetsdom. Principtegningerne er ikke projektspecifikt efterviste konstruktioner.
 
@@ -10,7 +10,7 @@ De otte oprindelige PDF-udgaver blev hentet og de anvendte afsnit læst 27. nove
 
 | Opslag | Grundlag | Hvad vi bruger det til |
 | --- | --- | --- |
-| 1 · Prøver | BUILD 2024:10, trykt s. 7; Andersen og Rasmussen, tabel 1; Realdania Byg 2013, trykt s. 27 / PDF 29 | Råvarer, færdige produkter og øvrige bestanddele skelnes. Lange hampefibre og træagtige skæver føres til hver sin byggeform. Ålegræs i uldnet hører til Det Moderne Tanghus på Læsø (2013). Ler er mineralsk. |
+| 1 · Prøver | BUILD2024:10, trykt7; Andersen/Rasmussen, tabel1; Søuld Acoustic Mats og Acoustic Boards FR, aktuelle1sidesdatablade | Råvarer, udvalgte dele, byggeformer og øvrige bestanddele skelnes. Hampefibre og skæver har hver sin vej; ålegræs vises som måtte med bindefibre og FR-plade med bindefibre og brandhæmmer. Ler er mineralsk. |
 | 2 · Læsø | Realdania Byg 2013, trykt s. 26-29 og 43-45 / PDF 28-31 og 45-47 | Tre roller; uldnet udvendigt samt træramme, fyld, tværlister, stout og hørstof i loftspanelet. Hæftning og omtalt klikmontage. Ingen rekonstruktion af huset eller genbrug af dets gamle klimatal. |
 | 3 · Væggen | BUILD 2026:25, trykt s. 14–18 / PDF 16–20 | Funktioner og knudepunkter skal koordineres. Rapportens forslag til kommende konstruktionskatalog er ikke et allerede dokumenteret katalog. |
 | 4 · Tykkelsen | Gutex Thermoflex, datablad 2026-08, PDF 1 og 4 | λD = 0,036 W/(m·K) og deklareret R<sub>D</sub> ved 180 mm = 5,00 m²K/W. λB = 0,038 i databladets tyske beregningssammenhæng er en anden værdi. Intet dansk dimensioneringsvalg udledes. |
@@ -133,3 +133,12 @@ Realdania Byg 2013, PDF 29/trykt 27, beskriver ålegræsfyld i netstrømper af u
 Tre afgrænsede formstudier supplerer tegningen: FNR, PDF 31/trykt 29, for halmballens stråretning og bindinger; Texas A&M AgriLife, PDF 1, tekst og figurtekst, for hampestænglens bastfibre og træagtige kerne; Hanlon og Voss, feltguide fra juli 1975, PDF 15–16/trykt 14–15, for Zostera marinas båndformede blade og stumpe spidser. Feltguidens originale udgave er kontrolleret; et nyere datoindeks er ikke dens udgivelsesår. NOAA er arkivvært, ikke forfatter. Tørre bladvendinger er egne formidlingsvalg; hele plantens morfologi vises ikke.
 
 AgriLife kunne læses som PDF-tekst og figurtekst via webadgang, men lokal originalhentning gav HTTP 403. Vi har derfor ingen verificeret originalhash og erklærer ikke fotoet visuelt kontrolleret. Denne adgangsgrænse fremgår af det grafiske register. Ingen nye tekniske, landbrugs-, klima- eller høstrettighedspåstande følger af formstudierne. Alle illustrationer er egne vektorer; kildebilleder og original-PDFer genudgives ikke.
+
+
+## Visuel bearbejdning og flere ålegræsformer R14 · 30. november 2026
+
+Side5 er viderebearbejdet efter Thais' visuelle kritik og henvisning til Søuld. Prøverne har forskellige kanter, proportioner og konturstyrke. Træ, halm og ålegræs vises som par uden stor procespil; hampens bastfibre og skæver har særskilte ledere til de respektive stængeldele og hver sin fine produktpil.
+
+Ålegræs vises nu som to aktuelle Søuld-former: Acoustic Mats og Acoustic Boards FR. Begge officielle1sidesdatablade er hentet og visuelt læst30.11.2026, via producentens produktsider. Mats:40mm, ålegræs og bi-komponentbindefibre, uden FR-tilsætning i den navngivne variant. Boards FR:18mm, ålegræs, bi-komponentbindefibre og brandhæmmer. Side5s egne formtegninger bruger tykkelsesforholdet40:18. Øvrige proportioner og materialestreger er illustrative; de viser ikke en fælles målestok, præcis fibersammensætning eller fremstillingsopskrift. Uldnettet på side7 er fortsat Læsø-projektets historiske eksempel.
+
+Der tilføjes to fagposter med verificeret originalhash, læsested og anvendelsesgrænse. De ti tidligere fagposter, otte oprindelige PDF-hash og alle otte grafiske poster fraR13 bevares. Producentens lyd-, brand-, klima-, certificerings- og cirkularitetstal er ikke importeret eller overført til læsemodellen. Produktfotos er kun privat formreference; billeder og PDFer genudgives ikke. Geometri/regnetal og pavillonens materialevalg er uændrede.

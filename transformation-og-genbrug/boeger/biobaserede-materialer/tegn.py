@@ -188,110 +188,184 @@ def wall():
     return s
 
 def samples():
-    """Recognisable specimens and named material forms, not section hatches.
+    """Material studies: observed features and own illustrative proportions.
 
-    Fibres, straw, shives and eelgrass have their own explicit vector marks.
-    The arrows associate a raw part with an example, not a full recipe.
+    Separate the fibrous, granular and ribbon-like surfaces. A visible cut
+    is a specimen edge, not a technical section symbol or product match.
     """
-    s=text(30,35,'RÅVARER','small')+text(330,35,'EKSEMPLER PÅ BYGGEVARER','small')
-    def vector(d,color='#9c9279',width=.65):
-        return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round"/>'
-    def clipped(ident,shape,marks):
+    from random import Random
+    rng=Random(132)
+    def ink(d,fill='none',stroke='#455247',width=.85):
+        # Keep material lines near 0.10 mm in the actual book-scale figure.
+        if width>0:width=max(.45,width)
+        return f'<path d="{d}" fill="{fill}" stroke="{stroke}" stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round"/>'
+    def face(points,fill,width=.85):
+        return ink('M'+'L'.join(f'{x:.2f} {y:.2f}' for x,y in points)+'Z',fill,width=width)
+    def clip(ident,shape,marks):
         return f'<defs><clipPath id="{ident}">{shape}</clipPath></defs><g clip-path="url(#{ident})">{marks}</g>'
-    # 1. Trunk: bark outside, annual rings on the cut end.
-    s+=path('M85 101L191 71A22 32 0 0 1 191 135L85 165Z','edge','#c7aa7f')
-    for off in [0,8,17]:
-        s+=vector(f'M108 {125+off}L136 {117+off}l7-1L179 {104+off}l11-2','#8d7c5f',.7)
-    s+='<ellipse cx="85" cy="133" rx="22" ry="32" class="edge" style="fill:#e5d9bb"/>'
-    for rx,ry in [(15,24),(8,15),(3,6)]:s+=f'<ellipse cx="85" cy="133" rx="{rx}" ry="{ry}" fill="none" stroke="#9d8b65" stroke-width=".7"/>'
-    s+=text(121,193,'Træ · stammestykke','small','middle')
-    # Thin, fine-textured panel; no generic insulation hatch.
-    s+=group(box(0,0,0,190,30,24,'#d7c19a'),350,156)
+    def segment(x1,y1,x2,y2,color='#9a947d',width=.5):
+        return ink(f'M{x1:.2f} {y1:.2f}L{x2:.2f} {y2:.2f}',stroke=color,width=width)
+    # Two columns describe examples, not a full manufacturing flow.
+    s=text(30,30,'RÅVARER','micro')+text(330,30,'BYGGEFORMER · EKSEMPLER','micro')
+    # WOOD — uneven bark shell and a cut face; rings are not identical ellipses.
+    s+=ink('M86 85L183 54Q198 52 209 69L215 91Q214 111 206 119L107 151Z','#b9aa8d',width=.8)
+    bark=''
+    for i in range(15):
+        y=64+i*5.0;x=162-i*5.4
+        bark+=ink(f'M{x:.1f} {y:.1f}q13 -6 25 -6l9 -3m-23 9l15 -3m-8 -5l4 -1',stroke=['#8e856e','#a0957c','#797965'][i%3],width=.55)
+    bark+=ink('M126 111q15-8 31-9m8-22l17-7M183 102l22-8M106 128l31-10',stroke='#6c7564',width=.65)
+    s+=clip('raw-bark','<path d="M86 85L183 54Q198 52 209 69L215 91Q214 111 206 119L107 151Z"/>',bark)
+    # Parametric irregular rings on the actual exposed end of the specimen.
+    def ring(rx,ry,phase=0):
+        pts=[]
+        for i in range(65):
+            a=2*pi*i/64;v=1+.045*sin(3*a+phase)+.023*cos(7*a-phase)
+            pts.append((97+rx*cos(a)*v+ry*sin(a)*.18,117+ry*sin(a)*v))
+        return 'M'+'L'.join(f'{x:.2f} {y:.2f}' for x,y in pts)+'Z'
+    s+=ink(ring(28,36),'#e8dec6',width=1.35)
+    for i in range(6):s+=ink(ring(4+i*3.8,6+i*4.6,i*.7),stroke='#9b947d',width=.48)
+    s+=ink('M73 99l6 2m-6 8l-3 2m9 23l-4 3m29 9l-1 4M117 107l6-2',stroke='#777d69',width=.75)
+    # Fine fibreboard: tight, fibrous edge rather than the log's grain.
+    top=[(340,116),(362,100),(553,100),(531,116)]
+    s+=face(top,'#ede9dd',.65)+face([(531,116),(553,100),(553,123),(531,139)],'#c3c6b7',.75)
+    front='M340 116l17-.5 15 .5 18-.3 23 .3 29-.6 24 .6 25-.4 21 .4 19-.5V139l-18-.6-23 .6-28-.4-24 .4-28-.5-22 .5-23-.4-25 .4Z'
+    s+=ink(front,'#d9ceb4',width=1.15);marks=''
+    for i in range(210):
+        x=rng.uniform(339,533);y=rng.uniform(116,140);dx=rng.uniform(1,5);dy=rng.uniform(-1.2,1.2)
+        marks+=segment(x,y,x+dx,y+dy,'#9b947e',.32)
+    for i in range(45):
+        x=rng.uniform(345,540);y=112-(x-340)*.04+rng.uniform(-8,0)
+        marks+=segment(x,y,x+4,y-1,'#c1baa5',.35)
+    s+=clip('wood-edge',f'<path d="{front}"/>',marks)
+    s+=text(55,185,'Træ · stammestykke','small')+text(340,185,'Træfiberplade','small')
+    # STRAW — slender harvested stalks laid together; nodes and hollow cuts.
+    for x,y,length,angle in [(57,271,142,-14),(64,279,158,-20),(80,287,126,-11),(59,254,147,-7),(92,275,133,-18),(75,262,120,-12),(64,288,153,-15),(101,283,106,-25),(86,256,116,5)]:
+        w=rng.uniform(1.8,2.8)
+        part=ink(f'M0 0Q{length*.5} -1 {length} 0L{length} {w}Q{length*.5} {w-1} 0 {w}Z','#e1d4ae',width=.6)
+        for t in [.3,.7]:
+            xx=length*t;part+=ink(f'M{xx} -.45v{w+.8}',stroke='#7b826b',width=.65)
+            part+=ink(f'M{xx+1.4} 0v{w}',stroke='#b0a88b',width=.35)
+        part+=f'<ellipse cx="0" cy="{w/2}" rx="1.05" ry="{w/2}" fill="#eee7d2" stroke="#57664f" stroke-width=".6"/><ellipse cx="0" cy="{w/2}" rx=".45" ry="{w/2-.45}" fill="#6f775e"/>'
+        part+=ink(f'M2 {w*.65}Q{length*.5} {w*.65-1} {length-2} {w*.65}',stroke='#a59d82',width=.25)
+        s+=f'<g transform="translate({x} {y}) rotate({angle})">'+part+'</g>'
+    # Compressed bale: wavering perimeter and local dense straw around strings.
+    upper=[(340+i*8.5,232+rng.uniform(-.9,.9)) for i in range(21)]
+    lower=[(340+i*8.5,287+rng.uniform(-1,1)) for i in reversed(range(21))]
+    front='M'+'L'.join(f'{x:.2f} {y:.2f}' for x,y in upper+lower)+'Z'
+    s+=face([(340,232),(362,216),(532,216),(510,232)],'#e7dfc4',.6)
+    s+=face([(510,232),(532,216),(532,271),(510,287)],'#b6bda8',.7)
+    s+=ink(front,'#dcd0ad',width=.9);marks=''
+    for i in range(140):
+        x=rng.uniform(338,512);y=rng.uniform(233,289);le=rng.uniform(5,21)
+        marks+=ink(f'M{x:.2f} {y:.2f}q{le*.4:.2f} {rng.uniform(-2,2):.2f} {le:.2f} {rng.uniform(-1,1):.2f}',stroke=['#9f997f','#b5ab89','#8e947c'][i%3],width=.38 if i%3 else .5)
+    s+=clip('pressed-straw',f'<path d="{front}"/>',marks)
+    topmarks=''
+    for i in range(46):
+        x=rng.uniform(344,525);y=rng.uniform(216,233)
+        topmarks+=segment(x,y,x+rng.uniform(4,15),y-.4,'#bbb394',.35)
+    s+=clip('bale-top','<path d="M340 232L362 216H532L510 232Z"/>',topmarks)
+    # Twine recedes on top; bowed vertical strands indent the straw face.
+    for x in [379,469]:
+        s+=ink(f'M{x} 287Q{x-1.2} 263 {x+.8} 233L{x+22} 216',stroke='#66725c',width=1.0)
+        s+=ink(f'M{x+2} 286Q{x+.8} 263 {x+2.8} 233L{x+24} 216',stroke='#a5aa94',width=.4)
+    for i in range(16):
+        x=rng.uniform(340,510);y=231 if i%2 else 287
+        s+=segment(x-2,y+2,x+4,y-2,'#979e80',.45)
+    s+=text(55,322,'Halm · kornstrå','small')+text(340,322,'Halm i balle','small')
+    # HEMP — a short stem with peeled bast, a loose tow and angular shives.
+    s+=ink('M58 497L63 362Q70 359 77 363L73 497Z','#d5d3b8',width=1)
+    s+=ink('M63 362Q68 366 77 363M62 390l13 1M60 445l14 1',stroke='#7e8a70',width=.6)
+    s+=ink('M67 371L64 485M72 374L69 491',stroke='#aaa98c',width=.4)
+    s+=ink('M77 383Q91 391 98 411L94 412Q90 396 75 394Z','#d7cba7',width=.65)
+    for i in range(5):s+=ink(f'M{77+i*.7} {389+i*.4}Q94 {395+i} {102+i*2} {406+i}',stroke='#b1a485',width=.4)
+    # Long bast fibres appear as a wispy tow, not nine evenly spaced waves.
+    for i in range(37):
+        x=132+rng.uniform(0,18);y=373+rng.uniform(0,28);end=227+rng.uniform(-13,5)
+        s+=ink(f'M{x:.2f} {y:.2f}C160 {y-8:.2f} 178 {y+7:.2f} {end:.2f} {y+rng.uniform(-11,10):.2f}',stroke=['#b3a88d','#8f927a','#c4b99b'][i%3],width=.38 if i%4 else .55)
+    s+=text(181,426,'Lange bastfibre','micro','middle')
+    # Irregular woody chips with pale cut sides, avoiding confetti/brick texture.
+    for x,y,le,a in [(132,463,21,-12),(159,459,18,17),(184,467,23,-22),(209,457,15,6),(145,478,24,13),(176,484,17,-9),(202,481,20,24)]:
+        part=face([(0,0),(le,-.8),(le+1,3.6),(4,6),(1,4)],'#c5b18b',.65)
+        part+=ink(f'M2 2L{le-2} 1.3',stroke='#ede6d2',width=.55)
+        part+=ink(f'M4 4L{le-4} 2.8',stroke='#9c977a',width=.35)
+        s+=f'<g transform="translate({x} {y}) rotate({a})">'+part+'</g>'
+    s+=text(181,521,'Skæver · veddele','micro','middle')
+    s+=text(55,546,'Hampestængel','small')
+    # Fine separate connections only where the raw part branches.
+    s+=ink('M99 408H111L124 387H128M69 470H110L124 478H128',stroke='#98a28e',width=.65)
+    s+=circle(69,470,1,'#697b62','')
+    s+=ink('M244 386H310m-5-3 5 3-5 3M244 478H310m-5-3 5 3-5 3',stroke='#678780',width=.8)
+    # The soft mat's ragged edge is drawn with many small irregularities.
+    s+=face([(340,375),(360,360),(553,360),(533,375)],'#eee8d8',.55)
+    s+=face([(533,375),(553,360),(553,390),(533,405)],'#c6c9b9',.65)
+    mat='M340 375l5-1 6 1 4-1 6 1 7-1 6 2 5-1 7 1 5-1 9 1 7-1 9 1 6-1 5 1 6-1 8 1 9-1 9 1 10-1 9 2 9-1 6 1 8-1 7 1 8-1 8 1 6-1 5 1L533 405l-7-1-6 1-5-2-9 1-7-1-9 1-8-1-8 1-7-1-7 1-8-2-8 1-8-1-7 1-7-1-7 2-8-1-8 1-7-1-6 1-8-1-7 1-8-2-6 1-6-1-9 1Z'
+    s+=ink(mat,'#ded5bd',width=.7);marks=''
+    for i in range(125):
+        x=rng.uniform(339,536);y=rng.uniform(373,408);le=rng.uniform(2,8)
+        marks+=ink(f'M{x:.2f} {y:.2f}q{le*.4:.2f} -2 {le:.2f} {rng.uniform(-4,3):.2f}',stroke=['#9d9f88','#b9af95','#8d957d'][i%3],width=.32 if i%3 else .45)
+    s+=clip('hemp-soft-edge',f'<path d="{mat}"/>',marks)
+    topmarks=''
+    for i in range(48):
+        x=rng.uniform(340,550);y=rng.uniform(360,375)
+        topmarks+=ink(f'M{x:.2f} {y:.2f}q4 -2 8 -1',stroke='#c0b79f',width=.3)
+    s+=clip('hemp-mat-top','<path d="M340 375L360 360H553L533 375Z"/>',topmarks)
+    s+=text(340,426,'Hampefibermåtte','small')
+    # Rigid lime-bound shives: particles continue over the broad top face.
+    block=''
+    top=[(340,459),(360,443),(553,443),(533,459)]
+    block+=face(top,'#eee9dd',.55)+face([(533,459),(553,443),(553,483),(533,499)],'#c5c9bb',.65)
+    block+=face([(340,459),(533,459),(533,499),(340,499)],'#e1dccb',1.1)
     marks=''
-    for row in range(5):
-        for col in range(13):
-            x=352+col*14+(row%2)*4;y=133+row*4.5
-            marks+=vector(f'M{x} {y}l{4+(col%3)} {-1 if col%2 else 1}','#a49475',.45)
-    s+=clipped('sample-wood-panel','<rect x="350" y="132" width="190" height="24"/>',marks)
-    s+=text(350,193,'Træfiberplade','small')+line(241,133,323,133,'flow')
-    # 2. Hollow, jointed cereal stalks: varied cut heights, visible lumens.
-    for x,tilt,top in [(58,14,226),(83,7,215),(109,-4,225),(139,9,214),(169,-8,231)]:
-        s+=path(f'M{x} 291Q{x+tilt*.6} 253 {x+tilt} {top}L{x+tilt+5} {top+1}Q{x+5+tilt*.6} 254 {x+5} 292Z','edge','#e1c98f')
-        for frac in [.36,.74]:
-            yy=291+(top-291)*frac;xx=x+tilt*frac;s+=vector(f'M{xx-1} {yy}l7 1','#8e825f',.9)
-        s+=f'<ellipse cx="{x+tilt+2.5}" cy="{top+.5}" rx="2.8" ry="1.5" fill="#8b7c56" stroke="{INK}" stroke-width=".7"/>'
-        s+=f'<ellipse cx="{x+tilt+2.5}" cy="{top+.5}" rx="1.6" ry=".65" fill="#f8f2dc"/>'
-    s+=text(121,325,'Halm · kornstrå','small','middle')
-    # Slightly ragged bale, stalk direction transverse to its two strings.
-    front='M350 242L374 240L402 242L429 241L458 242L486 240L514 242L540 241L541 294L514 296L486 294L457 296L428 294L400 295L374 294L350 296Z'
-    s+=path('M350 242L367 231L557 231L540 242Z','edge','#efe0b5')
-    s+=path('M540 242L557 231L558 284L540 296Z','edge','#c9b98f')
-    s+=path(front,'edge','#e0c68d');marks=''
-    for row in range(9):
-        yy=246+row*5.5
-        for col in range(5):
-            xx=349+col*42+(row%2)*8
-            marks+=vector(f'M{xx} {yy}l30 {-1 if row%2 else 1}','#a18d5d',.6)
-    s+=clipped('sample-bale-front',f'<path d="{front}"/>',marks)
-    for x in [394,490]:s+=vector(f'M{x} 295V242l17-11','#656f60',1.15)
-    for x,y in [(350,256),(350,283),(540,250),(541,282)]:s+=vector(f'M{x-3} {y+2}l7-1','#a18d5d',.65)
-    s+=text(350,325,'Halm i balle','small')+line(241,269,323,269,'flow')
-    # 3. Hemp stem -> visibly different outer fibres and woody pieces.
-    s+=path('M64 488L69 354L80 355L75 490Z','edge','#c4c6a4')
-    s+=path('M69 354Q74 351 80 355L79 364L69 363Z','edge','#e7d9ad')
-    for yy in [382,433,471]:s+=vector(f'M67 {yy}l11 1','#7f8c70',.7)
-    # A narrow outer rind peels away; it is not a broad strap.
-    s+=path('M79 381Q90 387 94 400L91 403Q87 391 78 389Z','edge','#c9b78f')
-    s+=vector('M94 402H123V384H146M123 402V479H146','#a0a89a',.8)
+    for i in range(87):
+        x=rng.uniform(338,534);y=rng.uniform(459,501);le=rng.uniform(2.2,10);w=rng.uniform(.8,2.4);a=rng.uniform(-60,60)
+        part=face([(0,0),(le,-.7),(le-1,w),(2,w+.6)],['#b4ab8e','#c1b698','#a6a58c'][i%3],0)
+        if i%4==0:part+=segment(2,.5,le-2,.3,'#888f77',.32)
+        marks+=f'<g transform="translate({x} {y}) rotate({a})">'+part+'</g>'
+    block+=clip('hemp-block-edge','<rect x="340" y="459" width="193" height="40"/>',marks)
+    s+='<g transform="translate(340 0) scale(.82 1) translate(-340 0)">'+block+'</g>'
+    s+=text(340,526,'Hamp-kalkblok','small')+text(340,547,'Skæver + kalkmørtel','micro')
+    # EELGRASS — narrow, folded ribbons with parallel sides and blunt ends.
+    # Each centreline is offset geometrically, preserving actual ribbon width.
+    def ribbon(points,w,fill):
+        left=[];right=[]
+        for i,(x,y) in enumerate(points):
+            a=points[max(i-1,0)];b=points[min(i+1,len(points)-1)];dx=b[0]-a[0];dy=b[1]-a[1];ll=(dx*dx+dy*dy)**.5
+            nx,ny=-dy/ll*w/2,dx/ll*w/2;left.append((x+nx,y+ny));right.append((x-nx,y-ny))
+        out=face(left+right[::-1],fill,.65)
+        out+=ink('M'+'L'.join(f'{x:.2f} {y:.2f}' for x,y in points),stroke='#a5a58c',width=.28)
+        return out
     for i in range(9):
-        yy=367+i*4.7
-        s+=vector(f'M150 {yy}C171 {yy-4} 190 {yy+5} 220 {yy-2}','#a99b7b',.8)
-    s+=text(186,426,'Lange fibre','small','middle')
-    for x,y,angle in [(153,464,-12),(176,460,19),(197,467,-18),(160,480,14),(184,482,-8),(208,483,25),(174,495,6)]:
-        s+=f'<g transform="rotate({angle} {x} {y})">'+poly([(x,y),(x+15,y-1),(x+17,y+4),(x+2,y+6)],'#c7ad7b','edge')+'</g>'
-    s+=text(186,525,'Skæver','small','middle')+text(186,546,'Korte veddele','micro','middle')
-    s+=text(72,536,'Hampestængel','small','middle')
-    # A soft fibre mat with fibrous, uneven edge. The second arrow ends
-    # at a separate hard block; neither route crosses the other object.
-    mat='M350 374Q363 371 374 374T398 374T422 374T446 374T470 374T494 374T518 374L540 374L541 396Q529 399 517 396T493 396T469 396T445 396T421 396T397 396T373 396L350 397Z'
-    s+=path('M350 374L366 364L556 364L540 374Z','edge','#f2ead7')
-    s+=path('M540 374L556 364L557 386L541 396Z','edge','#d3cebb')
-    s+=path(mat,'edge','#e6ddc4');marks=''
-    for i in range(31):
-        xx=351+i*6.2;yy=379+(i%3)*4
-        marks+=vector(f'M{xx} {yy}q-2 5 2 9m-1-7l4 5','#b3a98d',.55)
-    s+=clipped('sample-hemp-mat',f'<path d="{mat}"/>',marks)
-    s+=text(350,420,'Hampefibermåtte','small')
-    s+=group(box(0,0,0,190,30,43,'#dfd8c6'),350,499)
-    marks=''
-    for row in range(4):
-        for col in range(10):
-            xx=354+col*18+(row%2)*5+((col*7+row*3)%9-4);yy=461+row*9+((col*3+row*7)%5-2)
-            length=7+(col*5+row*3)%7;angle=((col*31+row*47)%105)-52
-            marks+=f'<g transform="rotate({angle} {xx} {yy})">'+poly([(xx,yy),(xx+length-2,yy-1),(xx+length,yy+2),(xx+2,yy+3)],['#b7a27b','#c2b18c','#aa9672'][(col+row)%3],'')+'</g>'
-    s+=clipped('sample-hemp-block','<rect x="350" y="456" width="190" height="43"/>',marks)
-    s+=text(350,525,'Hamp-kalkblok','small')+text(350,546,'Skæver + kalkmørtel','micro')
-    s+=line(241,383,323,383,'flow')+line(241,480,323,480,'flow')
-    # 4. Dried ribbon-like leaves, with parallel edges and blunt ends.
-    # Several folds make the material look gathered, not like pointed reeds.
-    for i,(x,y,dx,dy) in enumerate([(54,632,116,-49),(67,644,126,-38),(76,626,117,-27),(89,645,105,-55),(57,611,136,12)]):
-        ww=5+(i%2)
-        d=f'M{x} {y}C{x+38} {y-18} {x+dx-35} {y+dy+14} {x+dx} {y+dy}q{ww/2} 1 {ww} 3C{x+dx-31} {y+dy+18} {x+42} {y-12} {x+ww} {y+4}Z'
-        s+=path(d,'edge',['#c6bea4','#dbd1b2','#bcb69c'][i%3])
-        s+=vector(f'M{x+2} {y+1}C{x+41} {y-14} {x+dx-31} {y+dy+14} {x+dx+2} {y+dy+2}','#a49d83',.55)
-    s+=text(121,680,'Ålegræs · tørre blade','small','middle')
-    # Visible fill inside an open wool net, following the Læsø case.
-    bundle='M370 590C353 590 347 603 349 622C350 640 360 648 378 647L526 648C544 649 553 637 551 619C550 601 542 591 526 590Z'
-    s+=path(bundle,'edge','#d7cfb3');marks=''
-    for i in range(22):
-        xx=350+i*9;yy=594+(i%4)*9
-        marks+=vector(f'M{xx} {yy}q-6 16 4 41m-1-34q4 14-1 24','#aaa086',.75)
-    for xx in range(290,610,18):
-        marks+=vector(f'M{xx} 580L{xx+80} 660','#748371',.75)
-        marks+=vector(f'M{xx} 580L{xx-80} 660','#748371',.75)
-    s+=clipped('sample-wool-net',f'<path d="{bundle}"/>',marks)
-    s+=text(350,680,'Ålegræs i uldnet','small')+text(350,702,'Læsø · Det Moderne Tanghus','micro')
-    s+=line(241,620,323,620,'flow')
+        pts=[];yy=600+i*4.5
+        count=[16,18,14,19,15,17,19,14,17][i];startx=53+(i%4)*5
+        for j in range(count):
+            x=startx+j*9;wave=sin(j*.43+i*.8)*(5+i%3*2);pts.append((x,yy+wave-(j-9)*(i-4)*.6))
+        s+=ribbon(pts,1.7+i%3*.55,['#c9c5ae','#ddd7be','#b6b69e'][i%3])
+    # A few curled fragments keep the pile loose rather than ruler-straight.
+    s+=ribbon([(92,641),(108,635),(120,629),(126,619),(133,611),(148,608),(163,610)],3,'#d0ccb0')
+    s+=text(55,681,'Ålegræs · tørre blade','small')
+    # Current Søuld forms: visible eelgrass fragments in a compressed matrix.
+    # Same illustrative face length; mat/board thickness ratio follows 40/18.
+    # Neither texture nor colour is a measured product specification.
+    for y,h,ident,name in [(586,25,'sould-mat','Akustikmåtte · 40 mm'),(658,11.25,'sould-board-fr','Akustikplade FR · 18 mm')]:
+        x,w,dx,dy=340,190,20,-12
+        s+=face([(x,y),(x+dx,y+dy),(x+w+dx,y+dy),(x+w,y)],'#afa58f',.65)
+        s+=face([(x+w,y),(x+w+dx,y+dy),(x+w+dx,y+dy+h),(x+w,y+h)],'#7e8473',.75)
+        s+=face([(x,y),(x+w,y),(x+w,y+h),(x,y+h)],'#9b9780',1.0)
+        topmarks=''
+        for i in range(115):
+            xx=rng.uniform(x,x+w+dx);yy=rng.uniform(y+dy,y);le=rng.uniform(2,7);angle=rng.uniform(-60,60)
+            part=ink(f'M0 0q{le*.5} -.4 {le} .3',stroke=['#666f60','#d3c8a8','#c1b89e'][i%3],width=.5)
+            if i%4==0:part+=ink(f'M0 1l{le*.7} -.7',stroke='#e2d8bd',width=.45)
+            topmarks+=f'<g transform="translate({xx} {yy}) rotate({angle})">'+part+'</g>'
+        top_shape=f'<path d="M{x} {y}L{x+dx} {y+dy}H{x+w+dx}L{x+w} {y}Z"/>'
+        s+=clip(ident+'-top',top_shape,topmarks)
+        marks=''
+        for i in range(155 if h>20 else 90):
+            xx=rng.uniform(x,x+w);yy=rng.uniform(y,y+h);le=rng.uniform(1.8,6)
+            marks+=ink(f'M{xx:.2f} {yy:.2f}q{le*.4:.2f} -1 {le:.2f} {rng.uniform(-1,1):.2f}',stroke=['#727b65','#d3c7a9','#b6ac94'][i%3],width=.45)
+        s+=clip(ident+'-edge',f'<rect x="{x}" y="{y}" width="{w}" height="{h}"/>',marks)
+        s+=text(340,635 if h>20 else 692,name,'small')
+    s+=text(340,714,'Søuld · til væg og loft','micro')
     return s
 
 def sea_roles():

@@ -4,7 +4,9 @@ Biobaserede materialer fra råvare til bygningsdel. Følg fibre fra bordets mate
 
 [Læs bogen som PDF](bog.pdf?raw=true) · [Læs i browseren](bog.html) · [Trykfil med udfald](tryk.pdf?raw=true) · [Kilder og tegningsgrundlag](KILDESPOR.md) · [Grafiske referencer og greb](GRAFIK.md)
 
-36 sider, 14 illustrerede opslag. Samme bogformat og sats som seriens øvrige fortællende bind. Revideret læseudgave R13, 30. november 2026. Illustrationerne er principtegninger; bogen indeholder ingen frigivne udførelsesdetaljer.
+36 sider, 14 illustrerede opslag. Samme bogformat og sats som seriens øvrige fortællende bind. Revideret læseudgave R14, 30. november 2026. Illustrationerne er principtegninger; bogen indeholder ingen frigivne udførelsesdetaljer.
+
+R14 omkomponerer side 5 som fire par af materialeprøver. Store procespile er fjernet fra de entydige par. Kanter, overflader og stregvægt skelner den faste plade, den bløde måtte, presset halm og blokken med skæver; ålegræs vises nu som både akustikmåtte og akustikplade FR fra Søuld. Læsø-projektets uldnet bliver på side7. Kun hampens nødvendige forgrening beholder to fine pile. Prøverne har illustrative proportioner og er ikke tegnet i samme målestok.
 
 R13 gennemtegner råvareopslaget på side 5: stamme, hule kornstrå, hampens lange fibre og skæver samt tørre ålegræsblade. Hver byggeform får sin egen struktur og en præcis beskrivelse under tegningen. Uldnettet er knyttet til Læsø-kilden. Omslag og øvrige tavler er bevaret.
 
