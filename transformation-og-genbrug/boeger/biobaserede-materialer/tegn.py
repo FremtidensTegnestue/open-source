@@ -729,6 +729,7 @@ def rain():
       .foot-note{font:15px Arial,sans-serif}.foot-cut{stroke:#293c34;stroke-width:2.35;stroke-linejoin:round}
       .foot-metal{stroke:#293c34;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
       .foot-edge{stroke:#526157;stroke-width:1.1;stroke-linejoin:round}
+      .foot-grain{stroke:#b0a891;stroke-width:.45;stroke-linecap:round}
       .foot-hatch{stroke:#8b8977;stroke-width:.62;stroke-linecap:round}
       .foot-batt{stroke:#7e806f;stroke-width:.78;stroke-linejoin:round}
       .foot-leader{stroke:#667169;stroke-width:.72;stroke-linejoin:round}
@@ -762,15 +763,20 @@ def rain():
         loop += [f'L{b:.3f} {r-rise:.3f}A{radius} {radius} 0 1 1 {b:.3f} {r+rise:.3f}']
         centre += pitch
         loop += [f'L{a:.3f} {centre-rise:.3f}A{radius} {radius} 0 1 0 {a:.3f} {centre+rise:.3f}']
-    geom = [rect(0,0,3,126,'#b89586',''), rect(3,0,115,126,FIBRE,''),
-            '<g clip-path="url(#foot-batt-field)">',path(''.join(loop),'foot-batt'),'</g>',
-            path('M0 0V126M3 0V126M118 0V126','foot-edge'),
-            rect(0,126,118,23,WOOD,'foot-cut'),
+    # Draw timber surfaces and grain first, with the cut edges above them.
+    cladding = [(175,0),(194,0),(194,112),(175,108)]
+    geom = [rect(0,126,118,23,WOOD,''), poly(cladding,WOOD,''),
             '<g clip-path="url(#foot-sole)">']
     # Sole plate runs across the cut. Arc fragments represent end grain.
     for r in range(7,150,12):
-        geom.append(path(f'M{54-r} 177A{r} {r*.68} 0 0 1 {54+r} 177','foot-hatch'))
-    geom += ['</g>',rect(0,149,118,3,INK,''),
+        geom.append(path(f'M{54-r} 177A{r} {r*.68} 0 0 1 {54+r} 177','foot-grain'))
+    geom.append('</g>')
+    for x,bow in [(179,1.3),(184,-1.7),(190,1)]:
+        geom.append(path(f'M{x} 1C{x+bow} 28 {x-bow*2} 61 {x+.5} 105','foot-grain'))
+    geom += [rect(0,0,3,126,'#b89586',''), rect(3,0,115,126,FIBRE,''),
+             '<g clip-path="url(#foot-batt-field)">',path(''.join(loop),'foot-batt'),'</g>',
+             path('M0 0V126M3 0V126M118 0V126','foot-edge'),
+             rect(0,126,118,23,'none','foot-cut'),rect(0,149,118,3,INK,''),
              rect(0,152,136,46,'#e1e4dc',''),
              '<g clip-path="url(#foot-socket)">']
     # Restrained cut hatching on the mineral plinth. The bottom is cropped.
@@ -782,9 +788,7 @@ def rain():
              poly([(118,0),(126,0),(126,115),(119.7,115),(119.7,87),(118,87)],'#c8d0c2','foot-edge'),
              # Vertical timber cladding: cut parallel to the grain; slight
              # outward fall of its bottom face gives a free outer edge.
-             poly([(175,0),(194,0),(194,112),(175,108)],WOOD,'foot-cut')]
-    for x,bow in [(179,1.3),(184,-1.7),(190,1)]:
-        geom.append(path(f'M{x} 1C{x+bow} 28 {x-bow*2} 61 {x+.5} 105','foot-hatch'))
+             poly(cladding,'none','foot-cut')]
     art += ['<defs><g id="foot-materials">',''.join(geom),'</g></defs>']
 
     def arrow(d,cls,head):

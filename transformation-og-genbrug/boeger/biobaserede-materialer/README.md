@@ -4,9 +4,9 @@ Biobaserede materialer fra råvare til bygningsdel. Følg fibre fra bordets mate
 
 [Læs bogen som PDF](bog.pdf?raw=true) · [Læs i browseren](bog.html) · [Trykfil med udfald](tryk.pdf?raw=true) · [Kilder og tegningsgrundlag](KILDESPOR.md) · [Grafiske referencer og greb](GRAFIK.md)
 
-36 sider, 14 illustrerede opslag. Samme bogformat og sats som seriens øvrige fortællende bind. Revideret læseudgave R19, 30. november 2026. Illustrationerne er principtegninger; bogen indeholder ingen frigivne udførelsesdetaljer.
+36 sider, 14 illustrerede opslag. Samme bogformat og sats som seriens øvrige fortællende bind. Revideret læseudgave R20, 1. december 2026. Illustrationerne er principtegninger; bogen indeholder ingen frigivne udførelsesdetaljer.
 
-På side 15 i R19 kan man følge vandet til drypkanten og luften ind under brættet. Snitsignaturen for blød isolering går fra kant til kant i det isolerede felt og stopper ved bundremmen.
+På side 15 kan man følge vandet til drypkanten og luften ind under brættet. Snitsignaturen for blød isolering går fra kant til kant i det isolerede felt og stopper ved bundremmen.
 
 R18 viser forsiden med rå brædder på klink og et synligt fremspring ved modulets kant. På side 13 kan man følge vanddampen gennem membranen, luften langs kablet og de to kontakter i en kabelmanchet.
 

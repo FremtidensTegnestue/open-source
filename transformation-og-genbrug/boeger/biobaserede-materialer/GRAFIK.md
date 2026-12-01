@@ -195,3 +195,7 @@ På den satte forside måler den synlige underkant af et klinkbræt ca. 0,69 mm,
 I hovedsnittet følger én fin kurve isoleringen fra den ene side af faget til den anden. Afrundede vendinger skifter side. Ved oversiden af bundremmen stopper signaturen, og træets endetræ tager over. Sammenhold vendingerne med sokkelsnittet i [ROCKWOOLs detalje 01, s. 2](https://www.rockwool.com/siteassets/o2-rockwool/documentation/construction-details/residential/constructiondetails-woodframe-construction-lightweight-horizontal-cladding.pdf#page=2). Materialets navn står på tegningen.
 
 Ved bogens størrelse måler snitkonturen i hovedsnittet 0,66 mm, metallets streg 0,46 mm, isoleringens linje 0,22 mm og henvisningerne 0,16 mm. Følg en hel vending og afslutningen mod træet i den eksporterede gråtone. Følg derefter vandet til kanten, hvor dråben slipper. Forstør det samme snit for at vise, hvordan udeluft kan passere mellem brættets underkant og inddækningen og dreje op i hulrummet.
+
+## Årringe som baggrund i snittet · R20
+
+Læg træets grundfarve først, derefter årringene og til sidst den ubrudte snitkant. I hovedsnittet på side 15 er træets tegning finere og lysere end isoleringssignaturen. Kontrollér især dér, hvor en årring møder bundremmens overside. Kanten mellem træ og isolering skal kunne følges hele vejen.
